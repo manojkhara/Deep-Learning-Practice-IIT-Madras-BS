@@ -452,7 +452,7 @@
     "href": "resources.html#credits",
     "title": "Resources",
     "section": "Credits",
-    "text": "Credits\n\nNLP slides (Weeks 1–4): Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras.\nNLP notebooks (Weeks 1–4): Arun Prakash A, from Modern NLP with Hugging Face (MIT licence).\nText-to-speech slides (Week 8): Anusha Prakash, IIT Madras.\nWeek 8 notebook: based on the Hugging Face Audio Course.\nVision slides (Weeks 9–12): Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras."
+    "text": "Credits\n\nNLP (Weeks 1–4): Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras.\nSpeech (Weeks 5–8): Prof. S. Umesh, IIT Madras.\nVision (Weeks 9–12): Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras."
   },
   {
     "objectID": "index.html",
