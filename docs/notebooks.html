@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Notebooks – Deep Learning Practice – NLP</title>
+<title>Notebooks – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -261,7 +261,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Deep Learning Practice – NLP</span>
+    <span class="navbar-title">Deep Learning Practice</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -269,22 +269,75 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./week1.html"> 
-<span class="menu-text">Week 1</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-nlp" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">NLP</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-nlp">    
+        <li>
+    <a class="dropdown-item" href="./week1.html">
+ <span class="dropdown-text">Week 1 · Datasets</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./week2.html"> 
-<span class="menu-text">Week 2</span></a>
+        <li>
+    <a class="dropdown-item" href="./week2.html">
+ <span class="dropdown-text">Week 2 · Tokenizers</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./week3.html"> 
-<span class="menu-text">Week 3</span></a>
+        <li>
+    <a class="dropdown-item" href="./week3.html">
+ <span class="dropdown-text">Week 3 · Pre-training GPT-2</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./week4.html"> 
-<span class="menu-text">Week 4</span></a>
+        <li>
+    <a class="dropdown-item" href="./week4.html">
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-audio" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Audio</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-audio">    
+        <li>
+    <a class="dropdown-item" href="./week5.html">
+ <span class="dropdown-text">Week 5 · Language Identification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week6.html">
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week7.html">
+ <span class="dropdown-text">Week 7 · Speech Recognition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week8.html">
+ <span class="dropdown-text">Week 8 · Text-to-Speech</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vision" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vision</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vision">    
+        <li>
+    <a class="dropdown-item" href="./week9.html">
+ <span class="dropdown-text">Week 9 · Object Recognition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week10.html">
+ <span class="dropdown-text">Week 10 · Object Detection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week11.html">
+ <span class="dropdown-text">Week 11 · Depth Estimation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week12.html">
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link active" href="./notebooks.html" aria-current="page"> 
 <span class="menu-text">Notebooks</span></a>
@@ -313,8 +366,16 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#nlp-weeks-14" id="toc-nlp-weeks-14" class="nav-link active" data-scroll-target="#nlp-weeks-14">NLP · Weeks 1–4</a></li>
+  <li><a href="#audio-weeks-58" id="toc-audio-weeks-58" class="nav-link" data-scroll-target="#audio-weeks-58">Audio · Weeks 5–8</a></li>
+  <li><a href="#vision-weeks-912" id="toc-vision-weeks-912" class="nav-link" data-scroll-target="#vision-weeks-912">Vision · Weeks 9–12</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -339,7 +400,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>All programming notebooks for Weeks 1–4. Each one can be read on this site (with saved outputs), opened in Google Colab, or viewed and downloaded on GitHub.</p>
+<p>All programming notebooks for the course, by module. NLP and Audio notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -353,6 +414,8 @@ ul.task-list li input[type="checkbox"] {
 <p>In Colab, install any missing package with <code>!pip install &lt;package-name&gt;</code> in a code cell. To run them locally, see <a href="./resources.html">Resources</a>.</p>
 </div>
 </div>
+<section id="nlp-weeks-14" class="level2">
+<h2 class="anchored" data-anchor-id="nlp-weeks-14">NLP · Weeks 1–4</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -407,8 +470,102 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</section>
+<section id="audio-weeks-58" class="level2">
+<h2 class="anchored" data-anchor-id="audio-weeks-58">Audio · Weeks 5–8</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Week</th>
+<th>Notebook</th>
+<th>What it covers</th>
+<th>Links</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td>Spoken Language Identification</td>
+<td>wav2vec 2.0 features + classifier on VoxPopuli</td>
+<td><a href="./notebooks/Week-5_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb">GitHub</a> · <a href="files/week5-requirements.txt">Requirements</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td>Speaker Diarization</td>
+<td>Whisper, SpeechBrain embeddings, agglomerative clustering</td>
+<td><a href="./notebooks/Week-6_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb">GitHub</a> · <a href="files/week6-requirements.txt">Requirements</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td>Fine-tuning wav2vec 2.0 for ASR</td>
+<td>CTC fine-tuning and WER</td>
+<td><a href="./notebooks/Week-7_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb">GitHub</a> · <a href="files/week7-requirements.txt">Requirements</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td>Fine-tuning SpeechT5 for TTS</td>
+<td>Speaker embeddings, Seq2Seq training, HiFi-GAN vocoder</td>
+<td><a href="./notebooks/Week-8_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb">GitHub</a> · <a href="files/week8-requirements.txt">Requirements</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vision-weeks-912" class="level2">
+<h2 class="anchored" data-anchor-id="vision-weeks-912">Vision · Weeks 9–12</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Week</th>
+<th>Notebook</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td>Image Classification Tutorial</td>
+<td><a href="https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial">Kaggle</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td>Image Classification using Pre-trained Models</td>
+<td><a href="https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models">Kaggle</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td>R-CNN Tutorial</td>
+<td><a href="https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH">Colab</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td>YOLO Tutorial</td>
+<td><a href="https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W">Colab</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td>Depth Map Prediction</td>
+<td><a href="https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2">Colab</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td>Denoising</td>
+<td><a href="https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link">Google Drive</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">12</td>
+<td>Super-resolution</td>
+<td><a href="https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link">Google Drive</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td>Deblurring</td>
+<td><a href="https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link">Google Drive</a></td>
+</tr>
+</tbody>
+</table>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -963,7 +1120,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Lecture slides: Prof.&nbsp;Mitesh M. Khapra (AI4Bharat, IIT Madras). Notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>).</p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

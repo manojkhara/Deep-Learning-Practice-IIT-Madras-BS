@@ -1,0 +1,57 @@
+---
+title: "Week 12 · Image Restoration: Denoising, Super-resolution and Deblurring"
+toc: true
+---
+
+## Overview
+
+The final week covers image pre-processing tasks that restore degraded images. For each task, the lecture models how the degradation happens and then studies a deep network that undoes it.
+
+## Topics covered
+
+**Image denoising**
+
+- Sources of noise and the image formation model.
+- **MPRNet** (multi-stage progressive image restoration): its encoder–decoder, channel attention blocks, original-resolution subnetwork, cross-stage feature fusion and supervised attention module.
+
+**Image super-resolution**
+
+- Super-resolution for 1-D and 2-D signals, and why single-image super-resolution is ill-posed.
+- Why GAN-based approaches produce sharper results than training with MSE alone.
+- Generative adversarial networks, and **SRGAN**: its generator, pixel-shuffle upsampling and discriminator.
+
+**Image deblurring**
+
+- Sources of blur, the point spread function (blur kernel), and defocus versus motion blur.
+- **LaKDNet**: deblurring with an efficient ConvNet built from large-kernel blocks, using depth-wise and point-wise convolutions.
+
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/cv-image-preprocessing.pdf" title="Image pre-processing slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/cv-image-preprocessing.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-image-preprocessing.pdf){.btn .btn-outline-secondary download="cv-image-preprocessing.pdf"}
+:::
+
+## Notebooks
+
+These notebooks are stored in Google Drive. Open one, then choose **Open with → Google Colaboratory**.
+
+### Denoising
+
+::: {.btn-row}
+[Open in Google Drive](https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link){.btn .btn-primary}
+:::
+
+### Super-resolution
+
+::: {.btn-row}
+[Open in Google Drive](https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link){.btn .btn-primary}
+:::
+
+### Deblurring
+
+::: {.btn-row}
+[Open in Google Drive](https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link){.btn .btn-primary}
+:::

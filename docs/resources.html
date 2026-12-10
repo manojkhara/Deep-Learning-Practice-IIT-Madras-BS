@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Resources – Deep Learning Practice – NLP</title>
+<title>Resources – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -296,7 +296,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Deep Learning Practice – NLP</span>
+    <span class="navbar-title">Deep Learning Practice</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -304,22 +304,75 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./week1.html"> 
-<span class="menu-text">Week 1</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-nlp" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">NLP</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-nlp">    
+        <li>
+    <a class="dropdown-item" href="./week1.html">
+ <span class="dropdown-text">Week 1 · Datasets</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./week2.html"> 
-<span class="menu-text">Week 2</span></a>
+        <li>
+    <a class="dropdown-item" href="./week2.html">
+ <span class="dropdown-text">Week 2 · Tokenizers</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./week3.html"> 
-<span class="menu-text">Week 3</span></a>
+        <li>
+    <a class="dropdown-item" href="./week3.html">
+ <span class="dropdown-text">Week 3 · Pre-training GPT-2</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./week4.html"> 
-<span class="menu-text">Week 4</span></a>
+        <li>
+    <a class="dropdown-item" href="./week4.html">
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-audio" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Audio</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-audio">    
+        <li>
+    <a class="dropdown-item" href="./week5.html">
+ <span class="dropdown-text">Week 5 · Language Identification</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week6.html">
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week7.html">
+ <span class="dropdown-text">Week 7 · Speech Recognition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week8.html">
+ <span class="dropdown-text">Week 8 · Text-to-Speech</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vision" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vision</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vision">    
+        <li>
+    <a class="dropdown-item" href="./week9.html">
+ <span class="dropdown-text">Week 9 · Object Recognition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week10.html">
+ <span class="dropdown-text">Week 10 · Object Detection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week11.html">
+ <span class="dropdown-text">Week 11 · Depth Estimation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./week12.html">
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./notebooks.html"> 
 <span class="menu-text">Notebooks</span></a>
@@ -353,7 +406,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#setting-up-your-environment" id="toc-setting-up-your-environment" class="nav-link active" data-scroll-target="#setting-up-your-environment">Setting up your environment</a></li>
+  <li><a href="#setting-up-your-environment" id="toc-setting-up-your-environment" class="nav-link active" data-scroll-target="#setting-up-your-environment">Setting up your environment</a>
+  <ul class="collapse">
+  <li><a href="#audio-notebooks-weeks-58" id="toc-audio-notebooks-weeks-58" class="nav-link" data-scroll-target="#audio-notebooks-weeks-58">Audio notebooks (Weeks 5–8)</a></li>
+  </ul></li>
   <li><a href="#optional-evaluating-language-models" id="toc-optional-evaluating-language-models" class="nav-link" data-scroll-target="#optional-evaluating-language-models">Optional: evaluating language models</a></li>
   <li><a href="#hugging-face-documentation" id="toc-hugging-face-documentation" class="nav-link" data-scroll-target="#hugging-face-documentation">Hugging Face documentation</a></li>
   <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
@@ -385,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="setting-up-your-environment" class="level2">
 <h2 class="anchored" data-anchor-id="setting-up-your-environment">Setting up your environment</h2>
-<p>The notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:</p>
+<p>The NLP notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:</p>
 <ol type="1">
 <li>Create and activate a virtual environment.</li>
 <li>Download <a href="files/requirements.txt"><code>requirements.txt</code></a> and install everything in it:</li>
@@ -394,6 +450,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> dlp-env/bin/activate        <span class="co"># on Windows: dlp-env\Scripts\activate</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If you use Google Colab, most packages are already installed; add any missing one with <code>!pip install &lt;package-name&gt;</code> in a code cell.</p>
+<section id="audio-notebooks-weeks-58" class="level3">
+<h3 class="anchored" data-anchor-id="audio-notebooks-weeks-58">Audio notebooks (Weeks 5–8)</h3>
+<p>The Audio notebooks were written for Google Colab. Each week has its own list of package versions:</p>
+<ul>
+<li><a href="files/week5-requirements.txt">Week 5 requirements</a> · <a href="files/week6-requirements.txt">Week 6 requirements</a> · <a href="files/week7-requirements.txt">Week 7 requirements</a> · <a href="files/week8-requirements.txt">Week 8 requirements</a></li>
+</ul>
+<p>The Week 5, 7 and 8 files are full snapshots of the Colab environment. Use them to look up the version of a specific package rather than installing the whole list.</p>
+</section>
 </section>
 <section id="optional-evaluating-language-models" class="level2">
 <h2 class="anchored" data-anchor-id="optional-evaluating-language-models">Optional: evaluating language models</h2>
@@ -436,8 +500,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="credits" class="level2">
 <h2 class="anchored" data-anchor-id="credits">Credits</h2>
 <ul>
-<li><strong>Lecture slides</strong>: Prof.&nbsp;Mitesh M. Khapra, AI4Bharat, IIT Madras.</li>
-<li><strong>Notebooks</strong>: Arun Prakash A, from <a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">Modern NLP with Hugging Face</a> (MIT licence).</li>
+<li><strong>NLP slides (Weeks 1–4)</strong>: Prof.&nbsp;Mitesh M. Khapra, AI4Bharat, IIT Madras.</li>
+<li><strong>NLP notebooks (Weeks 1–4)</strong>: Arun Prakash A, from <a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">Modern NLP with Hugging Face</a> (MIT licence).</li>
+<li><strong>Text-to-speech slides (Week 8)</strong>: Anusha Prakash, IIT Madras.</li>
+<li><strong>Week 8 notebook</strong>: based on the <a href="https://huggingface.co/learn/audio-course/chapter6/fine-tuning">Hugging Face Audio Course</a>.</li>
+<li><strong>Vision slides (Weeks 9–12)</strong>: Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras.</li>
 </ul>
 
 
@@ -996,7 +1063,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Lecture slides: Prof.&nbsp;Mitesh M. Khapra (AI4Bharat, IIT Madras). Notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>).</p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

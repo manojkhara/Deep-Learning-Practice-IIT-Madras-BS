@@ -1,55 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Week-8_lecture_colab.html</loc>
+    <lastmod>2026-12-10T11:08:48.308Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Week-6_lecture_colab.html</loc>
+    <lastmod>2026-12-10T11:08:48.296Z</lastmod>
+  </url>
+  <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Tokenizer.html</loc>
-    <lastmod>2026-12-10T10:54:36.308Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.094Z</lastmod>
   </url>
   <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Task-Specific-FineTuning-LoRA.html</loc>
-    <lastmod>2026-12-10T10:54:36.293Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.094Z</lastmod>
   </url>
   <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Datasets.html</loc>
-    <lastmod>2026-12-10T10:54:36.304Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.094Z</lastmod>
   </url>
   <url>
-    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week4.html</loc>
-    <lastmod>2026-12-10T10:53:15.492Z</lastmod>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week9.html</loc>
+    <lastmod>2026-12-10T11:09:41.900Z</lastmod>
   </url>
   <url>
-    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week2.html</loc>
-    <lastmod>2026-12-10T10:52:50.872Z</lastmod>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week7.html</loc>
+    <lastmod>2026-12-10T11:09:23.152Z</lastmod>
   </url>
   <url>
-    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/resources.html</loc>
-    <lastmod>2026-12-10T10:53:33.868Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/index.html</loc>
-    <lastmod>2026-12-10T10:52:34.560Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks.html</loc>
-    <lastmod>2026-12-10T10:53:26.276Z</lastmod>
-  </url>
-  <url>
-    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week1.html</loc>
-    <lastmod>2026-12-10T10:52:42.772Z</lastmod>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week5.html</loc>
+    <lastmod>2026-12-10T11:09:09.352Z</lastmod>
   </url>
   <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week3.html</loc>
-    <lastmod>2026-12-10T10:53:01.680Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week12.html</loc>
+    <lastmod>2026-12-10T11:10:02.288Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week10.html</loc>
+    <lastmod>2026-12-10T11:09:48.808Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/resources.html</loc>
+    <lastmod>2026-12-10T11:11:06.417Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/index.html</loc>
+    <lastmod>2026-12-10T11:10:30.200Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks.html</loc>
+    <lastmod>2026-12-10T11:10:53.924Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week1.html</loc>
+    <lastmod>2026-12-10T10:57:33.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week11.html</loc>
+    <lastmod>2026-12-10T11:09:54.204Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week2.html</loc>
+    <lastmod>2026-12-10T10:57:33.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week4.html</loc>
+    <lastmod>2026-12-10T10:57:33.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week6.html</loc>
+    <lastmod>2026-12-10T11:09:16.248Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/week8.html</loc>
+    <lastmod>2026-12-10T11:09:34.116Z</lastmod>
   </url>
   <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/ContPreTrain-Peft-quantize.html</loc>
-    <lastmod>2026-12-10T10:54:36.296Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.094Z</lastmod>
   </url>
   <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/PreTraining_GPT.html</loc>
-    <lastmod>2026-12-10T10:54:36.298Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.094Z</lastmod>
   </url>
   <url>
     <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Task-Specific-FineTuning.html</loc>
-    <lastmod>2026-12-10T10:54:36.294Z</lastmod>
+    <lastmod>2026-12-10T10:57:33.094Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Week-5_lecture_colab.html</loc>
+    <lastmod>2026-12-10T11:08:48.278Z</lastmod>
+  </url>
+  <url>
+    <loc>https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/notebooks/Week-7_lecture_colab.html</loc>
+    <lastmod>2026-12-10T11:08:48.302Z</lastmod>
   </url>
 </urlset>

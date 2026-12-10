@@ -1,0 +1,66 @@
+---
+title: "Week 9 · Computer Vision Basics and Object Recognition"
+toc: true
+---
+
+## Overview
+
+The Vision module begins with a tour of what computers can extract from images and a refresher on convolutional neural networks. It then turns to the core task of **object recognition** (image classification) and the CNN architectures that made it work.
+
+## Topics covered
+
+**Introduction to computer vision**
+
+- Semantic vision tasks: object recognition, detection and localisation, segmentation, tracking, pose estimation, activity recognition and image captioning.
+- Geometric vision tasks: depth from stereo, depth from a single image, structure from motion and photometric stereo.
+- Why vision is hard for current systems.
+- From the perceptron and multi-layer perceptrons to **convolutional neural networks**: local connectivity, parameter sharing, multiple channels, convolution hyperparameters, pooling, activation functions and fully connected layers.
+
+**Object recognition**
+
+- Image classification and the "semantic gap" between pixels and meaning.
+- Challenges: viewpoint, illumination, deformation, occlusion, background clutter and variation within a class.
+- Case studies of CNN architectures: **LeNet**, **AlexNet**, **VGG**, **GoogLeNet** (including 1×1 convolutions and the Inception module) and **ResNet**.
+
+## Lecture slides
+
+### Introduction to computer vision
+
+<iframe class="slide-frame" src="slides/cv-intro.pdf" title="Introduction to computer vision slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/cv-intro.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-intro.pdf){.btn .btn-outline-secondary download="cv-intro.pdf"}
+:::
+
+### Object recognition
+
+<iframe class="slide-frame" src="slides/cv-object-recognition.pdf" title="Object recognition slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/cv-object-recognition.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-object-recognition.pdf){.btn .btn-outline-secondary download="cv-object-recognition.pdf"}
+:::
+
+## Notebooks
+
+### Image classification tutorial
+
+Build and train a CNN image classifier from scratch.
+
+::: {.btn-row}
+[Open on Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial){.btn .btn-primary}
+:::
+
+### Image classification using pre-trained models
+
+Classify images with CNN architectures that have already been trained on large datasets.
+
+::: {.btn-row}
+[Open on Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models){.btn .btn-primary}
+:::
+
+::: {.callout-tip}
+## Running Kaggle notebooks
+Click **Copy & Edit** on Kaggle to get your own editable copy, and turn on a GPU accelerator in the notebook settings.
+:::

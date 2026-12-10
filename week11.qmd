@@ -1,0 +1,40 @@
+---
+title: "Week 11 · Depth Estimation from a Single Image"
+toc: true
+---
+
+## Overview
+
+This week moves from semantic to geometric vision: estimating how far away each point in a scene is. After reviewing depth from stereo, it covers deep networks that predict a depth map from a **single image**, with and without ground-truth depth.
+
+## Topics covered
+
+- Depth estimation and its applications.
+- **Depth from stereo**: recovering depth from the disparity between two views.
+- **Monocular depth estimation**, and the main families of methods.
+- A **multi-scale deep network** that predicts a coarse global depth map and then refines it.
+- A **U-Net based architecture** for depth maps, trained with MSE and depth-specific loss functions.
+- **Unsupervised monocular depth estimation** using left–right consistency between stereo pairs.
+- **Matching-cost CNNs (MC-CNN)** for stereo matching.
+
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/cv-depth-estimation.pdf" title="Depth estimation slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/cv-depth-estimation.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-depth-estimation.pdf){.btn .btn-outline-secondary download="cv-depth-estimation.pdf"}
+:::
+
+## Notebook: Depth map prediction
+
+Predict a depth map from a single image.
+
+::: {.btn-row}
+[Open in Colab](https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2){.btn .btn-primary}
+:::
+
+::: {.callout-tip}
+## Saving your work
+This notebook opens in read-only mode. Use **File → Save a copy in Drive** before you edit or run it.
+:::

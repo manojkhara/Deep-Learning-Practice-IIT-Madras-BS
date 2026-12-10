@@ -10,22 +10,44 @@ project:
     - .nojekyll
 
 website:
-  title: "Deep Learning Practice – NLP"
-  description: "Weekly slides and Hugging Face notebooks for the NLP module of Deep Learning Practice (IIT Madras BS)."
+  title: "Deep Learning Practice"
+  description: "Weekly slides and notebooks for Deep Learning Practice (IIT Madras BS): NLP, Audio and Vision."
   site-url: "https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/"
   repo-url: "https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS"
   page-navigation: true
   search: true
   navbar:
     left:
-      - text: "Week 1"
-        href: week1.qmd
-      - text: "Week 2"
-        href: week2.qmd
-      - text: "Week 3"
-        href: week3.qmd
-      - text: "Week 4"
-        href: week4.qmd
+      - text: "NLP"
+        menu:
+          - text: "Week 1 · Datasets"
+            href: week1.qmd
+          - text: "Week 2 · Tokenizers"
+            href: week2.qmd
+          - text: "Week 3 · Pre-training GPT-2"
+            href: week3.qmd
+          - text: "Week 4 · Fine-tuning Llama 3.2 1B"
+            href: week4.qmd
+      - text: "Audio"
+        menu:
+          - text: "Week 5 · Language Identification"
+            href: week5.qmd
+          - text: "Week 6 · Speaker Diarization"
+            href: week6.qmd
+          - text: "Week 7 · Speech Recognition"
+            href: week7.qmd
+          - text: "Week 8 · Text-to-Speech"
+            href: week8.qmd
+      - text: "Vision"
+        menu:
+          - text: "Week 9 · Object Recognition"
+            href: week9.qmd
+          - text: "Week 10 · Object Detection"
+            href: week10.qmd
+          - text: "Week 11 · Depth Estimation"
+            href: week11.qmd
+          - text: "Week 12 · Image Restoration"
+            href: week12.qmd
       - text: "Notebooks"
         href: notebooks.qmd
       - text: "Resources"
@@ -35,7 +57,7 @@ website:
         href: "https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS"
         aria-label: GitHub repository
   page-footer:
-    left: "Lecture slides: Prof. Mitesh M. Khapra (AI4Bharat, IIT Madras). Notebooks: Arun Prakash A ([MIT licence](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face))."
+    left: "Slides: Prof. Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof. Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A ([MIT licence](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face)). See [Resources](/resources.qmd#credits)."
     right: "Built with [Quarto](https://quarto.org)"
 
 format:

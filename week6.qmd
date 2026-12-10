@@ -1,0 +1,43 @@
+---
+title: "Week 6 · Speaker Diarization"
+toc: true
+---
+
+## Overview
+
+Speech recognition tells us *what* was said. **Speaker diarization** answers *who spoke when*: it splits a recording into segments and groups the segments by speaker. This week combines a speech recogniser, a speaker-embedding model and clustering into one pipeline.
+
+## Topics covered
+
+- Speaker diarization and how it fits alongside automatic speech recognition (speech to text).
+- Speaker embeddings: turning a segment of speech into a fixed-length vector that captures the speaker's voice.
+- Measuring how close two embeddings are with Euclidean distance and cosine similarity.
+- Grouping segments by speaker with clustering, including agglomerative hierarchical clustering.
+
+## Lecture notes
+
+These are the handwritten notes from the lecture.
+
+<iframe class="slide-frame" src="slides/speech-part-2.pdf" title="Week 6 lecture notes"></iframe>
+
+::: {.btn-row}
+[Open notes in a new tab](slides/speech-part-2.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/speech-part-2.pdf){.btn .btn-outline-secondary download="speech-part-2.pdf"}
+:::
+
+## Notebook: Speaker Diarization
+
+In this notebook you will:
+
+- Download a sample recording, convert it to 16 kHz mono WAV with `ffmpeg`, and listen to it.
+- Transcribe the recording with OpenAI's Whisper model to get timed segments.
+- Compute a speaker embedding for each segment with a SpeechBrain speaker-recognition model.
+- Cluster the embeddings with agglomerative hierarchical clustering, inspect the dendrogram, and label each segment with its speaker.
+- Produce a speaker-labelled transcript and a captioned video of the result.
+
+::: {.btn-row}
+[Read the notebook](notebooks/Week-6_lecture_colab.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb){.btn .btn-outline-secondary}
+[Requirements](files/week6-requirements.txt){.btn .btn-outline-secondary}
+:::

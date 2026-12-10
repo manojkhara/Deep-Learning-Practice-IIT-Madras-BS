@@ -1,23 +1,23 @@
 ---
-title: "Deep Learning Practice – NLP"
-subtitle: "Modern NLP with Hugging Face · Weeks 1–4"
+title: "Deep Learning Practice"
+subtitle: "NLP · Audio · Vision — Weeks 1–12"
 toc: true
 ---
 
 ## Course overview
 
-This site collects the lecture slides and programming notebooks for the **NLP module of Deep Learning Practice** in the IIT Madras BS degree. Over four weeks you build a complete language-modelling workflow with the Hugging Face ecosystem: load and prepare data, train a tokenizer, pre-train a GPT-2 model, and adapt a pre-trained Llama 3.2 1B model to downstream tasks.
+This site collects the lecture slides and programming notebooks for **Deep Learning Practice** in the IIT Madras BS degree. The course has three modules of four weeks each:
 
-Every week follows the same pipeline, adding one stage at a time:
-
-**Dataset → Tokenizer (encode text) → Initialise model → Train → Decode predictions → Evaluate**
+- **NLP (Weeks 1–4)**: build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.
+- **Audio (Weeks 5–8)**: work with speech: identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.
+- **Vision (Weeks 9–12)**: CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.
 
 ::: {.callout-tip}
 ## How to use this site
-Open the page for the week, go through the lecture slides first, then work through the notebook. Each notebook can be read here, opened directly in Google Colab, or downloaded from GitHub.
+Open the page for the week from the **NLP**, **Audio** or **Vision** menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site.
 :::
 
-## Weekly plan
+## NLP · Weeks 1–4
 
 ::: {.week-grid}
 
@@ -51,21 +51,93 @@ Fine-tuning, PEFT and quantization, LoRA, prompting, instruction tuning and pref
 
 :::
 
-| Week | Topic | Slides | Notebooks |
-|:----:|-------|--------|-----------|
-| 1 | Recap of NN models, Roadmap, Datasets | [Lecture 1](slides/dlp-lecture-1.pdf) | [Datasets](notebooks/Datasets.ipynb) |
-| 2 | Tokenisation, HF Tokenizers | [Lecture 2](slides/dlp-lecture-2.pdf) | [Tokenizer](notebooks/Tokenizer.ipynb) |
-| 3 | Language Modelling, GPT, Pre-training with HF Transformers | [Lecture 3](slides/dlp-lecture-3.pdf) | [Pre-training GPT-2](notebooks/PreTraining_GPT.ipynb) |
-| 4 | Adapting to Downstream Tasks: Fine-tuning, Prompting, Instruction and Preference Tuning | [Lecture 4](slides/dlp-lecture-4.pdf) | [Continued pre-training](notebooks/ContPreTrain-Peft-quantize.ipynb) · [Fine-tuning](notebooks/Task-Specific-FineTuning.ipynb) · [Fine-tuning with LoRA](notebooks/Task-Specific-FineTuning-LoRA.ipynb) |
+## Audio · Weeks 5–8
+
+::: {.week-grid}
+
+::: {.week-card}
+[Week 5]{.week-label}
+
+### [Language Identification](week5.qmd)
+Speech as a signal, and identifying the spoken language with wav2vec 2.0 features.
+:::
+
+::: {.week-card}
+[Week 6]{.week-label}
+
+### [Speaker Diarization](week6.qmd)
+Who spoke when: Whisper segments, speaker embeddings and clustering.
+:::
+
+::: {.week-card}
+[Week 7]{.week-label}
+
+### [Speech Recognition](week7.qmd)
+Fine-tuning wav2vec 2.0 with CTC loss and measuring word error rate.
+:::
+
+::: {.week-card}
+[Week 8]{.week-label}
+
+### [Text-to-Speech](week8.qmd)
+From unit selection to Tacotron 2 and FastSpeech, and fine-tuning SpeechT5.
+:::
+
+:::
+
+## Vision · Weeks 9–12
+
+::: {.week-grid}
+
+::: {.week-card}
+[Week 9]{.week-label}
+
+### [Object Recognition](week9.qmd)
+Computer vision tasks, CNN basics, and LeNet to ResNet for image classification.
+:::
+
+::: {.week-card}
+[Week 10]{.week-label}
+
+### [Object Detection](week10.qmd)
+R-CNN, Fast and Faster R-CNN, YOLO, and evaluating detectors with mAP.
+:::
+
+::: {.week-card}
+[Week 11]{.week-label}
+
+### [Depth Estimation](week11.qmd)
+Depth from stereo and from a single image, supervised and unsupervised.
+:::
+
+::: {.week-card}
+[Week 12]{.week-label}
+
+### [Image Restoration](week12.qmd)
+Denoising with MPRNet, super-resolution with SRGAN, and deblurring with LaKDNet.
+:::
+
+:::
+
+## Weekly plan
+
+| Week | Module | Topic | Slides | Notebooks |
+|:----:|--------|-------|--------|-----------|
+| 1 | NLP | Recap of NN models, Roadmap, Datasets | [Lecture 1](slides/dlp-lecture-1.pdf) | [Datasets](week1.qmd#notebook-working-with-hugging-face-datasets) |
+| 2 | NLP | Tokenisation, HF Tokenizers | [Lecture 2](slides/dlp-lecture-2.pdf) | [Tokenizer](week2.qmd#notebook-building-and-training-a-tokenizer) |
+| 3 | NLP | Language Modelling, GPT, Pre-training | [Lecture 3](slides/dlp-lecture-3.pdf) | [Pre-training GPT-2](week3.qmd#notebook-pre-training-gpt-2-from-scratch) |
+| 4 | NLP | Fine-tuning, Prompting, Instruction and Preference Tuning | [Lecture 4](slides/dlp-lecture-4.pdf) | [3 notebooks + Unsloth](week4.qmd#notebooks) |
+| 5 | Audio | Speech basics, Spoken Language Identification | [Notes](slides/speech-part-1.pdf) | [Language ID](week5.qmd#notebook-spoken-language-identification) |
+| 6 | Audio | Speaker Diarization | [Notes](slides/speech-part-2.pdf) | [Diarization](week6.qmd#notebook-speaker-diarization) |
+| 7 | Audio | Automatic Speech Recognition | — | [wav2vec 2.0 ASR](week7.qmd#notebook-fine-tuning-wav2vec-2.0-for-speech-recognition) |
+| 8 | Audio | Text-to-Speech Synthesis | [TTS slides](slides/speech-part-3-tts.pdf) | [SpeechT5 TTS](week8.qmd#notebook-fine-tuning-speecht5-for-text-to-speech) |
+| 9 | Vision | Intro to CV, Object Recognition | [Intro](slides/cv-intro.pdf) · [Recognition](slides/cv-object-recognition.pdf) | [2 Kaggle notebooks](week9.qmd#notebooks) |
+| 10 | Vision | Object Detection | [Detection](slides/cv-object-detection.pdf) | [R-CNN · YOLO](week10.qmd#notebooks) |
+| 11 | Vision | Depth Estimation from a Single Image | [Depth](slides/cv-depth-estimation.pdf) | [Depth map](week11.qmd#notebook-depth-map-prediction) |
+| 12 | Vision | Denoising, Super-resolution, Deblurring | [Restoration](slides/cv-image-preprocessing.pdf) | [3 notebooks](week12.qmd#notebooks) |
 
 ## Prerequisites
 
 - Python and PyTorch basics.
-- The neural network architectures from the Deep Learning course (MLP, CNN, RNN, Transformer); Week 1 recaps them.
-- A GPU helps from Week 3 onwards. Google Colab works for most notebooks; see [Resources](resources.qmd) for setting up a local environment.
-
-## Website navigation
-
-- **Week 1 – Week 4**: lecture summary, embedded slides and the notebooks for that week.
-- **Notebooks**: all programming notebooks in one place.
-- **Resources**: environment setup, the optional evaluation script, and further reading.
+- The neural network architectures from the Deep Learning course (MLP, CNN, RNN, Transformer); Weeks 1 and 9 recap them.
+- A GPU for training. Google Colab and Kaggle work for the notebooks; see [Resources](resources.qmd) for setting up a local environment.

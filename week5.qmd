@@ -1,0 +1,41 @@
+---
+title: "Week 5 · Speech Basics and Spoken Language Identification"
+toc: true
+---
+
+## Overview
+
+The Audio module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is **spoken language identification**: given an audio clip, decide which language is being spoken.
+
+## Topics covered
+
+- Speech as a signal $s(t)$ that varies over time, and how it compares with handwriting or printed text, where letters are clear building blocks.
+- The main speech tasks: speech recognition (speech to text), language identification, speaker diarization and text-to-speech.
+- Spoken language identification as a classification problem over audio clips.
+- Using a pre-trained speech model (wav2vec 2.0) as a feature extractor, and training a small classifier on top of its features.
+
+## Lecture notes
+
+These are the handwritten notes from the lecture.
+
+<iframe class="slide-frame" src="slides/speech-part-1.pdf" title="Week 5 lecture notes"></iframe>
+
+::: {.btn-row}
+[Open notes in a new tab](slides/speech-part-1.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/speech-part-1.pdf){.btn .btn-outline-secondary download="speech-part-1.pdf"}
+:::
+
+## Notebook: Spoken Language Identification
+
+In this notebook you will:
+
+- Stream English, Spanish and Romanian clips from the [VoxPopuli](https://huggingface.co/datasets/facebook/voxpopuli) dataset.
+- Extract audio features with the pre-trained `facebook/wav2vec2-base-960h` model.
+- Train a neural network classifier on the features and measure its accuracy on a held-out test set.
+
+::: {.btn-row}
+[Read the notebook](notebooks/Week-5_lecture_colab.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb){.btn .btn-outline-secondary}
+[Requirements](files/week5-requirements.txt){.btn .btn-outline-secondary}
+:::
