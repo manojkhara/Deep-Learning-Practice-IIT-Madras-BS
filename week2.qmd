@@ -1,0 +1,54 @@
+---
+title: "Week 2 · Tokenisation and HF Tokenizers"
+toc: true
+---
+
+## Overview
+
+Language models do not see words; they see token IDs. This week explains how text is split into tokens, compares the main sub-word algorithms, and shows how to build and train a tokenizer with 🤗 Tokenizers.
+
+## Topics covered
+
+**Why tokenisation matters**
+
+- Where the tokenizer sits in the training pipeline, and how vocabulary size sets the size of the embedding table.
+- Problems with splitting on whitespace, for example in languages such as Japanese that do not separate words.
+- Trade-offs in choosing a vocabulary: a moderate size, handling unknown words, and staying language-agnostic.
+
+**Module 1 – Tokenisation algorithms**
+
+- Character-level, word-level and sub-word tokenisation.
+- **Byte Pair Encoding (BPE)**: pre-processing steps, the merge algorithm, a worked example, and tokenising new text.
+- **WordPiece**: merging pairs by likelihood instead of raw frequency.
+- **SentencePiece (Unigram)**: scoring candidate segmentations and pruning the vocabulary.
+- Quirks that sub-word tokenisation causes in LLMs, such as difficulty spelling words.
+
+**Module 2 – HF Tokenizers**
+
+- The pipeline components: normaliser, pre-tokeniser, model (algorithm) and post-processor.
+- The core `Tokenizer` class, training with `train_from_iterator`, and the `Encoding` object.
+- Customising each component.
+
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/dlp-lecture-2.pdf" title="Week 2 lecture slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/dlp-lecture-2.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/dlp-lecture-2.pdf){.btn .btn-outline-secondary download="dlp-lecture-2.pdf"}
+:::
+
+## Notebook: Building and Training a Tokenizer
+
+In this notebook you will:
+
+- Set up a tokenisation pipeline and train the tokenizer.
+- Encode input samples, singly or in a batch, and test the implementation.
+- Save and load the tokenizer, and decode token IDs back to text.
+- Wrap the tokenizer with the `PreTrainedTokenizer` class and save it.
+
+::: {.btn-row}
+[Read the notebook](notebooks/Tokenizer.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb){.btn .btn-outline-secondary}
+:::

@@ -1,0 +1,28 @@
+# Deep Learning Practice – NLP (IIT Madras BS)
+
+Course website with the lecture slides and Hugging Face notebooks for Weeks 1–4.
+
+**Live site:** https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/
+
+## How this repository is organised
+
+| Path | What it holds |
+|------|---------------|
+| `index.qmd`, `week1.qmd` … `week4.qmd`, `notebooks.qmd`, `resources.qmd` | Site pages (Markdown) |
+| `notebooks/` | Jupyter notebooks, rendered as pages on the site |
+| `slides/` | Lecture slides (PDF) |
+| `files/` | Downloads (`requirements.txt`, evaluation script) |
+| `_quarto.yml` | Site settings and top menu |
+| `docs/` | The built website that GitHub Pages serves (generated, do not edit by hand) |
+
+## Updating the site
+
+1. Install [Quarto](https://quarto.org/docs/get-started/).
+2. Edit or add pages / notebooks, and add new pages to the menu in `_quarto.yml`.
+3. Run `quarto render` in this folder, then commit and push everything, including `docs/`.
+
+Notebooks are not re-executed when the site is built; the outputs saved in each `.ipynb` are shown as they are.
+
+## Credits
+
+Lecture slides: Prof. Mitesh M. Khapra (AI4Bharat, IIT Madras). Notebooks: Arun Prakash A, [Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face) (MIT licence).

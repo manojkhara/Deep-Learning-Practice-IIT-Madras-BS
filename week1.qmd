@@ -1,0 +1,58 @@
+---
+title: "Week 1 · Recap, Roadmap and Datasets"
+toc: true
+---
+
+## Overview
+
+The first week sets the stage. It recaps the four neural network architectures from the Deep Learning course, lays out the roadmap for the module, and introduces 🤗 Datasets, the first piece of the Hugging Face pipeline.
+
+## Topics covered
+
+**Module 1 – Natural Language Processing**
+
+- What NLP is, with examples such as named-entity recognition and translation.
+- How methods evolved: statistical n-gram models, task-specific neural models, and task-agnostic Transformers.
+- Recap of MLP, CNN, RNN and Transformer models, and how each is written in PyTorch.
+- The experimental setup used throughout the course: dataset → encode text → initialise model → train → decode predictions → evaluate.
+- The Hugging Face Hub and its libraries: `datasets`, `tokenizers`, `transformers`, `evaluate` and `accelerate`.
+
+**Module 2 – Roadmap**
+
+- From RNN-based to Transformer-based models for NLP.
+- Language modelling as a single model that responds to prompts for many tasks.
+- What each week of the module covers.
+
+**Module 3 – Datasets**
+
+- NLP tasks and their labelled datasets.
+- Pre-training corpora and their scale (BookCorpus, Wikipedia, WebText and larger web crawls).
+- Why a single, uniform interface for datasets of many formats and sizes is useful.
+
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/dlp-lecture-1.pdf" title="Week 1 lecture slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/dlp-lecture-1.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/dlp-lecture-1.pdf){.btn .btn-outline-secondary download="dlp-lecture-1.pdf"}
+:::
+
+## Notebook: Working with Hugging Face Datasets
+
+In this notebook you will:
+
+- Load datasets in different formats.
+- Understand the structure of a loaded dataset.
+- Access and manipulate samples: **concatenate**, **interleave**, **map** and **filter**.
+
+::: {.btn-row}
+[Read the notebook](notebooks/Datasets.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb){.btn .btn-outline-secondary}
+:::
+
+::: {.callout-note}
+## Questions to ponder
+What is pre-training? What are tokens? Are tokens and the words in a sentence the same thing? Week 2 answers these.
+:::

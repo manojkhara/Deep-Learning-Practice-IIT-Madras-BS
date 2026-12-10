@@ -1,0 +1,21 @@
+---
+title: "Notebooks"
+toc: true
+---
+
+All programming notebooks for Weeks 1–4. Each one can be read on this site (with saved outputs), opened in Google Colab, or viewed and downloaded on GitHub.
+
+::: {.callout-tip}
+## Running the notebooks
+In Colab, install any missing package with `!pip install <package-name>` in a code cell. To run them locally, see [Resources](resources.qmd).
+:::
+
+| Week | Notebook | What it covers | Links |
+|:----:|----------|----------------|-------|
+| 1 | Working with Hugging Face Datasets | Loading, inspecting and transforming datasets | [Read](notebooks/Datasets.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb) |
+| 2 | Building and Training a Tokenizer | Training, encoding, decoding and saving a tokenizer | [Read](notebooks/Tokenizer.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb) |
+| 3 | Pre-training GPT-2 from Scratch | CLM pre-training on BookCorpus and text generation | [Read](notebooks/PreTraining_GPT.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb) |
+| 4 | Continued Pre-training of Llama 3.2 1B | PEFT (LoRA) with quantization | [Read](notebooks/ContPreTrain-Peft-quantize.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb) |
+| 4 | Task-specific Fine-tuning | Sentiment classification on IMDB | [Read](notebooks/Task-Specific-FineTuning.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb) |
+| 4 | Task-specific Fine-tuning with LoRA | Classification head vs. LoRA adapters | [Read](notebooks/Task-Specific-FineTuning-LoRA.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb) |
+| 4 | Instruction tuning (Unsloth) | Supervised instruction tuning | [Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing) |

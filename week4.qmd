@@ -1,0 +1,83 @@
+---
+title: "Week 4 · Adapting to Downstream Tasks"
+toc: true
+---
+
+## Overview
+
+A pre-trained model predicts the next token, but we usually want it to classify, summarise or follow instructions. This week covers the ways to adapt a pre-trained model, from full fine-tuning to prompting, and applies them to Llama 3.2 1B.
+
+## Topics covered
+
+**Fine-tuning**
+
+- Fine-tuning a separate copy of the model for each downstream task.
+- Text classification: adding a classification head, and freezing the pre-trained weights versus updating all of them.
+- The memory cost of fine-tuning large models, and why it pushes us towards parameter-efficient methods.
+- **PEFT and quantization**: training a small number of extra parameters (for example, LoRA) on a model stored at lower precision.
+
+**Prompting and emerging abilities**
+
+- Zero-shot and few-shot learning: adapting a model without explicit supervision.
+- How the ability to learn from a few examples grows with model size (GPT-2 1.5B to GPT-3 175B).
+- Prompting as a way to steer the model to a specific task.
+
+**Instruction and preference tuning**
+
+- **Instruction tuning**: supervised fine-tuning on many tasks phrased as instructions, to improve zero-shot behaviour.
+- **Preference tuning via RLHF**: aligning the model with what people actually want.
+- A map of fine-tuning approaches: task-specific vs. task-agnostic, full fine-tuning vs. PEFT.
+
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/dlp-lecture-4.pdf" title="Week 4 lecture slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/dlp-lecture-4.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/dlp-lecture-4.pdf){.btn .btn-outline-secondary download="dlp-lecture-4.pdf"}
+:::
+
+## Notebooks
+
+### Continued pre-training of Llama 3.2 1B (PEFT + quantization)
+
+Continue pre-training Llama 3.2 1B on new text, using LoRA adapters on a quantized model to fit in limited GPU memory.
+
+::: {.btn-row}
+[Read the notebook](notebooks/ContPreTrain-Peft-quantize.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb){.btn .btn-outline-secondary}
+:::
+
+### Task-specific fine-tuning (classification)
+
+Adapt Llama 3.2 1B for sentiment classification on IMDB: compare a randomly initialised classification head with one that has been fine-tuned.
+
+::: {.btn-row}
+[Read the notebook](notebooks/Task-Specific-FineTuning.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb){.btn .btn-outline-secondary}
+:::
+
+### Task-specific fine-tuning with LoRA
+
+Fine-tune the classification head first, then add LoRA adapters and compare the results.
+
+::: {.btn-row}
+[Read the notebook](notebooks/Task-Specific-FineTuning-LoRA.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb){.btn .btn-outline-secondary}
+:::
+
+### Instruction tuning
+
+Instruction tuning uses an external notebook from Unsloth.
+
+::: {.btn-row}
+[Open the Unsloth notebook in Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing){.btn .btn-outline-primary}
+:::
+
+::: {.callout-note}
+## Access to Llama 3.2
+Llama 3.2 models on the Hugging Face Hub are gated. Accept the licence on the model page and log in with a Hugging Face access token before running these notebooks. Never paste your token into a notebook that you share.
+:::

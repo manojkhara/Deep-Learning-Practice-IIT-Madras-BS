@@ -1,0 +1,71 @@
+---
+title: "Deep Learning Practice – NLP"
+subtitle: "Modern NLP with Hugging Face · Weeks 1–4"
+toc: true
+---
+
+## Course overview
+
+This site collects the lecture slides and programming notebooks for the **NLP module of Deep Learning Practice** in the IIT Madras BS degree. Over four weeks you build a complete language-modelling workflow with the Hugging Face ecosystem: load and prepare data, train a tokenizer, pre-train a GPT-2 model, and adapt a pre-trained Llama 3.2 1B model to downstream tasks.
+
+Every week follows the same pipeline, adding one stage at a time:
+
+**Dataset → Tokenizer (encode text) → Initialise model → Train → Decode predictions → Evaluate**
+
+::: {.callout-tip}
+## How to use this site
+Open the page for the week, go through the lecture slides first, then work through the notebook. Each notebook can be read here, opened directly in Google Colab, or downloaded from GitHub.
+:::
+
+## Weekly plan
+
+::: {.week-grid}
+
+::: {.week-card}
+[Week 1]{.week-label}
+
+### [Datasets](week1.qmd)
+Recap of neural network architectures, the course roadmap, and loading and transforming data with 🤗 Datasets.
+:::
+
+::: {.week-card}
+[Week 2]{.week-label}
+
+### [Tokenizers](week2.qmd)
+BPE, WordPiece and SentencePiece, and training your own tokenizer with 🤗 Tokenizers.
+:::
+
+::: {.week-card}
+[Week 3]{.week-label}
+
+### [Pre-training GPT-2](week3.qmd)
+Language modelling, the GPT architecture, and pre-training GPT-2 on BookCorpus with 🤗 Transformers.
+:::
+
+::: {.week-card}
+[Week 4]{.week-label}
+
+### [Fine-tuning Llama 3.2 1B](week4.qmd)
+Fine-tuning, PEFT and quantization, LoRA, prompting, instruction tuning and preference tuning.
+:::
+
+:::
+
+| Week | Topic | Slides | Notebooks |
+|:----:|-------|--------|-----------|
+| 1 | Recap of NN models, Roadmap, Datasets | [Lecture 1](slides/dlp-lecture-1.pdf) | [Datasets](notebooks/Datasets.ipynb) |
+| 2 | Tokenisation, HF Tokenizers | [Lecture 2](slides/dlp-lecture-2.pdf) | [Tokenizer](notebooks/Tokenizer.ipynb) |
+| 3 | Language Modelling, GPT, Pre-training with HF Transformers | [Lecture 3](slides/dlp-lecture-3.pdf) | [Pre-training GPT-2](notebooks/PreTraining_GPT.ipynb) |
+| 4 | Adapting to Downstream Tasks: Fine-tuning, Prompting, Instruction and Preference Tuning | [Lecture 4](slides/dlp-lecture-4.pdf) | [Continued pre-training](notebooks/ContPreTrain-Peft-quantize.ipynb) · [Fine-tuning](notebooks/Task-Specific-FineTuning.ipynb) · [Fine-tuning with LoRA](notebooks/Task-Specific-FineTuning-LoRA.ipynb) |
+
+## Prerequisites
+
+- Python and PyTorch basics.
+- The neural network architectures from the Deep Learning course (MLP, CNN, RNN, Transformer); Week 1 recaps them.
+- A GPU helps from Week 3 onwards. Google Colab works for most notebooks; see [Resources](resources.qmd) for setting up a local environment.
+
+## Website navigation
+
+- **Week 1 – Week 4**: lecture summary, embedded slides and the notebooks for that week.
+- **Notebooks**: all programming notebooks in one place.
+- **Resources**: environment setup, the optional evaluation script, and further reading.

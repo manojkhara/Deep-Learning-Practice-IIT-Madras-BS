@@ -1,0 +1,50 @@
+---
+title: "Resources"
+toc: true
+---
+
+## Setting up your environment
+
+The notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:
+
+1. Create and activate a virtual environment.
+2. Download [`requirements.txt`](files/requirements.txt) and install everything in it:
+
+```bash
+python -m venv dlp-env
+source dlp-env/bin/activate        # on Windows: dlp-env\Scripts\activate
+pip install -r requirements.txt
+```
+
+If you use Google Colab, most packages are already installed; add any missing one with `!pip install <package-name>` in a code cell.
+
+## Optional: evaluating language models
+
+You can evaluate a language model on a benchmark using only a CPU. The script [`eval_mmlu_cli.py`](files/eval_mmlu_cli.py) scores a Hugging Face model (GPT-2 by default) on MMLU, prints the score and saves a plot of per-subject scores.
+
+```bash
+python eval_mmlu_cli.py --model gpt2 --num_samples 25
+```
+
+![GPT-2 scores on MMLU subjects](notebooks/images/gpt2_mmlu_scores.png){fig-alt="Bar chart of GPT-2 accuracy across MMLU subjects"}
+
+::: {.callout-warning}
+## Comparing models fairly
+The scores of generative models are sensitive to small details such as the exact prompt format, so averages from different scripts are not comparable. Use [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) to compare models on standard academic benchmarks. Think about it: what is the problem with simply averaging the scores across subjects?
+:::
+
+- [Original MMLU evaluation script (for OpenAI models)](https://github.com/hendrycks/test/blob/master/evaluate.py)
+
+## Hugging Face documentation
+
+- [🤗 Datasets](https://huggingface.co/docs/datasets)
+- [🤗 Tokenizers](https://huggingface.co/docs/tokenizers)
+- [🤗 Transformers](https://huggingface.co/docs/transformers)
+- [🤗 PEFT](https://huggingface.co/docs/peft)
+- [🤗 Evaluate](https://huggingface.co/docs/evaluate)
+- [🤗 Accelerate](https://huggingface.co/docs/accelerate)
+
+## Credits
+
+- **Lecture slides**: Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras.
+- **Notebooks**: Arun Prakash A, from [Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face) (MIT licence).

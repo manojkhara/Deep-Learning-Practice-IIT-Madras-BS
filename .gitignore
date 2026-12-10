@@ -1,0 +1,6 @@
+/.quarto/
+*_files/libs/
+.ipynb_checkpoints/
+__pycache__/
+
+**/*.quarto_ipynb

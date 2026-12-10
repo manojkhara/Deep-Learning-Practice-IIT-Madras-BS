@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "notebooks/*.ipynb"
+  resources:
+    - slides/*.pdf
+    - files/*
+    - .nojekyll
+
+website:
+  title: "Deep Learning Practice – NLP"
+  description: "Weekly slides and Hugging Face notebooks for the NLP module of Deep Learning Practice (IIT Madras BS)."
+  site-url: "https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/"
+  repo-url: "https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS"
+  page-navigation: true
+  search: true
+  navbar:
+    left:
+      - text: "Week 1"
+        href: week1.qmd
+      - text: "Week 2"
+        href: week2.qmd
+      - text: "Week 3"
+        href: week3.qmd
+      - text: "Week 4"
+        href: week4.qmd
+      - text: "Notebooks"
+        href: notebooks.qmd
+      - text: "Resources"
+        href: resources.qmd
+    right:
+      - icon: github
+        href: "https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS"
+        aria-label: GitHub repository
+  page-footer:
+    left: "Lecture slides: Prof. Mitesh M. Khapra (AI4Bharat, IIT Madras). Notebooks: Arun Prakash A ([MIT licence](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face))."
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    link-external-newwindow: true
+
+execute:
+  enabled: false
