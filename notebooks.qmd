@@ -3,7 +3,7 @@ title: "Notebooks"
 toc: true
 ---
 
-All programming notebooks for the course, by module. NLP and Audio notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive.
+All programming notebooks for the course, by module. NLP and Speech notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive.
 
 ::: {.callout-tip}
 ## Running the notebooks
@@ -22,7 +22,7 @@ In Colab, install any missing package with `!pip install <package-name>` in a co
 | 4 | Task-specific Fine-tuning with LoRA | Classification head vs. LoRA adapters | [Read](notebooks/Task-Specific-FineTuning-LoRA.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb) |
 | 4 | Instruction tuning (Unsloth) | Supervised instruction tuning | [Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing) |
 
-## Audio · Weeks 5–8
+## Speech · Weeks 5–8
 
 | Week | Notebook | What it covers | Links |
 |:----:|----------|----------------|-------|

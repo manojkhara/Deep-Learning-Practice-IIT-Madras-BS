@@ -5,7 +5,7 @@ toc: true
 
 ## Overview
 
-The Audio module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is **spoken language identification**: given an audio clip, decide which language is being spoken.
+The Speech module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is **spoken language identification**: given an audio clip, decide which language is being spoken.
 
 ## Topics covered
 

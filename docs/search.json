@@ -284,14 +284,14 @@
     "href": "week5.html",
     "title": "Week 5 · Speech Basics and Spoken Language Identification",
     "section": "",
-    "text": "The Audio module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is spoken language identification: given an audio clip, decide which language is being spoken."
+    "text": "The Speech module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is spoken language identification: given an audio clip, decide which language is being spoken."
   },
   {
     "objectID": "week5.html#overview",
     "href": "week5.html#overview",
     "title": "Week 5 · Speech Basics and Spoken Language Identification",
     "section": "",
-    "text": "The Audio module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is spoken language identification: given an audio clip, decide which language is being spoken."
+    "text": "The Speech module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is spoken language identification: given an audio clip, decide which language is being spoken."
   },
   {
     "objectID": "week5.html#topics-covered",
@@ -424,14 +424,14 @@
     "href": "resources.html",
     "title": "Resources",
     "section": "",
-    "text": "The NLP notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:\n\nCreate and activate a virtual environment.\nDownload requirements.txt and install everything in it:\n\npython -m venv dlp-env\nsource dlp-env/bin/activate        # on Windows: dlp-env\\Scripts\\activate\npip install -r requirements.txt\nIf you use Google Colab, most packages are already installed; add any missing one with !pip install &lt;package-name&gt; in a code cell.\n\n\nThe Audio notebooks were written for Google Colab. Each week has its own list of package versions:\n\nWeek 5 requirements · Week 6 requirements · Week 7 requirements · Week 8 requirements\n\nThe Week 5, 7 and 8 files are full snapshots of the Colab environment. Use them to look up the version of a specific package rather than installing the whole list."
+    "text": "The NLP notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:\n\nCreate and activate a virtual environment.\nDownload requirements.txt and install everything in it:\n\npython -m venv dlp-env\nsource dlp-env/bin/activate        # on Windows: dlp-env\\Scripts\\activate\npip install -r requirements.txt\nIf you use Google Colab, most packages are already installed; add any missing one with !pip install &lt;package-name&gt; in a code cell.\n\n\nThe Speech notebooks were written for Google Colab. Each week has its own list of package versions:\n\nWeek 5 requirements · Week 6 requirements · Week 7 requirements · Week 8 requirements\n\nThe Week 5, 7 and 8 files are full snapshots of the Colab environment. Use them to look up the version of a specific package rather than installing the whole list."
   },
   {
     "objectID": "resources.html#setting-up-your-environment",
     "href": "resources.html#setting-up-your-environment",
     "title": "Resources",
     "section": "",
-    "text": "The NLP notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:\n\nCreate and activate a virtual environment.\nDownload requirements.txt and install everything in it:\n\npython -m venv dlp-env\nsource dlp-env/bin/activate        # on Windows: dlp-env\\Scripts\\activate\npip install -r requirements.txt\nIf you use Google Colab, most packages are already installed; add any missing one with !pip install &lt;package-name&gt; in a code cell.\n\n\nThe Audio notebooks were written for Google Colab. Each week has its own list of package versions:\n\nWeek 5 requirements · Week 6 requirements · Week 7 requirements · Week 8 requirements\n\nThe Week 5, 7 and 8 files are full snapshots of the Colab environment. Use them to look up the version of a specific package rather than installing the whole list."
+    "text": "The NLP notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:\n\nCreate and activate a virtual environment.\nDownload requirements.txt and install everything in it:\n\npython -m venv dlp-env\nsource dlp-env/bin/activate        # on Windows: dlp-env\\Scripts\\activate\npip install -r requirements.txt\nIf you use Google Colab, most packages are already installed; add any missing one with !pip install &lt;package-name&gt; in a code cell.\n\n\nThe Speech notebooks were written for Google Colab. Each week has its own list of package versions:\n\nWeek 5 requirements · Week 6 requirements · Week 7 requirements · Week 8 requirements\n\nThe Week 5, 7 and 8 files are full snapshots of the Colab environment. Use them to look up the version of a specific package rather than installing the whole list."
   },
   {
     "objectID": "resources.html#optional-evaluating-language-models",
@@ -459,14 +459,14 @@
     "href": "index.html",
     "title": "Deep Learning Practice",
     "section": "",
-    "text": "This site collects the lecture slides and programming notebooks for Deep Learning Practice in the IIT Madras BS degree. The course has three modules of four weeks each:\n\nNLP (Weeks 1–4): build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.\nAudio (Weeks 5–8): work with speech: identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.\nVision (Weeks 9–12): CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.\n\n\n\n\n\n\n\nTipHow to use this site\n\n\n\nOpen the page for the week from the NLP, Audio or Vision menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site."
+    "text": "This site collects the lecture slides and programming notebooks for Deep Learning Practice in the IIT Madras BS degree. The course has three modules of four weeks each:\n\nNLP (Weeks 1–4): build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.\nSpeech (Weeks 5–8): identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.\nVision (Weeks 9–12): CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.\n\n\n\n\n\n\n\nTipHow to use this site\n\n\n\nOpen the page for the week from the NLP, Speech or Vision menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site."
   },
   {
     "objectID": "index.html#course-overview",
     "href": "index.html#course-overview",
     "title": "Deep Learning Practice",
     "section": "",
-    "text": "This site collects the lecture slides and programming notebooks for Deep Learning Practice in the IIT Madras BS degree. The course has three modules of four weeks each:\n\nNLP (Weeks 1–4): build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.\nAudio (Weeks 5–8): work with speech: identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.\nVision (Weeks 9–12): CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.\n\n\n\n\n\n\n\nTipHow to use this site\n\n\n\nOpen the page for the week from the NLP, Audio or Vision menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site."
+    "text": "This site collects the lecture slides and programming notebooks for Deep Learning Practice in the IIT Madras BS degree. The course has three modules of four weeks each:\n\nNLP (Weeks 1–4): build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.\nSpeech (Weeks 5–8): identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.\nVision (Weeks 9–12): CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.\n\n\n\n\n\n\n\nTipHow to use this site\n\n\n\nOpen the page for the week from the NLP, Speech or Vision menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site."
   },
   {
     "objectID": "index.html#nlp-weeks-14",
@@ -476,11 +476,11 @@
     "text": "NLP · Weeks 1–4\n\n\nWeek 1\n\nDatasets\nRecap of neural network architectures, the course roadmap, and loading and transforming data with 🤗 Datasets.\n\n\n\nWeek 2\n\nTokenizers\nBPE, WordPiece and SentencePiece, and training your own tokenizer with 🤗 Tokenizers.\n\n\n\nWeek 3\n\nPre-training GPT-2\nLanguage modelling, the GPT architecture, and pre-training GPT-2 on BookCorpus with 🤗 Transformers.\n\n\n\nWeek 4\n\nFine-tuning Llama 3.2 1B\nFine-tuning, PEFT and quantization, LoRA, prompting, instruction tuning and preference tuning."
   },
   {
-    "objectID": "index.html#audio-weeks-58",
-    "href": "index.html#audio-weeks-58",
+    "objectID": "index.html#speech-weeks-58",
+    "href": "index.html#speech-weeks-58",
     "title": "Deep Learning Practice",
-    "section": "Audio · Weeks 5–8",
-    "text": "Audio · Weeks 5–8\n\n\nWeek 5\n\nLanguage Identification\nSpeech as a signal, and identifying the spoken language with wav2vec 2.0 features.\n\n\n\nWeek 6\n\nSpeaker Diarization\nWho spoke when: Whisper segments, speaker embeddings and clustering.\n\n\n\nWeek 7\n\nSpeech Recognition\nFine-tuning wav2vec 2.0 with CTC loss and measuring word error rate.\n\n\n\nWeek 8\n\nText-to-Speech\nFrom unit selection to Tacotron 2 and FastSpeech, and fine-tuning SpeechT5."
+    "section": "Speech · Weeks 5–8",
+    "text": "Speech · Weeks 5–8\n\n\nWeek 5\n\nLanguage Identification\nSpeech as a signal, and identifying the spoken language with wav2vec 2.0 features.\n\n\n\nWeek 6\n\nSpeaker Diarization\nWho spoke when: Whisper segments, speaker embeddings and clustering.\n\n\n\nWeek 7\n\nSpeech Recognition\nFine-tuning wav2vec 2.0 with CTC loss and measuring word error rate.\n\n\n\nWeek 8\n\nText-to-Speech\nFrom unit selection to Tacotron 2 and FastSpeech, and fine-tuning SpeechT5."
   },
   {
     "objectID": "index.html#vision-weeks-912",
@@ -494,7 +494,7 @@
     "href": "index.html#weekly-plan",
     "title": "Deep Learning Practice",
     "section": "Weekly plan",
-    "text": "Weekly plan\n\n\n\nWeek\nModule\nTopic\nSlides\nNotebooks\n\n\n\n\n1\nNLP\nRecap of NN models, Roadmap, Datasets\nLecture 1\nDatasets\n\n\n2\nNLP\nTokenisation, HF Tokenizers\nLecture 2\nTokenizer\n\n\n3\nNLP\nLanguage Modelling, GPT, Pre-training\nLecture 3\nPre-training GPT-2\n\n\n4\nNLP\nFine-tuning, Prompting, Instruction and Preference Tuning\nLecture 4\n3 notebooks + Unsloth\n\n\n5\nAudio\nSpeech basics, Spoken Language Identification\nNotes\nLanguage ID\n\n\n6\nAudio\nSpeaker Diarization\nNotes\nDiarization\n\n\n7\nAudio\nAutomatic Speech Recognition\n—\nwav2vec 2.0 ASR\n\n\n8\nAudio\nText-to-Speech Synthesis\nTTS slides\nSpeechT5 TTS\n\n\n9\nVision\nIntro to CV, Object Recognition\nIntro · Recognition\n2 Kaggle notebooks\n\n\n10\nVision\nObject Detection\nDetection\nR-CNN · YOLO\n\n\n11\nVision\nDepth Estimation from a Single Image\nDepth\nDepth map\n\n\n12\nVision\nDenoising, Super-resolution, Deblurring\nRestoration\n3 notebooks"
+    "text": "Weekly plan\n\n\n\nWeek\nModule\nTopic\nSlides\nNotebooks\n\n\n\n\n1\nNLP\nRecap of NN models, Roadmap, Datasets\nLecture 1\nDatasets\n\n\n2\nNLP\nTokenisation, HF Tokenizers\nLecture 2\nTokenizer\n\n\n3\nNLP\nLanguage Modelling, GPT, Pre-training\nLecture 3\nPre-training GPT-2\n\n\n4\nNLP\nFine-tuning, Prompting, Instruction and Preference Tuning\nLecture 4\n3 notebooks + Unsloth\n\n\n5\nSpeech\nSpeech basics, Spoken Language Identification\nNotes\nLanguage ID\n\n\n6\nSpeech\nSpeaker Diarization\nNotes\nDiarization\n\n\n7\nSpeech\nAutomatic Speech Recognition\n—\nwav2vec 2.0 ASR\n\n\n8\nSpeech\nText-to-Speech Synthesis\nTTS slides\nSpeechT5 TTS\n\n\n9\nVision\nIntro to CV, Object Recognition\nIntro · Recognition\n2 Kaggle notebooks\n\n\n10\nVision\nObject Detection\nDetection\nR-CNN · YOLO\n\n\n11\nVision\nDepth Estimation from a Single Image\nDepth\nDepth map\n\n\n12\nVision\nDenoising, Super-resolution, Deblurring\nRestoration\n3 notebooks"
   },
   {
     "objectID": "index.html#prerequisites",
@@ -508,7 +508,7 @@
     "href": "notebooks.html",
     "title": "Notebooks",
     "section": "",
-    "text": "All programming notebooks for the course, by module. NLP and Audio notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive."
+    "text": "All programming notebooks for the course, by module. NLP and Speech notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive."
   },
   {
     "objectID": "notebooks.html#nlp-weeks-14",
@@ -518,11 +518,11 @@
     "text": "NLP · Weeks 1–4\n\n\n\nWeek\nNotebook\nWhat it covers\nLinks\n\n\n\n\n1\nWorking with Hugging Face Datasets\nLoading, inspecting and transforming datasets\nRead · Colab · GitHub\n\n\n2\nBuilding and Training a Tokenizer\nTraining, encoding, decoding and saving a tokenizer\nRead · Colab · GitHub\n\n\n3\nPre-training GPT-2 from Scratch\nCLM pre-training on BookCorpus and text generation\nRead · Colab · GitHub\n\n\n4\nContinued Pre-training of Llama 3.2 1B\nPEFT (LoRA) with quantization\nRead · Colab · GitHub\n\n\n4\nTask-specific Fine-tuning\nSentiment classification on IMDB\nRead · Colab · GitHub\n\n\n4\nTask-specific Fine-tuning with LoRA\nClassification head vs. LoRA adapters\nRead · Colab · GitHub\n\n\n4\nInstruction tuning (Unsloth)\nSupervised instruction tuning\nColab"
   },
   {
-    "objectID": "notebooks.html#audio-weeks-58",
-    "href": "notebooks.html#audio-weeks-58",
+    "objectID": "notebooks.html#speech-weeks-58",
+    "href": "notebooks.html#speech-weeks-58",
     "title": "Notebooks",
-    "section": "Audio · Weeks 5–8",
-    "text": "Audio · Weeks 5–8\n\n\n\nWeek\nNotebook\nWhat it covers\nLinks\n\n\n\n\n5\nSpoken Language Identification\nwav2vec 2.0 features + classifier on VoxPopuli\nRead · Colab · GitHub · Requirements\n\n\n6\nSpeaker Diarization\nWhisper, SpeechBrain embeddings, agglomerative clustering\nRead · Colab · GitHub · Requirements\n\n\n7\nFine-tuning wav2vec 2.0 for ASR\nCTC fine-tuning and WER\nRead · Colab · GitHub · Requirements\n\n\n8\nFine-tuning SpeechT5 for TTS\nSpeaker embeddings, Seq2Seq training, HiFi-GAN vocoder\nRead · Colab · GitHub · Requirements"
+    "section": "Speech · Weeks 5–8",
+    "text": "Speech · Weeks 5–8\n\n\n\nWeek\nNotebook\nWhat it covers\nLinks\n\n\n\n\n5\nSpoken Language Identification\nwav2vec 2.0 features + classifier on VoxPopuli\nRead · Colab · GitHub · Requirements\n\n\n6\nSpeaker Diarization\nWhisper, SpeechBrain embeddings, agglomerative clustering\nRead · Colab · GitHub · Requirements\n\n\n7\nFine-tuning wav2vec 2.0 for ASR\nCTC fine-tuning and WER\nRead · Colab · GitHub · Requirements\n\n\n8\nFine-tuning SpeechT5 for TTS\nSpeaker embeddings, Seq2Seq training, HiFi-GAN vocoder\nRead · Colab · GitHub · Requirements"
   },
   {
     "objectID": "notebooks.html#vision-weeks-912",
@@ -711,14 +711,14 @@
     "href": "week8.html",
     "title": "Week 8 · Text-to-Speech Synthesis",
     "section": "",
-    "text": "The last Audio week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language."
+    "text": "The last Speech week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language."
   },
   {
     "objectID": "week8.html#overview",
     "href": "week8.html#overview",
     "title": "Week 8 · Text-to-Speech Synthesis",
     "section": "",
-    "text": "The last Audio week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language."
+    "text": "The last Speech week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language."
   },
   {
     "objectID": "week8.html#topics-covered",

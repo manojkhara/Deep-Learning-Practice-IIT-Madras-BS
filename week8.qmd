@@ -5,7 +5,7 @@ toc: true
 
 ## Overview
 
-The last Audio week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language.
+The last Speech week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language.
 
 ## Topics covered
 

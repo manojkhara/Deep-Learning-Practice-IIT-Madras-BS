@@ -18,9 +18,9 @@ pip install -r requirements.txt
 
 If you use Google Colab, most packages are already installed; add any missing one with `!pip install <package-name>` in a code cell.
 
-### Audio notebooks (Weeks 5–8)
+### Speech notebooks (Weeks 5–8)
 
-The Audio notebooks were written for Google Colab. Each week has its own list of package versions:
+The Speech notebooks were written for Google Colab. Each week has its own list of package versions:
 
 - [Week 5 requirements](files/week5-requirements.txt) · [Week 6 requirements](files/week6-requirements.txt) · [Week 7 requirements](files/week7-requirements.txt) · [Week 8 requirements](files/week8-requirements.txt)
 

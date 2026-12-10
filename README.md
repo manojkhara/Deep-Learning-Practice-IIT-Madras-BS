@@ -1,6 +1,6 @@
 # Deep Learning Practice (IIT Madras BS)
 
-Course website with the lecture slides and notebooks for all 12 weeks: NLP (Weeks 1–4), Audio (Weeks 5–8) and Vision (Weeks 9–12).
+Course website with the lecture slides and notebooks for all 12 weeks: NLP (Weeks 1–4), Speech (Weeks 5–8) and Vision (Weeks 9–12).
 
 **Live site:** https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/
 
@@ -18,7 +18,7 @@ Course website with the lecture slides and notebooks for all 12 weeks: NLP (Week
 ## Updating the site
 
 1. Install [Quarto](https://quarto.org/docs/get-started/).
-2. Edit or add pages / notebooks, and add new pages to the NLP, Audio or Vision menu in `_quarto.yml`.
+2. Edit or add pages / notebooks, and add new pages to the NLP, Speech or Vision menu in `_quarto.yml`.
 3. Run `quarto render` in this folder, then commit and push everything, including `docs/`.
 
 Notebooks are not re-executed when the site is built; the outputs saved in each `.ipynb` are shown as they are.
