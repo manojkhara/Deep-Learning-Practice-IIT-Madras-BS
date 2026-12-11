@@ -6,10 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Arun Prakash A">
-<meta name="description" content="Continue pre-training Llama 3.2 1B on Tamil text from AI4Bharat’s Sangraha dataset using LoRA adapters and 8-bit quantization to fit the GPU memory budget.">
+<meta name="description" content="Continue pre-training Llama 3.2 1B using parameter-efficient fine-tuning (LoRA) and quantization.">
 
-<title>Week 4 notebook · Continual pre-training of Llama 3.2 1B – Deep Learning Practice</title>
+<title>Week 4 · Continued Pre-training of Llama 3.2 1B – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -115,7 +114,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -359,7 +357,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -374,7 +372,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../week7.html">
@@ -405,7 +403,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -442,8 +440,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#continual-pretraining-of-llama-3.2-1b" id="toc-continual-pretraining-of-llama-3.2-1b" class="nav-link active" data-scroll-target="#continual-pretraining-of-llama-3.2-1b">Continual Pretraining of Llama 3.2 1B</a></li>
-  <li><a href="#load-the-dataset" id="toc-load-the-dataset" class="nav-link" data-scroll-target="#load-the-dataset">Load the dataset</a></li>
+  <li><a href="#load-the-dataset" id="toc-load-the-dataset" class="nav-link active" data-scroll-target="#load-the-dataset">Load the dataset</a></li>
   <li><a href="#load-llama-3.2-1b-tokenizer" id="toc-load-llama-3.2-1b-tokenizer" class="nav-link" data-scroll-target="#load-llama-3.2-1b-tokenizer">Load Llama 3.2 1b tokenizer</a></li>
   <li><a href="#packing-sequence" id="toc-packing-sequence" class="nav-link" data-scroll-target="#packing-sequence">Packing Sequence</a></li>
   <li><a href="#data-collator" id="toc-data-collator" class="nav-link" data-scroll-target="#data-collator">Data Collator</a></li>
@@ -452,7 +449,7 @@ window.Quarto = {
   <li><a href="#training" id="toc-training" class="nav-link" data-scroll-target="#training">Training</a></li>
   <li><a href="#quantization" id="toc-quantization" class="nav-link" data-scroll-target="#quantization">Quantization</a></li>
   </ul>
-<div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb"><i class="bi bi-play-circle"></i>Open in Colab</a></li><li><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb"><i class="bi bi-github"></i>View / download on GitHub</a></li><li><a href="../week4.html"><i class="bi bi-arrow-left"></i>Back to Week 4</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -460,24 +457,18 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 4 notebook · Continual pre-training of Llama 3.2 1B</h1>
+<h1 class="title">Week 4 · Continued Pre-training of Llama 3.2 1B</h1>
 </div>
 
 <div>
   <div class="description">
-    Continue pre-training Llama 3.2 1B on Tamil text from AI4Bharat’s Sangraha dataset using LoRA adapters and 8-bit quantization to fit the GPU memory budget.
+    Continue pre-training Llama 3.2 1B using parameter-efficient fine-tuning (LoRA) and quantization.
   </div>
 </div>
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Arun Prakash A </p>
-          </div>
-  </div>
     
   
     
@@ -488,8 +479,6 @@ window.Quarto = {
 </header>
 
 
-<section id="continual-pretraining-of-llama-3.2-1b" class="level2">
-<h2 class="anchored" data-anchor-id="continual-pretraining-of-llama-3.2-1b">Continual Pretraining of Llama 3.2 1B</h2>
 <p>We will continually pre-train the Llama 3.2 1B model on the Tamil subset of the Sangraha dataset from AI4Bharat</p>
 <p>We are going to use an L4 GPU with 48 GB of memory</p>
 <p>Training all the model’s parameters requires significant amount of memory.</p>
@@ -513,7 +502,6 @@ window.Quarto = {
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"dataset"</span>: <span class="st">"Sangraha"</span>,</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    },</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
 <section id="load-the-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="load-the-dataset">Load the dataset</h2>
 <p>Let’s load a portion of sangraha dataset</p>
@@ -848,7 +836,7 @@ Context length: 131072</code></pre>
 </div>
 </div>
 <p>Great! Let’s continue the pre-training of the model on the Tamil subset of the Sangraha dataset</p>
-<p><img alt="LoRA: frozen pretrained weights W plus a low-rank update BA, with A drawn from a Gaussian and B set to zero" src="images/nlp-lora.png" width="400" height="200"></p>
+<p><img src="images/lora_1.png" width="400" height="200"></p>
 <p><strong>Forward Pass:</strong> <br> <span class="math display">\[h=Wx+\Delta Wx = Wx+BAx \quad \text{where} \quad W \in \mathbb{R}^{d \times k}, B \in \mathbb{R}^{d \times r}, A \in \mathbb{R}^{r \times k}\]</span> * <span class="math inline">\(W\)</span> is a pre-trained weight matrix (during training, <span class="math inline">\(W\)</span> is frozen and <strong>does not</strong> receive gradient updates) * <span class="math inline">\(A\)</span> is initialized randomly (say, Gaussian) * <span class="math inline">\(B\)</span> is initialized to zero * <span class="math inline">\(r\)</span> is the rank * <span class="math inline">\(\Delta W\)</span> is scaled by <span class="math inline">\(\frac{\alpha}{r}\)</span> after the first iteration, where <span class="math inline">\(\alpha\)</span> is a constant</p>
 <p><strong>Benefit of LoRa</strong>: <br> * Switching between tasks only by swapping the LoRA weights instead of all the parameters. * This allows for the creation of many customized models that can be swapped in and out on the fly on machines that store the pre-trained weights in VRAM</p>
 <p><strong>Paper</strong>: https://arxiv.org/pdf/2106.09685 <br> <strong>HF Doc</strong>: https://huggingface.co/docs/peft/v0.7.1/en/index</p>
@@ -1007,8 +995,8 @@ Context length: 131072</code></pre>
 </div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> trainer.train()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><img alt="Training loss during LoRA continual pre-training" src="images/nlp-lora-train-loss.png" width="600" height="200"></p>
-<p><img alt="Validation loss during LoRA continual pre-training" src="images/nlp-lora-validation-loss.png" width="600" height="200"></p>
+<p><img src="images/Lora_train_loss.png" width="600" height="200"></p>
+<p><img src="images/Lora_validation_loss.png" width="600" height="200"></p>
 <p>The model used approximately 10 GB of GPU memory with a batch size of 1, which is less than half of what the original model requires (over 22 GB)</p>
 <p><strong>WARNING</strong> * We loaded the original model weights and stored them in a variable <code>model</code> * We then applied LoRA and stored the resulting model in the variable <code>lora_model</code> * By design, <strong>The <code>model</code> is modified <code>in-place</code></strong> (to save memory?) * This is not an issue when using a script; however, it can create problems in notebooks if we execute the <code>model</code> after executing <code>lora_model</code>.</p>
 <p>Let’s load the model checkpoint (after processing 92,400 samples or 94 milllion tokens)</p>
@@ -1182,7 +1170,7 @@ Context length: 131072</code></pre>
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>MIT</div></div></section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1735,13 +1723,13 @@ Context length: 131072</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="../resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="../resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1749,5 +1737,4 @@ Context length: 131072</code></pre>
 
 
 
-<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

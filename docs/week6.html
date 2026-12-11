@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Who spoke when: Whisper transcripts, speaker embeddings and agglomerative clustering.">
 
-<title>Week 6 · Speaker Diarisation – Deep Learning Practice</title>
+<title>Week 6 · Speaker Diarization – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,7 +78,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -290,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -305,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -336,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -375,12 +373,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
-  <li><a href="#notebook" id="toc-notebook" class="nav-link" data-scroll-target="#notebook">Notebook</a>
-  <ul class="collapse">
-  <li><a href="#speaker-diarisation" id="toc-speaker-diarisation" class="nav-link" data-scroll-target="#speaker-diarisation">Speaker diarisation</a></li>
-  </ul></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
+  <li><a href="#lecture-notes" id="toc-lecture-notes" class="nav-link" data-scroll-target="#lecture-notes">Lecture notes</a></li>
+  <li><a href="#notebook-speaker-diarization" id="toc-notebook-speaker-diarization" class="nav-link" data-scroll-target="#notebook-speaker-diarization">Notebook: Speaker Diarization</a></li>
   </ul>
 </nav>
     </div>
@@ -390,14 +384,9 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 6 · Speaker Diarisation</h1>
+<h1 class="title">Week 6 · Speaker Diarization</h1>
 </div>
 
-<div>
-  <div class="description">
-    Who spoke when: Whisper transcripts, speaker embeddings and agglomerative clustering.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -412,56 +401,46 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="week-meta speech">
-<p><span class="module-badge">Speech</span> Weeks 5–8 · Prof.&nbsp;S. Umesh, IIT Madras</p>
-</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Speaker diarisation answers the question “who spoke when?” for a recording with several people. The lecture notes contrast it with speech recognition (“what was said”), then build a diarisation pipeline from parts: an ASR model that gives time-stamped segments, a speaker-embedding model that turns each segment into a vector, and clustering that groups the segments by speaker.</p>
+<p>Speech recognition tells us <em>what</em> was said. <strong>Speaker diarization</strong> answers <em>who spoke when</em>: it splits a recording into segments and groups the segments by speaker. This week combines a speech recogniser, a speaker-embedding model and clustering into one pipeline.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
 <ul>
-<li>Speech-to-text versus speaker diarisation, “what was said” versus “who spoke when”, with a meeting transcript as the example.</li>
-<li>Whisper, OpenAI’s ASR model trained on about 680,000 hours of audio, to get text with start and end times for each segment.</li>
-<li>Speaker-identification models used as speaker-embedding (feature) extractors, and the speech toolkits that provide them: Kaldi, ESPnet and SpeechBrain (ECAPA-TDNN).</li>
-<li>Measuring how close two speaker embeddings are with cosine distance or Euclidean distance.</li>
-<li>Agglomerative clustering: start with one cluster per segment and keep merging the closest pair until the desired number of speakers is left.</li>
+<li>Speaker diarization and how it fits alongside automatic speech recognition (speech to text).</li>
+<li>Speaker embeddings: turning a segment of speech into a fixed-length vector that captures the speaker’s voice.</li>
+<li>Measuring how close two embeddings are with Euclidean distance and cosine similarity.</li>
+<li>Grouping segments by speaker with clustering, including agglomerative hierarchical clustering.</li>
 </ul>
 </section>
-<section id="slides" class="level2">
-<h2 class="anchored" data-anchor-id="slides">Slides</h2>
-<p><em>Speech Part 2 (handwritten lecture notes)</em> · 7 pages</p>
-<div class="slide-frame portrait">
-  <iframe src="slides/speech-speaker-diarisation.pdf" title="Week 6 slides: Speech Part 2 (handwritten lecture notes)" loading="lazy"></iframe>
-</div>
+<section id="lecture-notes" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-notes">Lecture notes</h2>
+<p>These are the handwritten notes from the lecture.</p>
+<iframe class="slide-frame" src="slides/speech-part-2.pdf" title="Week 6 lecture notes">
+</iframe>
 <div class="btn-row">
-<p><a href="slides/speech-speaker-diarisation.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/speech-speaker-diarisation.pdf" class="btn btn-primary btn-sm" download="speech-speaker-diarisation.pdf">Download PDF</a></p>
+<p><a href="slides/speech-part-2.pdf" class="btn btn-outline-primary">Open notes in a new tab</a> <a href="slides/speech-part-2.pdf" class="btn btn-outline-secondary" download="speech-part-2.pdf">Download PDF</a></p>
 </div>
-<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
-<section id="notebook" class="level2">
-<h2 class="anchored" data-anchor-id="notebook">Notebook</h2>
-<section id="speaker-diarisation" class="level3">
-<h3 class="anchored" data-anchor-id="speaker-diarisation">Speaker diarisation</h3>
-<p><strong>What you will do:</strong> Download a two-speaker test recording, convert it to 16 kHz mono WAV with ffmpeg, transcribe it with Whisper (base) to get time-stamped segments, compute an ECAPA speaker embedding for each segment with SpeechBrain, look at a dendrogram, cluster the embeddings into two speakers, build a Start / End / Speaker / Text table, and overlay the speaker labels on the video with moviepy.</p>
+<section id="notebook-speaker-diarization" class="level2">
+<h2 class="anchored" data-anchor-id="notebook-speaker-diarization">Notebook: Speaker Diarization</h2>
+<p>In this notebook you will:</p>
+<ul>
+<li>Download a sample recording, convert it to 16 kHz mono WAV with <code>ffmpeg</code>, and listen to it.</li>
+<li>Transcribe the recording with OpenAI’s Whisper model to get timed segments.</li>
+<li>Compute a speaker embedding for each segment with a SpeechBrain speaker-recognition model.</li>
+<li>Cluster the embeddings with agglomerative hierarchical clustering, inspect the dendrogram, and label each segment with its speaker.</li>
+<li>Produce a speaker-labelled transcript and a captioned video of the result.</li>
+</ul>
 <div class="btn-row">
-<p><a href="./notebooks/speech-speaker-diarisation.html" class="btn btn-primary btn-sm">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb" class="btn btn-outline-primary btn-sm">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb" class="btn btn-outline-secondary btn-sm">View / download on GitHub</a> <a href="requirements/speech-speaker-diarisation-requirements.txt" class="btn btn-outline-secondary btn-sm" download="speech-speaker-diarisation-requirements.txt">Requirements file</a></p>
-</div>
-<p><span class="nb-source">Source: Speech module lecture notebook.</span></p>
-</section>
-</section>
-<section id="credits" class="level2">
-<h2 class="anchored" data-anchor-id="credits">Credits</h2>
-<p>Speech module: Prof.&nbsp;S. Umesh. Lecture notes and notebook from the Speech module.</p>
-<div class="week-nav">
-<p><a href="./week5.html" class="week-prev">← Week 5 · Language Identification</a> <a href="./week7.html" class="week-next">Week 7 · Speech Recognition →</a></p>
+<p><a href="./notebooks/Week-6_lecture_colab.html" class="btn btn-primary">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb" class="btn btn-outline-primary">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb" class="btn btn-outline-secondary">View / download on GitHub</a> <a href="files/week6-requirements.txt" class="btn btn-outline-secondary">Requirements</a></p>
 </div>
 
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1014,13 +993,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1028,5 +1007,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

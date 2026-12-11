@@ -6,10 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Arun Prakash A">
-<meta name="description" content="Load, inspect and reshape datasets with the Hugging Face datasets library: splits, local files, features, map, filter, concatenate, interleave and streaming.">
+<meta name="description" content="Load datasets in different formats, inspect their structure, and transform them with concatenate, interleave, map and filter.">
 
-<title>Week 1 notebook · Datasets – Deep Learning Practice</title>
+<title>Week 1 · Working with Hugging Face Datasets – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -115,7 +114,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -359,7 +357,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -374,7 +372,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../week7.html">
@@ -405,7 +403,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -447,23 +445,17 @@ window.Quarto = {
   <li><a href="#loading-local-datasets" id="toc-loading-local-datasets" class="nav-link" data-scroll-target="#loading-local-datasets">Loading Local Datasets</a></li>
   <li><a href="#accessing-samples" id="toc-accessing-samples" class="nav-link" data-scroll-target="#accessing-samples">Accessing samples</a></li>
   <li><a href="#translation-dataset" id="toc-translation-dataset" class="nav-link" data-scroll-target="#translation-dataset">Translation Dataset</a></li>
-  <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a>
-  <ul>
-  <li><a href="#microsoft-research-paraphrase-corpus-mrpc" id="toc-microsoft-research-paraphrase-corpus-mrpc" class="nav-link" data-scroll-target="#microsoft-research-paraphrase-corpus-mrpc">Microsoft Research Paraphrase Corpus (MRPC)</a></li>
-  </ul></li>
+  <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a></li>
   <li><a href="#common-methods" id="toc-common-methods" class="nav-link" data-scroll-target="#common-methods">Common Methods</a>
-  <ul>
-  <li><a href="#filtering" id="toc-filtering" class="nav-link" data-scroll-target="#filtering">Filtering</a></li>
+  <ul class="collapse">
   <li><a href="#map" id="toc-map" class="nav-link" data-scroll-target="#map">Map</a></li>
   <li><a href="#concatenate-datasets" id="toc-concatenate-datasets" class="nav-link" data-scroll-target="#concatenate-datasets">Concatenate datasets</a></li>
   <li><a href="#interleaving-datasets" id="toc-interleaving-datasets" class="nav-link" data-scroll-target="#interleaving-datasets">Interleaving Datasets</a></li>
   </ul></li>
-  <li><a href="#iterable-dataset" id="toc-iterable-dataset" class="nav-link" data-scroll-target="#iterable-dataset">Iterable dataset</a>
-  <ul>
+  <li><a href="#iterable-dataset" id="toc-iterable-dataset" class="nav-link" data-scroll-target="#iterable-dataset">Iterable dataset</a></li>
   <li><a href="#questions-to-ponder" id="toc-questions-to-ponder" class="nav-link" data-scroll-target="#questions-to-ponder">Questions to Ponder</a></li>
-  </ul></li>
   </ul>
-<div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb"><i class="bi bi-play-circle"></i>Open in Colab</a></li><li><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb"><i class="bi bi-github"></i>View / download on GitHub</a></li><li><a href="../week1.html"><i class="bi bi-arrow-left"></i>Back to Week 1</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -471,24 +463,18 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 1 notebook · Datasets</h1>
+<h1 class="title">Week 1 · Working with Hugging Face Datasets</h1>
 </div>
 
 <div>
   <div class="description">
-    Load, inspect and reshape datasets with the Hugging Face datasets library: splits, local files, features, map, filter, concatenate, interleave and streaming.
+    Load datasets in different formats, inspect their structure, and transform them with concatenate, interleave, map and filter.
   </div>
 </div>
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Arun Prakash A </p>
-          </div>
-  </div>
     
   
     
@@ -578,6 +564,7 @@ window.Quarto = {
 })</code></pre>
 </div>
 </div>
+<p>blank</p>
 <p>What if we want to <strong>download</strong> the <strong>train split</strong> alone from the hub?</p>
 <div id="4b4c2d53-9f48-4397-9506-3ca7a27026d8" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;fragment&quot;}}" data-tags="[]" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>train_split <span class="op">=</span> load_dataset(<span class="st">"stanfordnlp/imdb"</span>,split<span class="op">=</span><span class="st">"train"</span>)</span>
@@ -691,6 +678,7 @@ It creates a folder named <em>pyarrow_dataset</em> with a sub-folder for each sp
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 </section>
 <section id="accessing-samples" class="level2">
 <h2 class="anchored" data-anchor-id="accessing-samples">Accessing samples</h2>
@@ -744,6 +732,7 @@ It creates a folder named <em>pyarrow_dataset</em> with a sub-folder for each sp
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 </section>
 <section id="translation-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="translation-dataset">Translation Dataset</h2>
@@ -782,6 +771,7 @@ It creates a folder named <em>pyarrow_dataset</em> with a sub-folder for each sp
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 <p>If we want all samples as a single dataset (without any splits), we can combine the splits</p>
 <div id="2462168a-b58f-4d7d-8778-16057f032aeb" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;fragment&quot;}}" data-tags="[]" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>raw_dataset <span class="op">=</span> load_dataset(path<span class="op">=</span><span class="st">"wmt/wmt14"</span>,name<span class="op">=</span><span class="st">"hi-en"</span>, split<span class="op">=</span><span class="st">"train+test+validation"</span>)</span>
@@ -853,6 +843,7 @@ It creates a folder named <em>pyarrow_dataset</em> with a sub-folder for each sp
 <pre><code>12</code></pre>
 </div>
 </div>
+<p>skip</p>
 <section id="filtering" class="level4">
 <h4 class="anchored" data-anchor-id="filtering">Filtering</h4>
 <p>Suppose we want to ensure that the number of words in a sentence should be of at least 100</p>
@@ -875,6 +866,7 @@ DatasetDict({
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 <div id="fccd0674-ddd2-4719-8e64-6b68708ae5c5" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;subslide&quot;}}" data-tags="[]" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>num_words <span class="op">=</span> <span class="dv">100</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>imdb_filtered_dataset <span class="op">=</span> imdb_dataset.<span class="bu">filter</span>(<span class="kw">lambda</span> example:<span class="bu">len</span>(example[<span class="st">'text'</span>].split(<span class="st">' '</span>))<span class="op">&gt;=</span>num_words)</span>
@@ -896,6 +888,7 @@ DatasetDict({
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 </section>
 <section id="map" class="level3">
 <h3 class="anchored" data-anchor-id="map">Map</h3>
@@ -906,6 +899,7 @@ DatasetDict({
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>    example[<span class="st">"text"</span>] <span class="op">=</span> <span class="st">"IMDB:"</span><span class="op">+</span>example[<span class="st">"text"</span>]</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> example</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>skip</p>
 <div id="a56306f4-029b-4fc1-b259-c25c05516787" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;subslide&quot;}}" data-tags="[]" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>imdb_prefixed_dataset <span class="op">=</span> imdb_dataset.<span class="bu">map</span>(add_prefix)</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(imdb_prefixed_dataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -922,12 +916,14 @@ DatasetDict({
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 <div id="249e3def-d7e9-48dd-a87e-285e2bf5a742" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;subslide&quot;}}" data-tags="[]" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(imdb_prefixed_dataset[<span class="st">"train"</span>][<span class="st">"text"</span>][<span class="dv">1000</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>IMDB:Although I have to admit I laughed more watching this movie than the last few comedies I saw.&lt;br /&gt;&lt;br /&gt;The budget must have consisted of pocket change from the actors. The production values are so low that they actual made it kind of fun to watch. Reminds me of the Robot Monster made up of a guy in a gorilla suit with a cardboard diving helmet on.&lt;br /&gt;&lt;br /&gt;In one scene a hapless victim gets their arm and leg cut off. Geez, hard to believe but the Black Knight scene from Holy Grail was more realistic. I kept wondering why the victim didn't start shouting " None Shall Pass" and " It's only a flesh wound, I've had worse". It was one of the funniest scenes I've seen in the past year.&lt;br /&gt;&lt;br /&gt;The "gladiator/demon" was a stitch too. Between the horribly cheap costume and the geeky look of the guy in it the end result was hysterical.&lt;br /&gt;&lt;br /&gt;Truly a movie that is bad enough to be watchable. Kind of like seeing a slow motion auto accident on film.&lt;br /&gt;&lt;br /&gt;</code></pre>
 </div>
 </div>
+<p>skip</p>
 </section>
 <section id="concatenate-datasets" class="level3">
 <h3 class="anchored" data-anchor-id="concatenate-datasets">Concatenate datasets</h3>
@@ -946,6 +942,7 @@ DatasetDict({
 {'text': Value(dtype='string', id=None), 'label': ClassLabel(names=['neg', 'pos'], id=None)}</code></pre>
 </div>
 </div>
+<p>skip</p>
 <div id="3d39080b-3127-4608-9174-c98bb8b1ed13" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;subslide&quot;}}" data-tags="[]" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>rt_dataset_whole <span class="op">=</span> load_dataset(<span class="st">"cornell-movie-review-data/rotten_tomatoes"</span>,split<span class="op">=</span><span class="st">"all"</span>)</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rt_dataset_whole)</span>
@@ -1008,6 +1005,7 @@ DatasetDict({
 })</code></pre>
 </div>
 </div>
+<p>skip</p>
 <div id="acb4246b-bbfb-4780-8490-acd097201cf0" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;subslide&quot;}}" data-tags="[]" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> example <span class="kw">in</span> imdb_iter_dataset:</span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(example)</span>
@@ -1025,16 +1023,17 @@ DatasetDict({
 <pre><code>{'text': 'IMDB:I rented I AM CURIOUS-YELLOW from my video store because of all the controversy that surrounded it when it was first released in 1967. I also heard that at first it was seized by U.S. customs if it ever tried to enter this country, therefore being a fan of films considered "controversial" I really had to see this for myself.&lt;br /&gt;&lt;br /&gt;The plot is centered around a young Swedish drama student named Lena who wants to learn everything she can about life. In particular she wants to focus her attentions to making some sort of documentary on what the average Swede thought about certain political issues such as the Vietnam War and race issues in the United States. In between asking politicians and ordinary denizens of Stockholm about their opinions on politics, she has sex with her drama teacher, classmates, and married men.&lt;br /&gt;&lt;br /&gt;What kills me about I AM CURIOUS-YELLOW is that 40 years ago, this was considered pornographic. Really, the sex and nudity scenes are few and far between, even then it\'s not shot like some cheaply made porno. While my countrymen mind find it shocking, in reality sex and nudity are a major staple in Swedish cinema. Even Ingmar Bergman, arguably their answer to good old boy John Ford, had sex scenes in his films.&lt;br /&gt;&lt;br /&gt;I do commend the filmmakers for the fact that any sex shown in the film is shown for artistic purposes rather than just to shock people and make money to be shown in pornographic theaters in America. I AM CURIOUS-YELLOW is a good film for anyone wanting to study the meat and potatoes (no pun intended) of Swedish cinema. But really, this film doesn\'t have much of a plot.', 'label': 0}</code></pre>
 </div>
 </div>
-<section id="questions-to-ponder" class="level3">
-<h3 class="anchored" data-anchor-id="questions-to-ponder">Questions to Ponder</h3>
+<p>skip</p>
+</section>
+<section id="questions-to-ponder" class="level2">
+<h2 class="anchored" data-anchor-id="questions-to-ponder">Questions to Ponder</h2>
 <p>Can we load a dataset directly from external links?</p>
 <p>Can we load a dataset from zipped file directly?</p>
 
 
 </section>
-</section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>MIT</div></div></section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script type="application/vnd.jupyter.widget-state+json">
 {"state":{"01f1c7f3349943e89434b5c786b15c66":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"children":["IPY_MODEL_c51bbc344259473793c75813b51a8c57","IPY_MODEL_d671917fa6434f7daae93ae1444bf5ff","IPY_MODEL_937de39dee2349fabb58e652166875ee"],"layout":"IPY_MODEL_d86c2c9ff27d4f9f827d3606472aa16d"}},"08268fe3fe6648be9cc96904260ca8e3":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"11078cbf2a824ad5bd2a73ade04f124e":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"11773984aad44fc482794a1ffae7628e":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"children":["IPY_MODEL_c3818f39a23642fd962caea1522a4bce","IPY_MODEL_d51ad59746404e46843e7b7eb9c9487f","IPY_MODEL_f7d90782408c4dae8f6074fb4485b3fb"],"layout":"IPY_MODEL_8e944c4144474d69b665975a778915ee"}},"1b6183fd3003416182bff62c5ebf42ec":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"1e34c34e2c2c41609a45677516c3cbfb":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"209e99aa48d7431b96e324c86fc07395":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"239e826c49ab4126a5344fd32ae3013c":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"2b2cd70bf8ad470fbfc8613a8f322c0e":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"32cb44b3a06448a6b93ddd4afa698c85":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"34b0cd0e4d3642e1b1040ef309a9ec09":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_c96f60ebbb404f9681211443b5ac36cb","style":"IPY_MODEL_ff62d71ad0d7408f89b3d8042ea257ac","value":" 20000/20000 [00:00&lt;00:00, 140930.67 examples/s]"}},"366ca42625c14286893bd9764e879952":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"3b3dc4489fb944489984d1cde432ff68":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"41acc6254d0542f8825435ec7df93b15":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"467a5e683dda4ba298fb9b8bc78c26f7":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"50ae94569c7544f2a4a36f3bf79dd748":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"5bcff57fed8c4bdb84df805dd39058e6":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"children":["IPY_MODEL_6b7b1d0488ac45f98226c1cd0686acfe","IPY_MODEL_8b4beba62843425ba277ec7a492f943b","IPY_MODEL_34b0cd0e4d3642e1b1040ef309a9ec09"],"layout":"IPY_MODEL_50ae94569c7544f2a4a36f3bf79dd748"}},"6033cf514e7840e7ae31b941941851dc":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_11078cbf2a824ad5bd2a73ade04f124e","style":"IPY_MODEL_32cb44b3a06448a6b93ddd4afa698c85","value":"Creating CSV from Arrow format: 100%"}},"6177b031ce454843b4cacd73973d5bf1":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"description_width":""}},"643c2061d4234d71b07315e2c9495699":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"68b2627ecd944f70944a136800ceee91":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"697dbf02bc6f4bfeafef905eef7b5d1d":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"6b7b1d0488ac45f98226c1cd0686acfe":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_2b2cd70bf8ad470fbfc8613a8f322c0e","style":"IPY_MODEL_209e99aa48d7431b96e324c86fc07395","value":"Saving the dataset (1/1 shards): 100%"}},"72c05494d2024509a36ca02e4cb36463":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"7be0d6220713461ea2587ab96541e857":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"description_width":""}},"81be3c453b164c569071e90022281690":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"bar_style":"success","layout":"IPY_MODEL_366ca42625c14286893bd9764e879952","max":5,"style":"IPY_MODEL_c8568d3582d74144a188c07a2bf36dd7","value":5}},"84f6ff4fc54a41a7952845b5f54c40a7":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"description_width":""}},"89b0dce2211c4b5fa66846f9fbcb1643":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"8b4beba62843425ba277ec7a492f943b":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"bar_style":"success","layout":"IPY_MODEL_72c05494d2024509a36ca02e4cb36463","max":20000,"style":"IPY_MODEL_6177b031ce454843b4cacd73973d5bf1","value":20000}},"8be50bf81aba43bbb73e6160ad09f99e":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"8e82957bec3749dbabdc0a90b0afeb36":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"children":["IPY_MODEL_ab957eead20d4145ab2c5ad80c7610fc","IPY_MODEL_bda22ff2349846b79ceb6214ea691c28","IPY_MODEL_8f9ccaa3997f4410b7b93b0ce35cdc80"],"layout":"IPY_MODEL_d849ed7d210843e3afa84cd3a42dc408"}},"8e944c4144474d69b665975a778915ee":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"8f9ccaa3997f4410b7b93b0ce35cdc80":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_643c2061d4234d71b07315e2c9495699","style":"IPY_MODEL_9766c25e9f7a41c7909bcda3210f77ef","value":" 2/2 [00:00&lt;00:00, 253.03it/s]"}},"930a2a1dc63249a4a2bfe15c4a2e06d6":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"937de39dee2349fabb58e652166875ee":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_08268fe3fe6648be9cc96904260ca8e3","style":"IPY_MODEL_1b6183fd3003416182bff62c5ebf42ec","value":" 20/20 [00:00&lt;00:00, 31.70ba/s]"}},"9766c25e9f7a41c7909bcda3210f77ef":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"97f19fb601514d9e9d7a4f688fffb69f":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"98d714cecf3d4ecbae7334524eb15b45":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"children":["IPY_MODEL_6033cf514e7840e7ae31b941941851dc","IPY_MODEL_81be3c453b164c569071e90022281690","IPY_MODEL_b56850a9865f4b3e9d716beb3366ff0f"],"layout":"IPY_MODEL_239e826c49ab4126a5344fd32ae3013c"}},"9e50c168dde8468bbfb56569d15663ef":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"description_width":""}},"9f9678b0dc464283858d6b02392d25b3":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"description_width":""}},"a02696eb0fd445a6b5b9839079b90de2":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"width":"20px"}},"a9d29d78ac1b4ff0a64922552209b869":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"ab957eead20d4145ab2c5ad80c7610fc":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_fcac15256c0749cd9aa920d0674f1d20","style":"IPY_MODEL_1e34c34e2c2c41609a45677516c3cbfb","value":"Computing checksums: 100%"}},"ad621d6c109e4c409a3a5a65d255da53":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"bar_style":"success","layout":"IPY_MODEL_697dbf02bc6f4bfeafef905eef7b5d1d","max":5000,"style":"IPY_MODEL_7be0d6220713461ea2587ab96541e857","value":5000}},"b56850a9865f4b3e9d716beb3366ff0f":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_97f19fb601514d9e9d7a4f688fffb69f","style":"IPY_MODEL_d66ecfa0961d497db3d4a801f5c74338","value":" 5/5 [00:00&lt;00:00, 28.43ba/s]"}},"bc2b4730dcae4d7ea479d6a83af08344":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"bda22ff2349846b79ceb6214ea691c28":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"bar_style":"success","layout":"IPY_MODEL_bc2b4730dcae4d7ea479d6a83af08344","max":2,"style":"IPY_MODEL_9e50c168dde8468bbfb56569d15663ef","value":2}},"c3818f39a23642fd962caea1522a4bce":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_8be50bf81aba43bbb73e6160ad09f99e","style":"IPY_MODEL_41acc6254d0542f8825435ec7df93b15","value":"Generating train split: "}},"c51bbc344259473793c75813b51a8c57":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_d66db97053c14fbab1b3400ebc04330b","style":"IPY_MODEL_467a5e683dda4ba298fb9b8bc78c26f7","value":"Creating CSV from Arrow format: 100%"}},"c8568d3582d74144a188c07a2bf36dd7":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"description_width":""}},"c96f60ebbb404f9681211443b5ac36cb":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"c971f4e9f20c4002b764be8be0fdef86":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"d49f133e35cc47afbe06bdbf3bf83570":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_c971f4e9f20c4002b764be8be0fdef86","style":"IPY_MODEL_930a2a1dc63249a4a2bfe15c4a2e06d6","value":" 5000/5000 [00:00&lt;00:00, 15605.52 examples/s]"}},"d51ad59746404e46843e7b7eb9c9487f":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"bar_style":"success","layout":"IPY_MODEL_a02696eb0fd445a6b5b9839079b90de2","max":1,"style":"IPY_MODEL_84f6ff4fc54a41a7952845b5f54c40a7","value":1}},"d5719943130b41b5a3f61b12d6f1f3c2":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"d5a3a688213f4daabe354223f38b2b48":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"children":["IPY_MODEL_db797c7b392d4b23a0db10cc4985d24b","IPY_MODEL_ad621d6c109e4c409a3a5a65d255da53","IPY_MODEL_d49f133e35cc47afbe06bdbf3bf83570"],"layout":"IPY_MODEL_3b3dc4489fb944489984d1cde432ff68"}},"d66db97053c14fbab1b3400ebc04330b":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"d66ecfa0961d497db3d4a801f5c74338":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}},"d671917fa6434f7daae93ae1444bf5ff":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"bar_style":"success","layout":"IPY_MODEL_89b0dce2211c4b5fa66846f9fbcb1643","max":20,"style":"IPY_MODEL_9f9678b0dc464283858d6b02392d25b3","value":20}},"d849ed7d210843e3afa84cd3a42dc408":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"d86c2c9ff27d4f9f827d3606472aa16d":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"db797c7b392d4b23a0db10cc4985d24b":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_a9d29d78ac1b4ff0a64922552209b869","style":"IPY_MODEL_68b2627ecd944f70944a136800ceee91","value":"Saving the dataset (1/1 shards): 100%"}},"e8a50b11b9f443e5b2c1c5ac15d9055a":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"f7d90782408c4dae8f6074fb4485b3fb":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"layout":"IPY_MODEL_e8a50b11b9f443e5b2c1c5ac15d9055a","style":"IPY_MODEL_d5719943130b41b5a3f61b12d6f1f3c2","value":" 25000/0 [00:00&lt;00:00, 61731.28 examples/s]"}},"fcac15256c0749cd9aa920d0674f1d20":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{}},"ff62d71ad0d7408f89b3d8042ea257ac":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"description_width":"","font_size":null,"text_color":null}}},"version_major":2,"version_minor":0}
 </script>
@@ -1590,13 +1589,13 @@ DatasetDict({
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="../resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="../resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1604,5 +1603,4 @@ DatasetDict({
 
 
 
-<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

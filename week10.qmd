@@ -1,71 +1,49 @@
 ---
 title: "Week 10 · Object Detection"
-description: "Finding and labelling objects: R-CNN, Fast and Faster R-CNN, YOLO, and mAP."
+toc: true
 ---
-
-::: {.week-meta .vision}
-[Vision]{.module-badge} Weeks 9–12 · Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras
-:::
 
 ## Overview
 
-Object detection goes beyond classification: the model has to say what is in the image and where, with a bounding box for each object. This week follows the main line of development, from region-based detectors (R-CNN, Fast R-CNN and Faster R-CNN) to single-shot detection with YOLO, and ends with how detectors are evaluated.
+Object detection goes beyond recognition: the model must say *what* objects are in an image and *where* they are. This week covers two families of detectors: region-based CNNs and the single-shot YOLO models.
 
 ## Topics covered
 
-- Object detection as classification plus localisation, and why running a classifier over many image crops is too slow.
-- Region proposals: finding class-agnostic "blobs" that are likely to contain objects.
-- R-CNN (about 2,000 proposals per image, each warped and passed through a CNN), Fast R-CNN (one pass of the CNN over the whole image, with RoI pooling for each region) and Faster R-CNN (a Region Proposal Network that slides over the feature map).
-- YOLO: an S×S grid in which each cell predicts B boxes (x, y, w, h, confidence) and class probabilities; thresholding and non-maximum suppression; the architecture (448×448 input, 24 convolutional layers, a 7×7×30 output) and its loss function.
-- Evaluating detectors: intersection over union (IoU), precision and recall, the precision–recall curve, average precision and mAP.
-- Later YOLO versions: anchor boxes and dimension clusters in YOLOv2, and AutoAnchor with Mosaic and MixUp augmentation in YOLOv5.
+- Object detection as recognition plus localisation, and why sliding a classifier over every possible box is too slow.
+- **Region-based CNNs**: R-CNN with region proposals, then Fast R-CNN and Faster R-CNN.
+- **YOLO (You Only Look Once)**: dividing the image into a grid, predicting bounding boxes and confidence for each cell, class probabilities, thresholding and non-maximum suppression (NMS).
+- The YOLO architecture and its loss function.
+- Evaluating detectors with intersection over union (IoU), precision, recall and **mean average precision (mAP)**.
+- How YOLO evolved through later versions, starting with anchor boxes in YOLOv2.
 
-## Slides
+## Lecture slides
 
-*DLP: CV module Object Detection* · Kaushik Mitra · 62 pages
-
-```{=html}
-<div class="slide-frame">
-  <iframe src="slides/cv-object-detection.pdf" title="Week 10 slides: DLP: CV module Object Detection" loading="lazy"></iframe>
-</div>
-```
+<iframe class="slide-frame" src="slides/cv-object-detection.pdf" title="Object detection slides"></iframe>
 
 ::: {.btn-row}
-[Open in new tab](slides/cv-object-detection.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/cv-object-detection.pdf){.btn .btn-primary .btn-sm download="cv-object-detection.pdf"}
+[Open slides in a new tab](slides/cv-object-detection.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-object-detection.pdf){.btn .btn-outline-secondary download="cv-object-detection.pdf"}
 :::
-
-[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
 
 ## Notebooks
 
-These notebooks are hosted outside this site and are linked rather than copied.
+### R-CNN tutorial
 
-### RCNN Tutorial
-
-**What you will do:** Work through a tutorial on region-based object detection with R-CNN.
+Detect objects with a region-based CNN.
 
 ::: {.btn-row}
-[Open in Colab](https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH){.btn .btn-primary}
 :::
 
-[Hosted on Google Colab; linked, not copied.]{.nb-source}
+### YOLO tutorial
 
-### YOLO Tutorial
-
-**What you will do:** Work through a tutorial on object detection with YOLO.
+Detect objects with a YOLO model.
 
 ::: {.btn-row}
-[Open in Colab](https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W){.btn .btn-primary}
 :::
 
-[Hosted on Google Colab; linked, not copied.]{.nb-source}
-
-## Credits
-
-Slides: Prof. Kaushik Mitra (some slides reproduce material credited on the slides, such as Ross Girshick's and Kaiming He's tutorial slides). Notebooks: linked Colab notebooks.
-
-::: {.week-nav}
-[← Week 9 · Object Recognition](week9.qmd){.week-prev}
-[Week 11 · Depth Estimation →](week11.qmd){.week-next}
+::: {.callout-tip}
+## Saving your work
+These notebooks open in read-only mode. Use **File → Save a copy in Drive** before you edit or run them.
 :::

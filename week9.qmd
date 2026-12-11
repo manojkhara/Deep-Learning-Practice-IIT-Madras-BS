@@ -1,88 +1,66 @@
 ---
-title: "Week 9 · Object Recognition"
-description: "Computer vision tasks, CNN building blocks, and classic CNN architectures for image classification."
+title: "Week 9 · Computer Vision Basics and Object Recognition"
+toc: true
 ---
-
-::: {.week-meta .vision}
-[Vision]{.module-badge} Weeks 9–12 · Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras
-:::
 
 ## Overview
 
-The Vision module begins with an overview of what computer vision can extract from images and a refresher on the building blocks of convolutional neural networks. The second lecture turns to object recognition (image classification): why it is hard, and how CNN architectures from LeNet to ResNet tackled it.
+The Vision module begins with a tour of what computers can extract from images and a refresher on convolutional neural networks. It then turns to the core task of **object recognition** (image classification) and the CNN architectures that made it work.
 
 ## Topics covered
 
-- Semantic versus metric (geometric) information in images, with examples of semantic tasks (recognition, detection, segmentation, tracking, pose estimation, activity recognition, captioning) and geometric ones (depth from stereo or from a single image, structure from motion, photometric stereo).
-- Where current systems still fail, and the four topics this module focuses on: object recognition, object detection, depth from a single image and image pre-processing.
-- From the perceptron and its XOR limitation to multi-layer perceptrons.
-- Why CNNs suit images better than MLPs (local connectivity and parameter sharing), and their layers: convolution with padding and stride, multiple input and output channels, pooling, activation functions (sigmoid versus ReLU) and fully connected layers with softmax.
-- Image classification as a core vision problem: the semantic gap, and challenges such as viewpoint, illumination, deformation, occlusion, background clutter and intra-class variation.
-- Case studies of CNN architectures: LeNet-5, AlexNet, VGG, GoogLeNet (Inception modules and 1×1 convolutions) and ResNet, and how network depth grew over the ImageNet challenge years.
+**Introduction to computer vision**
 
-## Slides
+- Semantic vision tasks: object recognition, detection and localisation, segmentation, tracking, pose estimation, activity recognition and image captioning.
+- Geometric vision tasks: depth from stereo, depth from a single image, structure from motion and photometric stereo.
+- Why vision is hard for current systems.
+- From the perceptron and multi-layer perceptrons to **convolutional neural networks**: local connectivity, parameter sharing, multiple channels, convolution hyperparameters, pooling, activation functions and fully connected layers.
 
-### Introduction to the Vision module
+**Object recognition**
 
-*Deep Learning Practice: Computer Vision Module (introduction)* · Kaushik Mitra · 63 pages
+- Image classification and the "semantic gap" between pixels and meaning.
+- Challenges: viewpoint, illumination, deformation, occlusion, background clutter and variation within a class.
+- Case studies of CNN architectures: **LeNet**, **AlexNet**, **VGG**, **GoogLeNet** (including 1×1 convolutions and the Inception module) and **ResNet**.
 
-```{=html}
-<div class="slide-frame">
-  <iframe src="slides/cv-intro.pdf" title="Week 9 slides: Deep Learning Practice: Computer Vision Module (introduction)" loading="lazy"></iframe>
-</div>
-```
+## Lecture slides
 
-::: {.btn-row}
-[Open in new tab](slides/cv-intro.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/cv-intro.pdf){.btn .btn-primary .btn-sm download="cv-intro.pdf"}
-:::
+### Introduction to computer vision
 
-### Object Recognition
-
-*DLP: CV Module Object Recognition* · Kaushik Mitra · 62 pages
-
-```{=html}
-<div class="slide-frame">
-  <iframe src="slides/cv-object-recognition.pdf" title="Week 9 slides: DLP: CV Module Object Recognition" loading="lazy"></iframe>
-</div>
-```
+<iframe class="slide-frame" src="slides/cv-intro.pdf" title="Introduction to computer vision slides"></iframe>
 
 ::: {.btn-row}
-[Open in new tab](slides/cv-object-recognition.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/cv-object-recognition.pdf){.btn .btn-primary .btn-sm download="cv-object-recognition.pdf"}
+[Open slides in a new tab](slides/cv-intro.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-intro.pdf){.btn .btn-outline-secondary download="cv-intro.pdf"}
 :::
 
-[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
+### Object recognition
+
+<iframe class="slide-frame" src="slides/cv-object-recognition.pdf" title="Object recognition slides"></iframe>
+
+::: {.btn-row}
+[Open slides in a new tab](slides/cv-object-recognition.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-object-recognition.pdf){.btn .btn-outline-secondary download="cv-object-recognition.pdf"}
+:::
 
 ## Notebooks
 
-These notebooks are hosted outside this site and are linked rather than copied.
+### Image classification tutorial
 
-### Image Classification Tutorial
-
-**What you will do:** Work through an image-classification tutorial on Kaggle.
+Build and train a CNN image classifier from scratch.
 
 ::: {.btn-row}
-[Open on Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial){.btn .btn-primary .btn-sm}
+[Open on Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial){.btn .btn-primary}
 :::
 
-[Hosted on Kaggle; linked, not copied. Author: advaitkisar.]{.nb-source}
+### Image classification using pre-trained models
 
-### Image Classification using Pretrained Models
-
-**What you will do:** Classify images with pretrained models, using a mini version of ImageNet-1k.
+Classify images with CNN architectures that have already been trained on large datasets.
 
 ::: {.btn-row}
-[Open on Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models){.btn .btn-primary .btn-sm}
+[Open on Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models){.btn .btn-primary}
 :::
 
-[Hosted on Kaggle; linked, not copied. Author: advaitkisar.]{.nb-source}
-
-## Credits
-
-Slides: Prof. Kaushik Mitra (some slides reproduce material credited on the slides, such as Stanford CS231n). Notebooks: Kaggle notebooks by advaitkisar.
-
-::: {.week-nav}
-[← Week 8 · Text-to-Speech](week8.qmd){.week-prev}
-[Week 10 · Object Detection →](week10.qmd){.week-next}
+::: {.callout-tip}
+## Running Kaggle notebooks
+Click **Copy & Edit** on Kaggle to get your own editable copy, and turn on a GPU accelerator in the notebook settings.
 :::

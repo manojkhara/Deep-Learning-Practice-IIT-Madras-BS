@@ -6,10 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Arun Prakash A">
-<meta name="description" content="Build and train a BPE tokenizer on BookCorpus with the Hugging Face tokenizers library, then encode, decode, save it and wrap it as a pretrained tokenizer.">
+<meta name="description" content="Set up a tokenization pipeline, train it, encode and decode text, and wrap it as a PreTrainedTokenizer.">
 
-<title>Week 2 notebook · Tokenizers – Deep Learning Practice</title>
+<title>Week 2 · Building and Training a Tokenizer – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -115,7 +114,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -359,7 +357,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -374,7 +372,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../week7.html">
@@ -405,7 +403,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -453,7 +451,7 @@ window.Quarto = {
   <li><a href="#decoding" id="toc-decoding" class="nav-link" data-scroll-target="#decoding">Decoding</a></li>
   <li><a href="#pretrained-tokenizer" id="toc-pretrained-tokenizer" class="nav-link" data-scroll-target="#pretrained-tokenizer">Pretrained Tokenizer</a></li>
   </ul>
-<div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb"><i class="bi bi-play-circle"></i>Open in Colab</a></li><li><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb"><i class="bi bi-github"></i>View / download on GitHub</a></li><li><a href="../week2.html"><i class="bi bi-arrow-left"></i>Back to Week 2</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -461,24 +459,18 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 2 notebook · Tokenizers</h1>
+<h1 class="title">Week 2 · Building and Training a Tokenizer</h1>
 </div>
 
 <div>
   <div class="description">
-    Build and train a BPE tokenizer on BookCorpus with the Hugging Face tokenizers library, then encode, decode, save it and wrap it as a pretrained tokenizer.
+    Set up a tokenization pipeline, train it, encode and decode text, and wrap it as a PreTrainedTokenizer.
   </div>
 </div>
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Arun Prakash A </p>
-          </div>
-  </div>
     
   
     
@@ -549,8 +541,7 @@ window.Quarto = {
 <section id="tokenization" class="level2">
 <h2 class="anchored" data-anchor-id="tokenization">Tokenization</h2>
 <p>Recall that a <code>tokenization</code> pipeline consists of Normalizer, Pre-Tokenizer, Model and Post-Processor as show below</p>
-<p><img alt="Tokenization pipeline: normalizer, pre-tokenizer, algorithm (model) and post-processor" src="images/nlp-tokenizer-pipeline.png"></p>
-<p>Let us build this pipeline by importing the <code>Tokenizer</code> class.</p>
+<p><img src="images/pipeline.png" align="left"> <br> <br> <br> <br> <br> Let us build this pipeline by importing the <code>Tokenizer</code> class.</p>
 <div id="bf0160b1" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;fragment&quot;}}" data-tags="[]" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tokenizers <span class="im">import</span> Tokenizer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -610,7 +601,7 @@ window.Quarto = {
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> ds[i : i <span class="op">+</span> batch_size][<span class="st">'text'</span>]    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let us train the tokenizer</p>
-<p><img alt="A Tokenizer object trained from a list of strings with train_from_iterator and a trainer" src="images/nlp-tokenizer-trainer.png"></p>
+<p><img src="images/trainer.png"></p>
 <div id="25776845" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;fragment&quot;}}" data-tags="[]" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> multiprocessing <span class="im">import</span> cpu_count</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cpu_count())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1381,7 +1372,7 @@ instead we apply even and odd class at generation time and color them that way
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>MIT</div></div></section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1934,13 +1925,13 @@ instead we apply even and odd class at generation time and color them that way
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="../resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="../resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1948,5 +1939,4 @@ instead we apply even and odd class at generation time and color them that way
 
 
 
-<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

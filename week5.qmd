@@ -1,62 +1,41 @@
 ---
-title: "Week 5 · Language Identification"
-description: "Speech basics and spoken-language identification with wav2vec 2.0 features and a 1-D CNN."
+title: "Week 5 · Speech Basics and Spoken Language Identification"
+toc: true
 ---
-
-::: {.week-meta .speech}
-[Speech]{.module-badge} Weeks 5–8 · Prof. S. Umesh, IIT Madras
-:::
 
 ## Overview
 
-The Speech module starts from what speech is made of and treats language identification as a pattern-classification problem: given a short audio clip, say which language is being spoken. The lecture notes build the idea step by step, from phonemes and features to training and testing, and set up the Colab experiment, which uses a pre-trained speech model as the feature extractor.
+The Speech module opens with the speech signal itself: how it differs from text and images, and what tasks we can build on top of it. The first task is **spoken language identification**: given an audio clip, decide which language is being spoken.
 
 ## Topics covered
 
-- Speech as a signal over time, and its basic unit, the phoneme (a spoken language has roughly 45–60), compared with the letters of written scripts such as English, Hindi and Tamil.
-- Recognition as mapping a signal to symbols, with handwriting recognition and OCR as analogies for speech recognition.
-- Language identification as pattern classification: features that separate the classes, labelled training data, training versus testing (inference), and a held-out validation set.
-- The Colab problem: audio clips in English, Spanish and Romanian from a Hugging Face dataset, turned into features and labels.
-- Pre-trained speech representations: wav2vec 2.0 as a neural feature extractor (compared with BERT for text), giving vectors over time that are averaged into one vector per clip.
-- A small 1-D CNN classifier on these vectors (kernel size, stride, padding), trained with backpropagation to predict the language label.
+- Speech as a signal $s(t)$ that varies over time, and how it compares with handwriting or printed text, where letters are clear building blocks.
+- The main speech tasks: speech recognition (speech to text), language identification, speaker diarization and text-to-speech.
+- Spoken language identification as a classification problem over audio clips.
+- Using a pre-trained speech model (wav2vec 2.0) as a feature extractor, and training a small classifier on top of its features.
 
-## Slides
+## Lecture notes
 
-*Speech Part 1 (handwritten lecture notes)* · 6 pages
+These are the handwritten notes from the lecture.
 
-```{=html}
-<div class="slide-frame portrait">
-  <iframe src="slides/speech-language-identification.pdf" title="Week 5 slides: Speech Part 1 (handwritten lecture notes)" loading="lazy"></iframe>
-</div>
-```
+<iframe class="slide-frame" src="slides/speech-part-1.pdf" title="Week 5 lecture notes"></iframe>
 
 ::: {.btn-row}
-[Open in new tab](slides/speech-language-identification.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/speech-language-identification.pdf){.btn .btn-primary .btn-sm download="speech-language-identification.pdf"}
+[Open notes in a new tab](slides/speech-part-1.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/speech-part-1.pdf){.btn .btn-outline-secondary download="speech-part-1.pdf"}
 :::
 
-[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
+## Notebook: Spoken Language Identification
 
-## Notebook
+In this notebook you will:
 
-### Language identification
-
-**What you will do:** Stream English, Spanish and Romanian clips from VoxPopuli (200 per language), extract a mean wav2vec 2.0 feature vector for each clip with `facebook/wav2vec2-base-960h`, split the data into train, validation and test sets, train a 1-D CNN classifier in PyTorch, and report test accuracy. This notebook was saved without outputs, so run it in Colab to see the results.
+- Stream English, Spanish and Romanian clips from the [VoxPopuli](https://huggingface.co/datasets/facebook/voxpopuli) dataset.
+- Extract audio features with the pre-trained `facebook/wav2vec2-base-960h` model.
+- Train a neural network classifier on the features and measure its accuracy on a held-out test set.
 
 ::: {.btn-row}
-[Read the notebook](notebooks/speech-language-identification.ipynb){.btn .btn-primary .btn-sm}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-language-identification.ipynb){.btn .btn-outline-primary .btn-sm}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-language-identification.ipynb){.btn .btn-outline-secondary .btn-sm}
-[Requirements file](requirements/speech-language-identification-requirements.txt){.btn .btn-outline-secondary .btn-sm download="speech-language-identification-requirements.txt"}
-:::
-
-[Source: Speech module lecture notebook.]{.nb-source}
-
-## Credits
-
-Speech module: Prof. S. Umesh. Lecture notes and notebook from the Speech module.
-
-::: {.week-nav}
-[← Week 4 · Adapting to Downstream Tasks](week4.qmd){.week-prev}
-[Week 6 · Speaker Diarisation →](week6.qmd){.week-next}
+[Read the notebook](notebooks/Week-5_lecture_colab.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb){.btn .btn-outline-secondary}
+[Requirements](files/week5-requirements.txt){.btn .btn-outline-secondary}
 :::

@@ -1,64 +1,66 @@
 ---
-title: "Week 8 · Text-to-Speech"
-description: "From unit selection and HMMs to Tacotron 2, FastSpeech and neural vocoders; fine-tuning SpeechT5."
+title: "Week 8 · Text-to-Speech Synthesis"
+toc: true
 ---
-
-::: {.week-meta .speech}
-[Speech]{.module-badge} Weeks 5–8 · Prof. S. Umesh, IIT Madras
-:::
 
 ## Overview
 
-Text-to-speech (TTS) goes the other way from speech recognition: it turns written text into natural speech. The lecture traces how TTS developed, from mechanical and rule-based systems to statistical and fully neural models, and explains how the parts fit together: text processing, an acoustic model and a vocoder. The notebook fine-tunes SpeechT5 to speak Dutch.
+The last Speech week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language.
 
 ## Topics covered
 
-- What TTS is, where it is used, and a short history: mechanical models of the vocal tract, the Voder, Bell Labs' computer-sung "Daisy Bell" (1961), the first general English TTS system (1968) and concatenative synthesis.
-- The text front end: a lexicon, letter-to-sound rules or grapheme-to-phoneme (G2P) conversion to get from text to phonemes.
-- Unit selection synthesis, which joins recorded units from a large speech database, and HMM-based synthesis (HTS) with context-dependent models.
-- Conventional neural TTS, which maps linguistic features to acoustic features, and TTS as "decompression": a handful of phones has to become thousands of audio samples.
-- WaveNet: modelling the raw waveform one sample at a time with causal convolutions, with and without text conditioning.
-- End-to-end models: Tacotron 2 (encoder, attention, decoder and a stop token) and the robustness problems of autoregressive models, then FastSpeech and FastSpeech 2 (feed-forward transformer, length regulator, duration predictor).
-- Neural vocoders (WaveNet, WaveGlow and GAN-based models such as HiFi-GAN), models that skip the mel-spectrogram (FastSpeech 2s, VITS, JETS), and speaker, language and style embeddings.
-- Evaluating TTS objectively (mel-cepstral distortion) and subjectively (MOS, DMOS, pairwise comparison), open research areas, and toolkits such as Festival, HTS, Merlin and ESPnet.
+**What TTS is**
 
-## Slides
+- What a TTS system does and where it is used, including accessibility for people with visual or literacy difficulties.
+- A brief history, from mechanical models of the vocal tract to modern neural systems.
 
-*Text-to-Speech (TTS) Synthesis* · Anusha Prakash (PhD scholar; guides: Prof. S. Umesh, Prof. Hema A. Murthy) · 108 pages
+**TTS frameworks**
 
-```{=html}
-<div class="slide-frame">
-  <iframe src="slides/speech-text-to-speech.pdf" title="Week 8 slides: Text-to-Speech (TTS) Synthesis" loading="lazy"></iframe>
-</div>
-```
+- **Unit selection synthesis**: choosing and joining units from a large speech database.
+- The modules of a TTS system, such as grapheme-to-phoneme conversion.
+- **HMM-based synthesis (HTS)**: context-dependent phone models.
+- Conventional neural TTS, and why TTS is a "decompression" problem: a few phones become thousands of audio samples.
+- **WaveNet**: generating the raw waveform one sample at a time with causal convolutions.
 
-::: {.btn-row}
-[Open in new tab](slides/speech-text-to-speech.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/speech-text-to-speech.pdf){.btn .btn-primary .btn-sm download="speech-text-to-speech.pdf"}
-:::
+**End-to-end TTS**
 
-[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
+- **Tacotron 2**: an attention-based encoder–decoder that predicts mel-spectrograms, with stop-token prediction.
+- **FastSpeech** and **FastSpeech 2**: non-autoregressive models with a length regulator and duration predictor.
+- Neural vocoders (WaveNet, WaveGlow, HiFi-GAN and other GAN-based vocoders).
+- Speaker and language embeddings for multi-speaker and multilingual TTS.
 
-## Notebook
+**Evaluation and research directions**
 
-### Text-to-speech
+- Objective measures such as mel-cepstral distortion, and subjective listening tests.
+- Open problems: multilingual and code-mixed speech, and expressive prosody.
 
-**What you will do:** Take a quarter of the Dutch VoxPopuli training set; load the SpeechT5 processor; replace characters the tokenizer does not support; keep speakers with 100–400 examples; compute x-vector speaker embeddings with SpeechBrain; turn each example into token ids and a log-mel spectrogram; pad batches with a TTS data collator; fine-tune `microsoft/speecht5_tts` with `Seq2SeqTrainer`; and generate speech with the HiFi-GAN vocoder. Pushing the model to the Hub needs your own Hugging Face account.
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/speech-part-3-tts.pdf" title="Week 8 lecture slides"></iframe>
 
 ::: {.btn-row}
-[Read the notebook](notebooks/speech-text-to-speech.ipynb){.btn .btn-primary .btn-sm}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb){.btn .btn-outline-primary .btn-sm}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb){.btn .btn-outline-secondary .btn-sm}
-[Requirements file](requirements/speech-text-to-speech-requirements.txt){.btn .btn-outline-secondary .btn-sm download="speech-text-to-speech-requirements.txt"}
+[Open slides in a new tab](slides/speech-part-3-tts.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/speech-part-3-tts.pdf){.btn .btn-outline-secondary download="speech-part-3-tts.pdf"}
 :::
 
-[Source: Speech module lecture notebook, adapted from the Hugging Face Audio Course (Apache 2.0).]{.nb-source}
+## Notebook: Fine-tuning SpeechT5 for Text-to-Speech
 
-## Credits
+Based on the [Hugging Face Audio Course](https://huggingface.co/learn/audio-course/chapter6/fine-tuning), this notebook uses about 10–15 hours of training data. You will:
 
-Speech module: Prof. S. Umesh. Slides: Anusha Prakash, IIT Madras. Notebook adapted from the [Hugging Face Audio Course](https://huggingface.co/learn/audio-course/chapter6/fine-tuning) (Apache 2.0).
+- Load the Dutch (`nl`) subset of VoxPopuli and clean up characters that the tokenizer does not support.
+- Balance the dataset across speakers and compute x-vector speaker embeddings with SpeechBrain.
+- Prepare the data with the `SpeechT5Processor` and write a data collator.
+- Fine-tune `SpeechT5ForTextToSpeech` with the `Seq2SeqTrainer`.
+- Generate speech with the fine-tuned model and the HiFi-GAN vocoder, and listen to the result.
 
-::: {.week-nav}
-[← Week 7 · Speech Recognition](week7.qmd){.week-prev}
-[Week 9 · Object Recognition →](week9.qmd){.week-next}
+::: {.btn-row}
+[Read the notebook](notebooks/Week-8_lecture_colab.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb){.btn .btn-outline-secondary}
+[Requirements](files/week8-requirements.txt){.btn .btn-outline-secondary}
+:::
+
+::: {.callout-note}
+## Hugging Face account
+The notebook pushes the fine-tuned model to the Hugging Face Hub. Log in with your own access token, and replace `YOUR-ACCOUNT` with your username when you load the model for inference.
 :::

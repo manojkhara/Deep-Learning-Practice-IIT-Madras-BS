@@ -78,7 +78,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -289,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -304,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -335,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -373,12 +372,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#course-overview" id="toc-course-overview" class="nav-link active" data-scroll-target="#course-overview">Course overview</a></li>
-  <li><a href="#weeks" id="toc-weeks" class="nav-link" data-scroll-target="#weeks">Weeks</a>
-  <ul class="collapse">
   <li><a href="#nlp-weeks-14" id="toc-nlp-weeks-14" class="nav-link" data-scroll-target="#nlp-weeks-14">NLP · Weeks 1–4</a></li>
   <li><a href="#speech-weeks-58" id="toc-speech-weeks-58" class="nav-link" data-scroll-target="#speech-weeks-58">Speech · Weeks 5–8</a></li>
   <li><a href="#vision-weeks-912" id="toc-vision-weeks-912" class="nav-link" data-scroll-target="#vision-weeks-912">Vision · Weeks 9–12</a></li>
-  </ul></li>
   <li><a href="#weekly-plan" id="toc-weekly-plan" class="nav-link" data-scroll-target="#weekly-plan">Weekly plan</a></li>
   <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites">Prerequisites</a></li>
   </ul>
@@ -391,7 +387,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Deep Learning Practice</h1>
-<p class="subtitle lead">IIT Madras BS degree programme · slides and notebooks, week by week</p>
+<p class="subtitle lead">NLP · Speech · Vision — Weeks 1–12</p>
 </div>
 
 
@@ -410,236 +406,237 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="course-overview" class="level2">
 <h2 class="anchored" data-anchor-id="course-overview">Course overview</h2>
-<p>Deep Learning Practice (<a href="https://study.iitm.ac.in/ds/course_pages/BSDA5013.html">BSDA5013</a>) is a degree-level elective in the IIT Madras BS programme. It is about the practical side of deep learning: working with real datasets and current libraries, and training models within the limits of the data and hardware you have.</p>
-<p>The course runs for 12 weeks in three modules:</p>
+<p>This site collects the lecture slides and programming notebooks for <strong>Deep Learning Practice</strong> in the IIT Madras BS degree. The course has three modules of four weeks each:</p>
 <ul>
-<li><strong>NLP</strong> (Weeks 1–4): Prof.&nbsp;Mitesh M. Khapra, AI4Bharat, IIT Madras</li>
-<li><strong>Speech</strong> (Weeks 5–8): Prof.&nbsp;S. Umesh, IIT Madras</li>
-<li><strong>Vision</strong> (Weeks 9–12): Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras</li>
+<li><strong>NLP (Weeks 1–4)</strong>: build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.</li>
+<li><strong>Speech (Weeks 5–8)</strong>: identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.</li>
+<li><strong>Vision (Weeks 9–12)</strong>: CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.</li>
 </ul>
-<p>Each week has the lecture slides, which you can read on the page or download, and a hands-on notebook that you can read here, open in Google Colab, or download from GitHub. Use the menus at the top to jump to a week, or the cards below.</p>
-</section>
-<section id="weeks" class="level2">
-<h2 class="anchored" data-anchor-id="weeks">Weeks</h2>
-<section id="nlp-weeks-14" class="level3">
-<h3 class="anchored" data-anchor-id="nlp-weeks-14">NLP · Weeks 1–4</h3>
-<p><span class="module-intro">Modern NLP with the Hugging Face ecosystem: datasets, tokenizers, pre-training a GPT model, and adapting large language models to downstream tasks.</span></p>
-<div class="grid week-cards nlp">
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week1.html">
-      <div class="week-num">Week 1</div>
-      <div class="week-title">Datasets</div>
-      <p class="week-summary">Recap of neural network models, the course roadmap, and loading data with Hugging Face datasets.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week2.html">
-      <div class="week-num">Week 2</div>
-      <div class="week-title">Tokenizers</div>
-      <p class="week-summary">How text becomes tokens: BPE, WordPiece and SentencePiece, and the Hugging Face tokenizers library.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week3.html">
-      <div class="week-num">Week 3</div>
-      <div class="week-title">Pre-training GPT-2</div>
-      <p class="week-summary">Language modelling, the GPT architecture, and pre-training GPT-2 with Hugging Face Transformers.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week4.html">
-      <div class="week-num">Week 4</div>
-      <div class="week-title">Adapting to Downstream Tasks</div>
-      <p class="week-summary">Fine-tuning, prompting, instruction tuning and preference tuning; LoRA and quantization in practice.</p>
-    </a>
-  </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How to use this site
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Open the page for the week from the <strong>NLP</strong>, <strong>Speech</strong> or <strong>Vision</strong> menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site.</p>
+</div>
 </div>
 </section>
-<section id="speech-weeks-58" class="level3">
-<h3 class="anchored" data-anchor-id="speech-weeks-58">Speech · Weeks 5–8</h3>
-<p><span class="module-intro">Speech tasks built on pre-trained models: spoken-language identification, speaker diarisation, speech recognition and text-to-speech.</span></p>
-<div class="grid week-cards speech">
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week5.html">
-      <div class="week-num">Week 5</div>
-      <div class="week-title">Language Identification</div>
-      <p class="week-summary">Speech basics and spoken-language identification with wav2vec 2.0 features and a 1-D CNN.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week6.html">
-      <div class="week-num">Week 6</div>
-      <div class="week-title">Speaker Diarisation</div>
-      <p class="week-summary">Who spoke when: Whisper transcripts, speaker embeddings and agglomerative clustering.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week7.html">
-      <div class="week-num">Week 7</div>
-      <div class="week-title">Speech Recognition</div>
-      <p class="week-summary">Fine-tuning wav2vec 2.0 with a CTC head for speech-to-text, measured by word error rate.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week8.html">
-      <div class="week-num">Week 8</div>
-      <div class="week-title">Text-to-Speech</div>
-      <p class="week-summary">From unit selection and HMMs to Tacotron 2, FastSpeech and neural vocoders; fine-tuning SpeechT5.</p>
-    </a>
-  </div>
+<section id="nlp-weeks-14" class="level2">
+<h2 class="anchored" data-anchor-id="nlp-weeks-14">NLP · Weeks 1–4</h2>
+<div class="week-grid">
+<div class="week-card">
+<p><span class="week-label">Week 1</span></p>
+<section id="datasets" class="level3">
+<h3 class="anchored" data-anchor-id="datasets"><a href="./week1.html">Datasets</a></h3>
+<p>Recap of neural network architectures, the course roadmap, and loading and transforming data with 🤗 Datasets.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 2</span></p>
+<section id="tokenizers" class="level3">
+<h3 class="anchored" data-anchor-id="tokenizers"><a href="./week2.html">Tokenizers</a></h3>
+<p>BPE, WordPiece and SentencePiece, and training your own tokenizer with 🤗 Tokenizers.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 3</span></p>
+<section id="pre-training-gpt-2" class="level3">
+<h3 class="anchored" data-anchor-id="pre-training-gpt-2"><a href="./week3.html">Pre-training GPT-2</a></h3>
+<p>Language modelling, the GPT architecture, and pre-training GPT-2 on BookCorpus with 🤗 Transformers.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 4</span></p>
+<section id="fine-tuning-llama-3.2-1b" class="level3">
+<h3 class="anchored" data-anchor-id="fine-tuning-llama-3.2-1b"><a href="./week4.html">Fine-tuning Llama 3.2 1B</a></h3>
+<p>Fine-tuning, PEFT and quantization, LoRA, prompting, instruction tuning and preference tuning.</p>
+</section>
+</div>
 </div>
 </section>
-<section id="vision-weeks-912" class="level3">
-<h3 class="anchored" data-anchor-id="vision-weeks-912">Vision · Weeks 9–12</h3>
-<p><span class="module-intro">Deep learning for computer vision: CNNs and image classification, object detection, depth from a single image, and image pre-processing.</span></p>
-<div class="grid week-cards vision">
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week9.html">
-      <div class="week-num">Week 9</div>
-      <div class="week-title">Object Recognition</div>
-      <p class="week-summary">Computer vision tasks, CNN building blocks, and classic CNN architectures for image classification.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week10.html">
-      <div class="week-num">Week 10</div>
-      <div class="week-title">Object Detection</div>
-      <p class="week-summary">Finding and labelling objects: R-CNN, Fast and Faster R-CNN, YOLO, and mAP.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week11.html">
-      <div class="week-num">Week 11</div>
-      <div class="week-title">Depth Estimation</div>
-      <p class="week-summary">Depth from a single image: multi-scale networks, U-Nets and unsupervised left–right consistency.</p>
-    </a>
-  </div>
-  <div class="g-col-12 g-col-md-6">
-    <a class="week-card" href="week12.html">
-      <div class="week-num">Week 12</div>
-      <div class="week-title">Image Pre-processing</div>
-      <p class="week-summary">Restoring images with deep learning: denoising (MPRNet), super-resolution (SRGAN) and deblurring (LaKDNet).</p>
-    </a>
-  </div>
+<section id="speech-weeks-58" class="level2">
+<h2 class="anchored" data-anchor-id="speech-weeks-58">Speech · Weeks 5–8</h2>
+<div class="week-grid">
+<div class="week-card">
+<p><span class="week-label">Week 5</span></p>
+<section id="language-identification" class="level3">
+<h3 class="anchored" data-anchor-id="language-identification"><a href="./week5.html">Language Identification</a></h3>
+<p>Speech as a signal, and identifying the spoken language with wav2vec 2.0 features.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 6</span></p>
+<section id="speaker-diarization" class="level3">
+<h3 class="anchored" data-anchor-id="speaker-diarization"><a href="./week6.html">Speaker Diarization</a></h3>
+<p>Who spoke when: Whisper segments, speaker embeddings and clustering.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 7</span></p>
+<section id="speech-recognition" class="level3">
+<h3 class="anchored" data-anchor-id="speech-recognition"><a href="./week7.html">Speech Recognition</a></h3>
+<p>Fine-tuning wav2vec 2.0 with CTC loss and measuring word error rate.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 8</span></p>
+<section id="text-to-speech" class="level3">
+<h3 class="anchored" data-anchor-id="text-to-speech"><a href="./week8.html">Text-to-Speech</a></h3>
+<p>From unit selection to Tacotron 2 and FastSpeech, and fine-tuning SpeechT5.</p>
+</section>
+</div>
 </div>
 </section>
+<section id="vision-weeks-912" class="level2">
+<h2 class="anchored" data-anchor-id="vision-weeks-912">Vision · Weeks 9–12</h2>
+<div class="week-grid">
+<div class="week-card">
+<p><span class="week-label">Week 9</span></p>
+<section id="object-recognition" class="level3">
+<h3 class="anchored" data-anchor-id="object-recognition"><a href="./week9.html">Object Recognition</a></h3>
+<p>Computer vision tasks, CNN basics, and LeNet to ResNet for image classification.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 10</span></p>
+<section id="object-detection" class="level3">
+<h3 class="anchored" data-anchor-id="object-detection"><a href="./week10.html">Object Detection</a></h3>
+<p>R-CNN, Fast and Faster R-CNN, YOLO, and evaluating detectors with mAP.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 11</span></p>
+<section id="depth-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="depth-estimation"><a href="./week11.html">Depth Estimation</a></h3>
+<p>Depth from stereo and from a single image, supervised and unsupervised.</p>
+</section>
+</div>
+<div class="week-card">
+<p><span class="week-label">Week 12</span></p>
+<section id="image-restoration" class="level3">
+<h3 class="anchored" data-anchor-id="image-restoration"><a href="./week12.html">Image Restoration</a></h3>
+<p>Denoising with MPRNet, super-resolution with SRGAN, and deblurring with LaKDNet.</p>
+</section>
+</div>
+</div>
 </section>
 <section id="weekly-plan" class="level2">
 <h2 class="anchored" data-anchor-id="weekly-plan">Weekly plan</h2>
-<div class="plan-table">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Week</th>
-<th style="text-align: left;">Module</th>
-<th style="text-align: left;">Topic</th>
-<th style="text-align: left;">Slides</th>
-<th style="text-align: left;">Notebooks</th>
+<th style="text-align: center;">Week</th>
+<th>Module</th>
+<th>Topic</th>
+<th>Slides</th>
+<th>Notebooks</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">NLP</td>
-<td style="text-align: left;"><a href="./week1.html">Datasets</a></td>
-<td style="text-align: left;"><a href="slides/nlp-datasets.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/nlp-datasets.html">Datasets</a></td>
+<td style="text-align: center;">1</td>
+<td>NLP</td>
+<td>Recap of NN models, Roadmap, Datasets</td>
+<td><a href="slides/dlp-lecture-1.pdf">Lecture 1</a></td>
+<td><a href="./week1.html#notebook-working-with-hugging-face-datasets">Datasets</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">NLP</td>
-<td style="text-align: left;"><a href="./week2.html">Tokenizers</a></td>
-<td style="text-align: left;"><a href="slides/nlp-tokenizers.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/nlp-tokenizers.html">Tokenizers</a></td>
+<td style="text-align: center;">2</td>
+<td>NLP</td>
+<td>Tokenisation, HF Tokenizers</td>
+<td><a href="slides/dlp-lecture-2.pdf">Lecture 2</a></td>
+<td><a href="./week2.html#notebook-building-and-training-a-tokenizer">Tokenizer</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">NLP</td>
-<td style="text-align: left;"><a href="./week3.html">Pre-training GPT-2</a></td>
-<td style="text-align: left;"><a href="slides/nlp-pretraining-gpt.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/nlp-pretraining-gpt2.html">Pre-training GPT-2</a></td>
+<td style="text-align: center;">3</td>
+<td>NLP</td>
+<td>Language Modelling, GPT, Pre-training</td>
+<td><a href="slides/dlp-lecture-3.pdf">Lecture 3</a></td>
+<td><a href="./week3.html#notebook-pre-training-gpt-2-from-scratch">Pre-training GPT-2</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">NLP</td>
-<td style="text-align: left;"><a href="./week4.html">Adapting to Downstream Tasks</a></td>
-<td style="text-align: left;"><a href="slides/nlp-adapting-downstream-tasks.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/nlp-continual-pretraining-llama.html">Continual pre-training</a>, <a href="./notebooks/nlp-task-finetuning.html">Task fine-tuning</a>, <a href="./notebooks/nlp-task-finetuning-lora.html">Fine-tuning with LoRA</a>, <a href="https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing">Instruction tuning with Unsloth</a> (Google Colab)</td>
+<td style="text-align: center;">4</td>
+<td>NLP</td>
+<td>Fine-tuning, Prompting, Instruction and Preference Tuning</td>
+<td><a href="slides/dlp-lecture-4.pdf">Lecture 4</a></td>
+<td><a href="./week4.html#notebooks">3 notebooks + Unsloth</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">Speech</td>
-<td style="text-align: left;"><a href="./week5.html">Language Identification</a></td>
-<td style="text-align: left;"><a href="slides/speech-language-identification.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/speech-language-identification.html">Language identification</a></td>
+<td style="text-align: center;">5</td>
+<td>Speech</td>
+<td>Speech basics, Spoken Language Identification</td>
+<td><a href="slides/speech-part-1.pdf">Notes</a></td>
+<td><a href="./week5.html#notebook-spoken-language-identification">Language ID</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">Speech</td>
-<td style="text-align: left;"><a href="./week6.html">Speaker Diarisation</a></td>
-<td style="text-align: left;"><a href="slides/speech-speaker-diarisation.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/speech-speaker-diarisation.html">Speaker diarisation</a></td>
+<td style="text-align: center;">6</td>
+<td>Speech</td>
+<td>Speaker Diarization</td>
+<td><a href="slides/speech-part-2.pdf">Notes</a></td>
+<td><a href="./week6.html#notebook-speaker-diarization">Diarization</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">7</td>
-<td style="text-align: left;">Speech</td>
-<td style="text-align: left;"><a href="./week7.html">Speech Recognition</a></td>
-<td style="text-align: left;">Not added yet</td>
-<td style="text-align: left;"><a href="./notebooks/speech-recognition.html">Speech recognition</a></td>
+<td style="text-align: center;">7</td>
+<td>Speech</td>
+<td>Automatic Speech Recognition</td>
+<td>—</td>
+<td><a href="./week7.html#notebook-fine-tuning-wav2vec-2.0-for-speech-recognition">wav2vec 2.0 ASR</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">8</td>
-<td style="text-align: left;">Speech</td>
-<td style="text-align: left;"><a href="./week8.html">Text-to-Speech</a></td>
-<td style="text-align: left;"><a href="slides/speech-text-to-speech.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="./notebooks/speech-text-to-speech.html">Text-to-speech</a></td>
+<td style="text-align: center;">8</td>
+<td>Speech</td>
+<td>Text-to-Speech Synthesis</td>
+<td><a href="slides/speech-part-3-tts.pdf">TTS slides</a></td>
+<td><a href="./week8.html#notebook-fine-tuning-speecht5-for-text-to-speech">SpeechT5 TTS</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">9</td>
-<td style="text-align: left;">Vision</td>
-<td style="text-align: left;"><a href="./week9.html">Object Recognition</a></td>
-<td style="text-align: left;"><a href="slides/cv-intro.pdf">Intro</a>, <a href="slides/cv-object-recognition.pdf">Recognition</a></td>
-<td style="text-align: left;"><a href="https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial">Image Classification Tutorial</a> (Kaggle), <a href="https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models">Image Classification using Pretrained Models</a> (Kaggle)</td>
+<td style="text-align: center;">9</td>
+<td>Vision</td>
+<td>Intro to CV, Object Recognition</td>
+<td><a href="slides/cv-intro.pdf">Intro</a> · <a href="slides/cv-object-recognition.pdf">Recognition</a></td>
+<td><a href="./week9.html#notebooks">2 Kaggle notebooks</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">10</td>
-<td style="text-align: left;">Vision</td>
-<td style="text-align: left;"><a href="./week10.html">Object Detection</a></td>
-<td style="text-align: left;"><a href="slides/cv-object-detection.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH">RCNN Tutorial</a> (Google Colab), <a href="https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W">YOLO Tutorial</a> (Google Colab)</td>
+<td style="text-align: center;">10</td>
+<td>Vision</td>
+<td>Object Detection</td>
+<td><a href="slides/cv-object-detection.pdf">Detection</a></td>
+<td><a href="./week10.html#notebooks">R-CNN · YOLO</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">11</td>
-<td style="text-align: left;">Vision</td>
-<td style="text-align: left;"><a href="./week11.html">Depth Estimation</a></td>
-<td style="text-align: left;"><a href="slides/cv-depth-estimation.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2">Depth Map Prediction</a> (Google Colab)</td>
+<td style="text-align: center;">11</td>
+<td>Vision</td>
+<td>Depth Estimation from a Single Image</td>
+<td><a href="slides/cv-depth-estimation.pdf">Depth</a></td>
+<td><a href="./week11.html#notebook-depth-map-prediction">Depth map</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">12</td>
-<td style="text-align: left;">Vision</td>
-<td style="text-align: left;"><a href="./week12.html">Image Pre-processing</a></td>
-<td style="text-align: left;"><a href="slides/cv-image-preprocessing.pdf">PDF</a></td>
-<td style="text-align: left;"><a href="https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link">Denoising</a> (Google Drive), <a href="https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link">Deblurring</a> (Google Drive), <a href="https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link">Super-resolution</a> (Google Drive)</td>
+<td style="text-align: center;">12</td>
+<td>Vision</td>
+<td>Denoising, Super-resolution, Deblurring</td>
+<td><a href="slides/cv-image-preprocessing.pdf">Restoration</a></td>
+<td><a href="./week12.html#notebooks">3 notebooks</a></td>
 </tr>
 </tbody>
 </table>
-</div>
 </section>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
 <ul>
-<li><strong>Deep Learning (BSCS3004).</strong> This is the listed prerequisite on the <a href="https://study.iitm.ac.in/ds/course_pages/BSDA5013.html">IIT Madras course page</a>. The NLP lectures assume you know MLPs, CNNs, RNNs and the Transformer from that course; Week 1 recaps them and asks you to revisit the Transformer in detail.</li>
-<li><strong>Python and PyTorch.</strong> All the notebooks are written in Python with PyTorch, or libraries built on it such as Hugging Face Transformers.</li>
-<li><strong>A GPU for training.</strong> The Speech notebooks are set up for Google Colab GPU runtimes, the Vision notebooks run on Kaggle or Colab, and the NLP notebooks note the GPU memory each step needs (they were run on V100, L4 and A100 GPUs).</li>
-<li><strong>Accounts.</strong> A Google account for Colab and Google Drive, a Kaggle account for the Vision notebooks, a Hugging Face account (Llama 3.2 in Week 4 is a gated model, and Week 8 pushes a model to the Hub), and optionally Weights &amp; Biases for experiment tracking in Weeks 3–4.</li>
+<li>Python and PyTorch basics.</li>
+<li>The neural network architectures from the Deep Learning course (MLP, CNN, RNN, Transformer); Weeks 1 and 9 recap them.</li>
+<li>A GPU for training. Google Colab and Kaggle work for the notebooks; see <a href="./resources.html">Resources</a> for setting up a local environment.</li>
 </ul>
-<p>See <a href="./resources.html">Resources</a> for setting up an environment and downloading the requirements files.</p>
 
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1192,13 +1189,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1206,5 +1203,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

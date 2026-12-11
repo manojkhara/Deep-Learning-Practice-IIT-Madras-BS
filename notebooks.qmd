@@ -1,50 +1,45 @@
 ---
 title: "Notebooks"
-description: "Every notebook in the course, by module, with links to read it here, run it in Colab or get it from GitHub."
+toc: true
 ---
 
-All the course notebooks in one place. Notebooks stored in this repository are shown on this site with their saved outputs; they are not re-run. **Colab** opens a copy you can run, and **GitHub** lets you view or download the `.ipynb` file. Notebooks hosted on Kaggle, Colab or Google Drive are linked, not copied.
+All programming notebooks for the course, by module. NLP and Speech notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive.
+
+::: {.callout-tip}
+## Running the notebooks
+In Colab, install any missing package with `!pip install <package-name>` in a code cell. To run them locally, see [Resources](resources.qmd).
+:::
 
 ## NLP · Weeks 1–4
 
-::: {.nb-table}
-| Week | Notebook | Read | Run | Get the file | Requirements |
-|:-----|:---------|:-----|:----|:-------------|:-------------|
-| [1](week1.qmd) | Datasets | [Read](notebooks/nlp-datasets.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb) | [nlp-requirements.txt](requirements/nlp-requirements.txt) |
-| [2](week2.qmd) | Tokenizers | [Read](notebooks/nlp-tokenizers.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb) | [nlp-requirements.txt](requirements/nlp-requirements.txt) |
-| [3](week3.qmd) | Pre-training GPT-2 | [Read](notebooks/nlp-pretraining-gpt2.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb) | [nlp-requirements.txt](requirements/nlp-requirements.txt) |
-| [4](week4.qmd) | Continual pre-training of Llama 3.2 1B | [Read](notebooks/nlp-continual-pretraining-llama.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb) | [nlp-requirements.txt](requirements/nlp-requirements.txt) |
-| [4](week4.qmd) | Task-specific fine-tuning | [Read](notebooks/nlp-task-finetuning.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb) | [nlp-requirements.txt](requirements/nlp-requirements.txt) |
-| [4](week4.qmd) | Task-specific fine-tuning with LoRA | [Read](notebooks/nlp-task-finetuning-lora.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb) | [nlp-requirements.txt](requirements/nlp-requirements.txt) |
-| [4](week4.qmd) | Instruction tuning with Unsloth | — | [Open in Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing) | — | — |
-:::
-
-Optional: [`scripts/eval_mmlu_cli.py`](scripts/eval_mmlu_cli.py), from the same NLP course, scores a language model on the MMLU benchmark from the command line. See [Resources](resources.qmd#optional-evaluate-a-model-on-mmlu).
+| Week | Notebook | What it covers | Links |
+|:----:|----------|----------------|-------|
+| 1 | Working with Hugging Face Datasets | Loading, inspecting and transforming datasets | [Read](notebooks/Datasets.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb) |
+| 2 | Building and Training a Tokenizer | Training, encoding, decoding and saving a tokenizer | [Read](notebooks/Tokenizer.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb) |
+| 3 | Pre-training GPT-2 from Scratch | CLM pre-training on BookCorpus and text generation | [Read](notebooks/PreTraining_GPT.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb) |
+| 4 | Continued Pre-training of Llama 3.2 1B | PEFT (LoRA) with quantization | [Read](notebooks/ContPreTrain-Peft-quantize.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb) |
+| 4 | Task-specific Fine-tuning | Sentiment classification on IMDB | [Read](notebooks/Task-Specific-FineTuning.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb) |
+| 4 | Task-specific Fine-tuning with LoRA | Classification head vs. LoRA adapters | [Read](notebooks/Task-Specific-FineTuning-LoRA.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb) |
+| 4 | Instruction tuning (Unsloth) | Supervised instruction tuning | [Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing) |
 
 ## Speech · Weeks 5–8
 
-::: {.nb-table}
-| Week | Notebook | Read | Run | Get the file | Requirements |
-|:-----|:---------|:-----|:----|:-------------|:-------------|
-| [5](week5.qmd) | Language identification | [Read](notebooks/speech-language-identification.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-language-identification.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-language-identification.ipynb) | [speech-language-identification-requirements.txt](requirements/speech-language-identification-requirements.txt) |
-| [6](week6.qmd) | Speaker diarisation | [Read](notebooks/speech-speaker-diarisation.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb) | [speech-speaker-diarisation-requirements.txt](requirements/speech-speaker-diarisation-requirements.txt) |
-| [7](week7.qmd) | Speech recognition | [Read](notebooks/speech-recognition.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb) | [speech-recognition-requirements.txt](requirements/speech-recognition-requirements.txt) |
-| [8](week8.qmd) | Text-to-speech | [Read](notebooks/speech-text-to-speech.ipynb) | [Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb) | [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb) | [speech-text-to-speech-requirements.txt](requirements/speech-text-to-speech-requirements.txt) |
-:::
+| Week | Notebook | What it covers | Links |
+|:----:|----------|----------------|-------|
+| 5 | Spoken Language Identification | wav2vec 2.0 features + classifier on VoxPopuli | [Read](notebooks/Week-5_lecture_colab.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb) · [Requirements](files/week5-requirements.txt) |
+| 6 | Speaker Diarization | Whisper, SpeechBrain embeddings, agglomerative clustering | [Read](notebooks/Week-6_lecture_colab.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb) · [Requirements](files/week6-requirements.txt) |
+| 7 | Fine-tuning wav2vec 2.0 for ASR | CTC fine-tuning and WER | [Read](notebooks/Week-7_lecture_colab.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb) · [Requirements](files/week7-requirements.txt) |
+| 8 | Fine-tuning SpeechT5 for TTS | Speaker embeddings, Seq2Seq training, HiFi-GAN vocoder | [Read](notebooks/Week-8_lecture_colab.ipynb) · [Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb) · [GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb) · [Requirements](files/week8-requirements.txt) |
 
 ## Vision · Weeks 9–12
 
-The Vision notebooks are hosted on Kaggle, Google Colab and Google Drive. They are linked here, not copied.
-
-::: {.nb-table}
-| Week | Notebook | Hosted on | Link | Author |
-|:-----|:---------|:----------|:-----|:-------|
-| [9](week9.qmd) | Image Classification Tutorial | Kaggle | [Open](https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial) | advaitkisar |
-| [9](week9.qmd) | Image Classification using Pretrained Models | Kaggle | [Open](https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models) | advaitkisar |
-| [10](week10.qmd) | RCNN Tutorial | Google Colab | [Open](https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH) | Not stated |
-| [10](week10.qmd) | YOLO Tutorial | Google Colab | [Open](https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W) | Not stated |
-| [11](week11.qmd) | Depth Map Prediction | Google Colab | [Open](https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2) | Not stated |
-| [12](week12.qmd) | Denoising | Google Drive | [Open](https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link) | Not stated |
-| [12](week12.qmd) | Deblurring | Google Drive | [Open](https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link) | Not stated |
-| [12](week12.qmd) | Super-resolution | Google Drive | [Open](https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link) | Not stated |
-:::
+| Week | Notebook | Where it lives |
+|:----:|----------|----------------|
+| 9 | Image Classification Tutorial | [Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial) |
+| 9 | Image Classification using Pre-trained Models | [Kaggle](https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models) |
+| 10 | R-CNN Tutorial | [Colab](https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH) |
+| 10 | YOLO Tutorial | [Colab](https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W) |
+| 11 | Depth Map Prediction | [Colab](https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2) |
+| 12 | Denoising | [Google Drive](https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link) |
+| 12 | Super-resolution | [Google Drive](https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link) |
+| 12 | Deblurring | [Google Drive](https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link) |

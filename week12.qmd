@@ -1,78 +1,57 @@
 ---
-title: "Week 12 · Image Pre-processing"
-description: "Restoring images with deep learning: denoising (MPRNet), super-resolution (SRGAN) and deblurring (LaKDNet)."
+title: "Week 12 · Image Restoration: Denoising, Super-resolution and Deblurring"
+toc: true
 ---
-
-::: {.week-meta .vision}
-[Vision]{.module-badge} Weeks 9–12 · Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras
-:::
 
 ## Overview
 
-Many vision systems need cleaner input before anything else can work well. This week covers three common image pre-processing tasks, denoising, super-resolution and deblurring. Each is set up through an image-formation model and then solved with a deep network: MPRNet for denoising, SRGAN for super-resolution and LaKDNet for deblurring.
+The final week covers image pre-processing tasks that restore degraded images. For each task, the lecture models how the degradation happens and then studies a deep network that undoes it.
 
 ## Topics covered
 
-- The three most common image pre-processing tasks: denoising, super-resolution and deblurring.
-- Denoising: sources of noise (photon shot noise, read noise, quantisation), an additive-noise image-formation model, and MPRNet, a multi-stage network with encoder–decoder subnetworks, channel attention, an original-resolution subnetwork, cross-stage feature fusion and a supervised attention module.
-- Super-resolution: the image-formation model behind low-resolution images, why single-image super-resolution is ill-posed, why MSE-trained networks give overly smooth results, and SRGAN, with a generator built from residual blocks and pixel-shuffle upsampling, a discriminator and a perceptual loss.
-- Deblurring: sources of blur (camera motion, object motion, defocus), the point spread function (blur kernel), defocus versus motion blur, and LaKDNet, a U-shaped CNN with large-kernel depth-wise convolutions, including how depth-wise and point-wise convolutions differ from ordinary convolution.
+**Image denoising**
 
-## Slides
+- Sources of noise and the image formation model.
+- **MPRNet** (multi-stage progressive image restoration): its encoder–decoder, channel attention blocks, original-resolution subnetwork, cross-stage feature fusion and supervised attention module.
 
-*DLP: CV module Image Pre-processing* · Kaushik Mitra · 50 pages
+**Image super-resolution**
 
-```{=html}
-<div class="slide-frame">
-  <iframe src="slides/cv-image-preprocessing.pdf" title="Week 12 slides: DLP: CV module Image Pre-processing" loading="lazy"></iframe>
-</div>
-```
+- Super-resolution for 1-D and 2-D signals, and why single-image super-resolution is ill-posed.
+- Why GAN-based approaches produce sharper results than training with MSE alone.
+- Generative adversarial networks, and **SRGAN**: its generator, pixel-shuffle upsampling and discriminator.
+
+**Image deblurring**
+
+- Sources of blur, the point spread function (blur kernel), and defocus versus motion blur.
+- **LaKDNet**: deblurring with an efficient ConvNet built from large-kernel blocks, using depth-wise and point-wise convolutions.
+
+## Lecture slides
+
+<iframe class="slide-frame" src="slides/cv-image-preprocessing.pdf" title="Image pre-processing slides"></iframe>
 
 ::: {.btn-row}
-[Open in new tab](slides/cv-image-preprocessing.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/cv-image-preprocessing.pdf){.btn .btn-primary .btn-sm download="cv-image-preprocessing.pdf"}
+[Open slides in a new tab](slides/cv-image-preprocessing.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/cv-image-preprocessing.pdf){.btn .btn-outline-secondary download="cv-image-preprocessing.pdf"}
 :::
-
-[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
 
 ## Notebooks
 
-These notebooks are hosted outside this site and are linked rather than copied.
+These notebooks are stored in Google Drive. Open one, then choose **Open with → Google Colaboratory**.
 
 ### Denoising
 
-**What you will do:** Practise image denoising.
-
 ::: {.btn-row}
-[Open on Google Drive](https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link){.btn .btn-primary .btn-sm}
+[Open in Google Drive](https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link){.btn .btn-primary}
 :::
-
-[Hosted on Google Drive; linked, not copied.]{.nb-source}
-
-### Deblurring
-
-**What you will do:** Practise image deblurring.
-
-::: {.btn-row}
-[Open on Google Drive](https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link){.btn .btn-primary .btn-sm}
-:::
-
-[Hosted on Google Drive; linked, not copied.]{.nb-source}
 
 ### Super-resolution
 
-**What you will do:** Practise image super-resolution.
-
 ::: {.btn-row}
-[Open on Google Drive](https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link){.btn .btn-primary .btn-sm}
+[Open in Google Drive](https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link){.btn .btn-primary}
 :::
 
-[Hosted on Google Drive; linked, not copied.]{.nb-source}
+### Deblurring
 
-## Credits
-
-Slides: Prof. Kaushik Mitra (figures credited on the slides to their papers). Notebooks: linked Google Drive notebooks.
-
-::: {.week-nav}
-[← Week 11 · Depth Estimation](week11.qmd){.week-prev}
+::: {.btn-row}
+[Open in Google Drive](https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link){.btn .btn-primary}
 :::

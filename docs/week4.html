@@ -6,7 +6,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Fine-tuning, prompting, instruction tuning and preference tuning; LoRA and quantization in practice.">
 
 <title>Week 4 · Adapting to Downstream Tasks – Deep Learning Practice</title>
 <style>
@@ -79,7 +78,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -290,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -305,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -336,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -375,15 +373,14 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
+  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a></li>
   <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a>
   <ul class="collapse">
-  <li><a href="#continual-pre-training-of-llama-3.2-1b" id="toc-continual-pre-training-of-llama-3.2-1b" class="nav-link" data-scroll-target="#continual-pre-training-of-llama-3.2-1b">Continual pre-training of Llama 3.2 1B</a></li>
-  <li><a href="#task-specific-fine-tuning" id="toc-task-specific-fine-tuning" class="nav-link" data-scroll-target="#task-specific-fine-tuning">Task-specific fine-tuning</a></li>
+  <li><a href="#continued-pre-training-of-llama-3.2-1b-peft-quantization" id="toc-continued-pre-training-of-llama-3.2-1b-peft-quantization" class="nav-link" data-scroll-target="#continued-pre-training-of-llama-3.2-1b-peft-quantization">Continued pre-training of Llama 3.2 1B (PEFT + quantization)</a></li>
+  <li><a href="#task-specific-fine-tuning-classification" id="toc-task-specific-fine-tuning-classification" class="nav-link" data-scroll-target="#task-specific-fine-tuning-classification">Task-specific fine-tuning (classification)</a></li>
   <li><a href="#task-specific-fine-tuning-with-lora" id="toc-task-specific-fine-tuning-with-lora" class="nav-link" data-scroll-target="#task-specific-fine-tuning-with-lora">Task-specific fine-tuning with LoRA</a></li>
-  <li><a href="#instruction-tuning-with-unsloth" id="toc-instruction-tuning-with-unsloth" class="nav-link" data-scroll-target="#instruction-tuning-with-unsloth">Instruction tuning with Unsloth</a></li>
+  <li><a href="#instruction-tuning" id="toc-instruction-tuning" class="nav-link" data-scroll-target="#instruction-tuning">Instruction tuning</a></li>
   </ul></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
   </ul>
 </nav>
     </div>
@@ -396,11 +393,6 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title">Week 4 · Adapting to Downstream Tasks</h1>
 </div>
 
-<div>
-  <div class="description">
-    Fine-tuning, prompting, instruction tuning and preference tuning; LoRA and quantization in practice.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -415,82 +407,88 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="week-meta nlp">
-<p><span class="module-badge">NLP</span> Weeks 1–4 · Prof.&nbsp;Mitesh M. Khapra, AI4Bharat, IIT Madras</p>
-</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Once a model is pre-trained, how do we make it useful for a specific task? This week compares the main options: fine-tuning all or part of the model, prompting without any training, instruction tuning and preference tuning. It also covers what to do when a model is too large to fine-tune on one GPU. The notebooks apply LoRA adapters and 8-bit quantization to Llama 3.2 1B, for continued pre-training on Tamil text and for sentiment classification.</p>
+<p>A pre-trained model predicts the next token, but we usually want it to classify, summarise or follow instructions. This week covers the ways to adapt a pre-trained model, from full fine-tuning to prompting, and applies them to Llama 3.2 1B.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
+<p><strong>Fine-tuning</strong></p>
 <ul>
-<li>Fine-tuning a pre-trained GPT model for text classification by adding a classification head on top of its final representation.</li>
-<li>How the memory needed for full fine-tuning grows with model size (from GPT-2 small at 124M parameters to models with billions of parameters) and why a single GPU quickly runs out.</li>
-<li>Emergent abilities: zero-shot use by adding a task instruction to the input, few-shot learning that improves with scale (GPT-2 1.5B to GPT-3 175B), and different ways of prompting.</li>
-<li>Instruction tuning, so that models follow instructions, and preference tuning with RLHF (as in InstructGPT), so that outputs match what users want.</li>
-<li>A map of the approaches: supervised fine-tuning (task-specific or instruction tuning), preference tuning (RLHF, DPO, IPO, KTO), memory-efficient fine-tuning (PEFT methods such as LoRA, QLoRA and AdaLoRA, plus quantization) and prompting (zero-shot, few-shot, chain of thought, prompt chaining).</li>
-<li>The extra libraries used for this: peft, trl (<code>SFTTrainer</code>), bitsandbytes and Unsloth.</li>
+<li>Fine-tuning a separate copy of the model for each downstream task.</li>
+<li>Text classification: adding a classification head, and freezing the pre-trained weights versus updating all of them.</li>
+<li>The memory cost of fine-tuning large models, and why it pushes us towards parameter-efficient methods.</li>
+<li><strong>PEFT and quantization</strong>: training a small number of extra parameters (for example, LoRA) on a model stored at lower precision.</li>
+</ul>
+<p><strong>Prompting and emerging abilities</strong></p>
+<ul>
+<li>Zero-shot and few-shot learning: adapting a model without explicit supervision.</li>
+<li>How the ability to learn from a few examples grows with model size (GPT-2 1.5B to GPT-3 175B).</li>
+<li>Prompting as a way to steer the model to a specific task.</li>
+</ul>
+<p><strong>Instruction and preference tuning</strong></p>
+<ul>
+<li><strong>Instruction tuning</strong>: supervised fine-tuning on many tasks phrased as instructions, to improve zero-shot behaviour.</li>
+<li><strong>Preference tuning via RLHF</strong>: aligning the model with what people actually want.</li>
+<li>A map of fine-tuning approaches: task-specific vs.&nbsp;task-agnostic, full fine-tuning vs.&nbsp;PEFT.</li>
 </ul>
 </section>
-<section id="slides" class="level2">
-<h2 class="anchored" data-anchor-id="slides">Slides</h2>
-<p><em>Adapting to Downstream Tasks: Fine-tuning, Prompting, Instruction Tuning and Preference tuning</em> · Mitesh M. Khapra · 25 pages</p>
-<div class="slide-frame">
-  <iframe src="slides/nlp-adapting-downstream-tasks.pdf" title="Week 4 slides: Adapting to Downstream Tasks: Fine-tuning, Prompting, Instruction Tuning and Preference tuning" loading="lazy"></iframe>
-</div>
+<section id="lecture-slides" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
+<iframe class="slide-frame" src="slides/dlp-lecture-4.pdf" title="Week 4 lecture slides">
+</iframe>
 <div class="btn-row">
-<p><a href="slides/nlp-adapting-downstream-tasks.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/nlp-adapting-downstream-tasks.pdf" class="btn btn-primary btn-sm" download="nlp-adapting-downstream-tasks.pdf">Download PDF</a></p>
+<p><a href="slides/dlp-lecture-4.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/dlp-lecture-4.pdf" class="btn btn-outline-secondary" download="dlp-lecture-4.pdf">Download PDF</a></p>
 </div>
-<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
 <section id="notebooks" class="level2">
 <h2 class="anchored" data-anchor-id="notebooks">Notebooks</h2>
-<p>Llama 3.2 is a gated model: request access on its <a href="https://huggingface.co/meta-llama/Llama-3.2-1B">Hugging Face page</a> before running these notebooks.</p>
-<section id="continual-pre-training-of-llama-3.2-1b" class="level3">
-<h3 class="anchored" data-anchor-id="continual-pre-training-of-llama-3.2-1b">Continual pre-training of Llama 3.2 1B</h3>
-<p><strong>What you will do:</strong> Continue pre-training Llama 3.2 1B on the Tamil part of AI4Bharat’s Sangraha corpus: measure the tokenizer’s fertility on Tamil, pack sequences, estimate the memory needed, attach LoRA adapters (about 0.13% of the parameters become trainable), train, compare generations before and after, and repeat with the model loaded in 8-bit precision.</p>
+<section id="continued-pre-training-of-llama-3.2-1b-peft-quantization" class="level3">
+<h3 class="anchored" data-anchor-id="continued-pre-training-of-llama-3.2-1b-peft-quantization">Continued pre-training of Llama 3.2 1B (PEFT + quantization)</h3>
+<p>Continue pre-training Llama 3.2 1B on new text, using LoRA adapters on a quantized model to fit in limited GPU memory.</p>
 <div class="btn-row">
-<p><a href="./notebooks/nlp-continual-pretraining-llama.html" class="btn btn-primary btn-sm">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb" class="btn btn-outline-primary btn-sm">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb" class="btn btn-outline-secondary btn-sm">View / download on GitHub</a> <a href="requirements/nlp-requirements.txt" class="btn btn-outline-secondary btn-sm" download="nlp-requirements.txt">Requirements file</a></p>
+<p><a href="./notebooks/ContPreTrain-Peft-quantize.html" class="btn btn-primary">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb" class="btn btn-outline-primary">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb" class="btn btn-outline-secondary">View / download on GitHub</a></p>
 </div>
-<p><span class="nb-source">Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).</span></p>
 </section>
-<section id="task-specific-fine-tuning" class="level3">
-<h3 class="anchored" data-anchor-id="task-specific-fine-tuning">Task-specific fine-tuning</h3>
-<p><strong>What you will do:</strong> Adapt Llama 3.2 1B for IMDB sentiment classification: check how a randomly initialised classification head performs, then train only that head and test the fine-tuned model.</p>
+<section id="task-specific-fine-tuning-classification" class="level3">
+<h3 class="anchored" data-anchor-id="task-specific-fine-tuning-classification">Task-specific fine-tuning (classification)</h3>
+<p>Adapt Llama 3.2 1B for sentiment classification on IMDB: compare a randomly initialised classification head with one that has been fine-tuned.</p>
 <div class="btn-row">
-<p><a href="./notebooks/nlp-task-finetuning.html" class="btn btn-primary btn-sm">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb" class="btn btn-outline-primary btn-sm">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb" class="btn btn-outline-secondary btn-sm">View / download on GitHub</a> <a href="requirements/nlp-requirements.txt" class="btn btn-outline-secondary btn-sm" download="nlp-requirements.txt">Requirements file</a></p>
+<p><a href="./notebooks/Task-Specific-FineTuning.html" class="btn btn-primary">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb" class="btn btn-outline-primary">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb" class="btn btn-outline-secondary">View / download on GitHub</a></p>
 </div>
-<p><span class="nb-source">Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).</span></p>
 </section>
 <section id="task-specific-fine-tuning-with-lora" class="level3">
 <h3 class="anchored" data-anchor-id="task-specific-fine-tuning-with-lora">Task-specific fine-tuning with LoRA</h3>
-<p><strong>What you will do:</strong> Repeat the IMDB task with LoRA adapters and compare the two approaches: the notebook reports about 86% training accuracy when only the head is trained, and about 96% with LoRA.</p>
+<p>Fine-tune the classification head first, then add LoRA adapters and compare the results.</p>
 <div class="btn-row">
-<p><a href="./notebooks/nlp-task-finetuning-lora.html" class="btn btn-primary btn-sm">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb" class="btn btn-outline-primary btn-sm">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb" class="btn btn-outline-secondary btn-sm">View / download on GitHub</a> <a href="requirements/nlp-requirements.txt" class="btn btn-outline-secondary btn-sm" download="nlp-requirements.txt">Requirements file</a></p>
+<p><a href="./notebooks/Task-Specific-FineTuning-LoRA.html" class="btn btn-primary">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb" class="btn btn-outline-primary">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb" class="btn btn-outline-secondary">View / download on GitHub</a></p>
 </div>
-<p><span class="nb-source">Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).</span></p>
 </section>
-<section id="instruction-tuning-with-unsloth" class="level3">
-<h3 class="anchored" data-anchor-id="instruction-tuning-with-unsloth">Instruction tuning with Unsloth</h3>
-<p><strong>What you will do:</strong> Instruction-tune a language model with Unsloth, using the notebook listed under Week 4 of the Modern NLP with Hugging Face course.</p>
+<section id="instruction-tuning" class="level3">
+<h3 class="anchored" data-anchor-id="instruction-tuning">Instruction tuning</h3>
+<p>Instruction tuning uses an external notebook from Unsloth.</p>
 <div class="btn-row">
-<p><a href="https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing" class="btn btn-primary btn-sm">Open in Colab</a></p>
+<p><a href="https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing" class="btn btn-outline-primary">Open the Unsloth notebook in Colab</a></p>
 </div>
-<p><span class="nb-source">Hosted on Google Colab; linked, not copied. Author: Unsloth.</span></p>
-</section>
-</section>
-<section id="credits" class="level2">
-<h2 class="anchored" data-anchor-id="credits">Credits</h2>
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra. Notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">Modern NLP with Hugging Face</a>, MIT licence); instruction-tuning notebook by Unsloth.</p>
-<div class="week-nav">
-<p><a href="./week3.html" class="week-prev">← Week 3 · Pre-training GPT-2</a> <a href="./week5.html" class="week-next">Week 5 · Language Identification →</a></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Access to Llama 3.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Llama 3.2 models on the Hugging Face Hub are gated. Accept the licence on the model page and log in with a Hugging Face access token before running these notebooks. Never paste your token into a notebook that you share.</p>
+</div>
 </div>
 
 
 </section>
+</section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1043,13 +1041,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1057,5 +1055,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

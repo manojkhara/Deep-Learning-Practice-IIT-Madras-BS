@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Restoring images with deep learning: denoising (MPRNet), super-resolution (SRGAN) and deblurring (LaKDNet).">
 
-<title>Week 12 · Image Pre-processing – Deep Learning Practice</title>
+<title>Week 12 · Image Restoration: Denoising, Super-resolution and Deblurring – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,7 +78,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -290,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -305,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -336,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -375,14 +373,13 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
+  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a></li>
   <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a>
   <ul class="collapse">
   <li><a href="#denoising" id="toc-denoising" class="nav-link" data-scroll-target="#denoising">Denoising</a></li>
-  <li><a href="#deblurring" id="toc-deblurring" class="nav-link" data-scroll-target="#deblurring">Deblurring</a></li>
   <li><a href="#super-resolution" id="toc-super-resolution" class="nav-link" data-scroll-target="#super-resolution">Super-resolution</a></li>
+  <li><a href="#deblurring" id="toc-deblurring" class="nav-link" data-scroll-target="#deblurring">Deblurring</a></li>
   </ul></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
   </ul>
 </nav>
     </div>
@@ -392,14 +389,9 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 12 · Image Pre-processing</h1>
+<h1 class="title">Week 12 · Image Restoration: Denoising, Super-resolution and Deblurring</h1>
 </div>
 
-<div>
-  <div class="description">
-    Restoring images with deep learning: denoising (MPRNet), super-resolution (SRGAN) and deblurring (LaKDNet).
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -414,72 +406,63 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="week-meta vision">
-<p><span class="module-badge">Vision</span> Weeks 9–12 · Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras</p>
-</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Many vision systems need cleaner input before anything else can work well. This week covers three common image pre-processing tasks, denoising, super-resolution and deblurring. Each is set up through an image-formation model and then solved with a deep network: MPRNet for denoising, SRGAN for super-resolution and LaKDNet for deblurring.</p>
+<p>The final week covers image pre-processing tasks that restore degraded images. For each task, the lecture models how the degradation happens and then studies a deep network that undoes it.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
+<p><strong>Image denoising</strong></p>
 <ul>
-<li>The three most common image pre-processing tasks: denoising, super-resolution and deblurring.</li>
-<li>Denoising: sources of noise (photon shot noise, read noise, quantisation), an additive-noise image-formation model, and MPRNet, a multi-stage network with encoder–decoder subnetworks, channel attention, an original-resolution subnetwork, cross-stage feature fusion and a supervised attention module.</li>
-<li>Super-resolution: the image-formation model behind low-resolution images, why single-image super-resolution is ill-posed, why MSE-trained networks give overly smooth results, and SRGAN, with a generator built from residual blocks and pixel-shuffle upsampling, a discriminator and a perceptual loss.</li>
-<li>Deblurring: sources of blur (camera motion, object motion, defocus), the point spread function (blur kernel), defocus versus motion blur, and LaKDNet, a U-shaped CNN with large-kernel depth-wise convolutions, including how depth-wise and point-wise convolutions differ from ordinary convolution.</li>
+<li>Sources of noise and the image formation model.</li>
+<li><strong>MPRNet</strong> (multi-stage progressive image restoration): its encoder–decoder, channel attention blocks, original-resolution subnetwork, cross-stage feature fusion and supervised attention module.</li>
+</ul>
+<p><strong>Image super-resolution</strong></p>
+<ul>
+<li>Super-resolution for 1-D and 2-D signals, and why single-image super-resolution is ill-posed.</li>
+<li>Why GAN-based approaches produce sharper results than training with MSE alone.</li>
+<li>Generative adversarial networks, and <strong>SRGAN</strong>: its generator, pixel-shuffle upsampling and discriminator.</li>
+</ul>
+<p><strong>Image deblurring</strong></p>
+<ul>
+<li>Sources of blur, the point spread function (blur kernel), and defocus versus motion blur.</li>
+<li><strong>LaKDNet</strong>: deblurring with an efficient ConvNet built from large-kernel blocks, using depth-wise and point-wise convolutions.</li>
 </ul>
 </section>
-<section id="slides" class="level2">
-<h2 class="anchored" data-anchor-id="slides">Slides</h2>
-<p><em>DLP: CV module Image Pre-processing</em> · Kaushik Mitra · 50 pages</p>
-<div class="slide-frame">
-  <iframe src="slides/cv-image-preprocessing.pdf" title="Week 12 slides: DLP: CV module Image Pre-processing" loading="lazy"></iframe>
-</div>
+<section id="lecture-slides" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
+<iframe class="slide-frame" src="slides/cv-image-preprocessing.pdf" title="Image pre-processing slides">
+</iframe>
 <div class="btn-row">
-<p><a href="slides/cv-image-preprocessing.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/cv-image-preprocessing.pdf" class="btn btn-primary btn-sm" download="cv-image-preprocessing.pdf">Download PDF</a></p>
+<p><a href="slides/cv-image-preprocessing.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/cv-image-preprocessing.pdf" class="btn btn-outline-secondary" download="cv-image-preprocessing.pdf">Download PDF</a></p>
 </div>
-<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
 <section id="notebooks" class="level2">
 <h2 class="anchored" data-anchor-id="notebooks">Notebooks</h2>
-<p>These notebooks are hosted outside this site and are linked rather than copied.</p>
+<p>These notebooks are stored in Google Drive. Open one, then choose <strong>Open with → Google Colaboratory</strong>.</p>
 <section id="denoising" class="level3">
 <h3 class="anchored" data-anchor-id="denoising">Denoising</h3>
-<p><strong>What you will do:</strong> Practise image denoising.</p>
 <div class="btn-row">
-<p><a href="https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link" class="btn btn-primary btn-sm">Open on Google Drive</a></p>
+<p><a href="https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link" class="btn btn-primary">Open in Google Drive</a></p>
 </div>
-<p><span class="nb-source">Hosted on Google Drive; linked, not copied.</span></p>
-</section>
-<section id="deblurring" class="level3">
-<h3 class="anchored" data-anchor-id="deblurring">Deblurring</h3>
-<p><strong>What you will do:</strong> Practise image deblurring.</p>
-<div class="btn-row">
-<p><a href="https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link" class="btn btn-primary btn-sm">Open on Google Drive</a></p>
-</div>
-<p><span class="nb-source">Hosted on Google Drive; linked, not copied.</span></p>
 </section>
 <section id="super-resolution" class="level3">
 <h3 class="anchored" data-anchor-id="super-resolution">Super-resolution</h3>
-<p><strong>What you will do:</strong> Practise image super-resolution.</p>
 <div class="btn-row">
-<p><a href="https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link" class="btn btn-primary btn-sm">Open on Google Drive</a></p>
+<p><a href="https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link" class="btn btn-primary">Open in Google Drive</a></p>
 </div>
-<p><span class="nb-source">Hosted on Google Drive; linked, not copied.</span></p>
 </section>
-</section>
-<section id="credits" class="level2">
-<h2 class="anchored" data-anchor-id="credits">Credits</h2>
-<p>Slides: Prof.&nbsp;Kaushik Mitra (figures credited on the slides to their papers). Notebooks: linked Google Drive notebooks.</p>
-<div class="week-nav">
-<p><a href="./week11.html" class="week-prev">← Week 11 · Depth Estimation</a></p>
+<section id="deblurring" class="level3">
+<h3 class="anchored" data-anchor-id="deblurring">Deblurring</h3>
+<div class="btn-row">
+<p><a href="https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link" class="btn btn-primary">Open in Google Drive</a></p>
 </div>
 
 
 </section>
+</section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1032,13 +1015,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1046,5 +1029,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

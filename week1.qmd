@@ -1,61 +1,58 @@
 ---
-title: "Week 1 · Datasets"
-description: "Recap of neural network models, the course roadmap, and loading data with Hugging Face datasets."
+title: "Week 1 · Recap, Roadmap and Datasets"
+toc: true
 ---
-
-::: {.week-meta .nlp}
-[NLP]{.module-badge} Weeks 1–4 · Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras
-:::
 
 ## Overview
 
-The NLP module opens with what natural language processing covers and how its methods moved from n-gram models to today's large language models. The lecture recaps the four network families from the Deep Learning theory course, shows how each one is written in PyTorch, and lays out the pipeline the module follows: dataset, tokenizer, model, training and evaluation. The rest of the week is about the first step of that pipeline, datasets, and how the Hugging Face `datasets` library gives one consistent way to load them.
+The first week sets the stage. It recaps the four neural network architectures from the Deep Learning course, lays out the roadmap for the module, and introduces 🤗 Datasets, the first piece of the Hugging Face pipeline.
 
 ## Topics covered
 
-- What NLP is, with translation, sentiment analysis and named-entity recognition as examples, and how the methods evolved: statistical n-gram models, word2vec, pre-train-then-fine-tune models (ELMo, GPT, BERT) and general-purpose LLMs.
-- A recap of MLPs, CNNs, RNNs and Transformers, the idea of weight sharing, and how each architecture is composed from `torch.nn.Module` in a few lines of PyTorch.
-- The experimental set-up of an NLP project (dataset → tokenizer → model → training → evaluation → decoding predictions) and the Hugging Face libraries that cover each step: datasets, tokenizers, transformers, evaluate, accelerate, peft and the Hub.
-- The module roadmap: traditional task-specific supervised training versus modern pre-training, fine-tuning and instruction tuning.
-- Task-specific datasets (for example IMDB and Amazon reviews) versus pre-training corpora that grew from gigabytes (BookCorpus, Wikipedia) to terabytes (C4, The Pile, RedPajama, Dolma).
-- Why different formats and sizes make data loading hard (parsing scripts, streaming when memory is limited) and how the datasets module offers one interface for all of them.
+**Module 1 – Natural Language Processing**
 
-## Slides
+- What NLP is, with examples such as named-entity recognition and translation.
+- How methods evolved: statistical n-gram models, task-specific neural models, and task-agnostic Transformers.
+- Recap of MLP, CNN, RNN and Transformer models, and how each is written in PyTorch.
+- The experimental setup used throughout the course: dataset → encode text → initialise model → train → decode predictions → evaluate.
+- The Hugging Face Hub and its libraries: `datasets`, `tokenizers`, `transformers`, `evaluate` and `accelerate`.
 
-*Recap of NN models, Roadmap, Datasets* · Mitesh M. Khapra · 34 pages
+**Module 2 – Roadmap**
 
-```{=html}
-<div class="slide-frame">
-  <iframe src="slides/nlp-datasets.pdf" title="Week 1 slides: Recap of NN models, Roadmap, Datasets" loading="lazy"></iframe>
-</div>
-```
+- From RNN-based to Transformer-based models for NLP.
+- Language modelling as a single model that responds to prompts for many tasks.
+- What each week of the module covers.
 
-::: {.btn-row}
-[Open in new tab](slides/nlp-datasets.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
-[Download PDF](slides/nlp-datasets.pdf){.btn .btn-primary .btn-sm download="nlp-datasets.pdf"}
-:::
+**Module 3 – Datasets**
 
-[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
+- NLP tasks and their labelled datasets.
+- Pre-training corpora and their scale (BookCorpus, Wikipedia, WebText and larger web crawls).
+- Why a single, uniform interface for datasets of many formats and sizes is useful.
 
-## Notebook
+## Lecture slides
 
-### Datasets
-
-**What you will do:** Load the IMDB movie-review dataset from the Hub and explore `DatasetDict` and `Dataset` objects; split it and save and reload it as CSV and Arrow files; select samples; load a dataset with several configurations (WMT-14 Hindi–English) and inspect its features (GLUE MRPC); use `filter` and `map`; concatenate IMDB with Rotten Tomatoes and interleave them with sampling probabilities; and stream a dataset without downloading it.
+<iframe class="slide-frame" src="slides/dlp-lecture-1.pdf" title="Week 1 lecture slides"></iframe>
 
 ::: {.btn-row}
-[Read the notebook](notebooks/nlp-datasets.ipynb){.btn .btn-primary .btn-sm}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb){.btn .btn-outline-primary .btn-sm}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb){.btn .btn-outline-secondary .btn-sm}
-[Requirements file](requirements/nlp-requirements.txt){.btn .btn-outline-secondary .btn-sm download="nlp-requirements.txt"}
+[Open slides in a new tab](slides/dlp-lecture-1.pdf){.btn .btn-outline-primary}
+[Download PDF](slides/dlp-lecture-1.pdf){.btn .btn-outline-secondary download="dlp-lecture-1.pdf"}
 :::
 
-[Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).]{.nb-source}
+## Notebook: Working with Hugging Face Datasets
 
-## Credits
+In this notebook you will:
 
-Slides: Prof. Mitesh M. Khapra. Notebook: Arun Prakash A ([Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face), MIT licence).
+- Load datasets in different formats.
+- Understand the structure of a loaded dataset.
+- Access and manipulate samples: **concatenate**, **interleave**, **map** and **filter**.
 
-::: {.week-nav}
-[Week 2 · Tokenizers →](week2.qmd){.week-next}
+::: {.btn-row}
+[Read the notebook](notebooks/Datasets.ipynb){.btn .btn-primary}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb){.btn .btn-outline-primary}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb){.btn .btn-outline-secondary}
+:::
+
+::: {.callout-note}
+## Questions to ponder
+What is pre-training? What are tokens? Are tokens and the words in a sentence the same thing? Week 2 answers these.
 :::

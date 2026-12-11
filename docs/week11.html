@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Depth from a single image: multi-scale networks, U-Nets and unsupervised left–right consistency.">
 
-<title>Week 11 · Depth Estimation – Deep Learning Practice</title>
+<title>Week 11 · Depth Estimation from a Single Image – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,7 +78,6 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -290,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
+ <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
   </li>  
     </ul>
   </li>
@@ -305,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -336,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
+ <span class="dropdown-text">Week 12 · Image Restoration</span></a>
   </li>  
     </ul>
   </li>
@@ -375,12 +373,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
-  <li><a href="#notebook" id="toc-notebook" class="nav-link" data-scroll-target="#notebook">Notebook</a>
-  <ul class="collapse">
-  <li><a href="#depth-map-prediction" id="toc-depth-map-prediction" class="nav-link" data-scroll-target="#depth-map-prediction">Depth Map Prediction</a></li>
-  </ul></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
+  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a></li>
+  <li><a href="#notebook-depth-map-prediction" id="toc-notebook-depth-map-prediction" class="nav-link" data-scroll-target="#notebook-depth-map-prediction">Notebook: Depth map prediction</a></li>
   </ul>
 </nav>
     </div>
@@ -390,14 +384,9 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 11 · Depth Estimation</h1>
+<h1 class="title">Week 11 · Depth Estimation from a Single Image</h1>
 </div>
 
-<div>
-  <div class="description">
-    Depth from a single image: multi-scale networks, U-Nets and unsupervised left–right consistency.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -412,58 +401,54 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="week-meta vision">
-<p><span class="module-badge">Vision</span> Weeks 9–12 · Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras</p>
-</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Depth estimation predicts how far each pixel is from the camera. After recalling how depth is recovered from a stereo pair, this week focuses on the harder problem of estimating depth from a single image, comparing supervised networks with an unsupervised method that learns from stereo pairs without ground-truth depth.</p>
+<p>This week moves from semantic to geometric vision: estimating how far away each point in a scene is. After reviewing depth from stereo, it covers deep networks that predict a depth map from a <strong>single image</strong>, with and without ground-truth depth.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
 <ul>
-<li>What depth estimation is (per-pixel depth relative to the camera) and where it is used: indoor robots, cars and drones.</li>
-<li>Depth from stereo: match a point across the left and right views and triangulate where the two rays meet to locate it in 3D.</li>
-<li>Why depth from a single image is hard (there is no parallax, only cues such as vanishing points and object sizes), and supervised versus unsupervised approaches.</li>
-<li>A multi-scale deep network: a coarse network predicts the overall depth of the scene and a fine network refines it.</li>
-<li>U-Net-based depth estimation: an encoder that downsamples, a decoder that upsamples, skip connections between them, and loss functions for depth (mean squared error and mean absolute error).</li>
-<li>Unsupervised depth from left–right consistency: predict disparity from the left image, use it to reconstruct the other view of a stereo pair as the training signal, and use only one image at test time.</li>
+<li>Depth estimation and its applications.</li>
+<li><strong>Depth from stereo</strong>: recovering depth from the disparity between two views.</li>
+<li><strong>Monocular depth estimation</strong>, and the main families of methods.</li>
+<li>A <strong>multi-scale deep network</strong> that predicts a coarse global depth map and then refines it.</li>
+<li>A <strong>U-Net based architecture</strong> for depth maps, trained with MSE and depth-specific loss functions.</li>
+<li><strong>Unsupervised monocular depth estimation</strong> using left–right consistency between stereo pairs.</li>
+<li><strong>Matching-cost CNNs (MC-CNN)</strong> for stereo matching.</li>
 </ul>
 </section>
-<section id="slides" class="level2">
-<h2 class="anchored" data-anchor-id="slides">Slides</h2>
-<p><em>DLP: CV module Depth from Single Image</em> · Kaushik Mitra · 29 pages</p>
-<div class="slide-frame">
-  <iframe src="slides/cv-depth-estimation.pdf" title="Week 11 slides: DLP: CV module Depth from Single Image" loading="lazy"></iframe>
-</div>
+<section id="lecture-slides" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
+<iframe class="slide-frame" src="slides/cv-depth-estimation.pdf" title="Depth estimation slides">
+</iframe>
 <div class="btn-row">
-<p><a href="slides/cv-depth-estimation.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/cv-depth-estimation.pdf" class="btn btn-primary btn-sm" download="cv-depth-estimation.pdf">Download PDF</a></p>
+<p><a href="slides/cv-depth-estimation.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/cv-depth-estimation.pdf" class="btn btn-outline-secondary" download="cv-depth-estimation.pdf">Download PDF</a></p>
 </div>
-<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
-<section id="notebook" class="level2">
-<h2 class="anchored" data-anchor-id="notebook">Notebook</h2>
-<p>These notebooks are hosted outside this site and are linked rather than copied.</p>
-<section id="depth-map-prediction" class="level3">
-<h3 class="anchored" data-anchor-id="depth-map-prediction">Depth Map Prediction</h3>
-<p><strong>What you will do:</strong> Practise depth map prediction in Colab.</p>
+<section id="notebook-depth-map-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="notebook-depth-map-prediction">Notebook: Depth map prediction</h2>
+<p>Predict a depth map from a single image.</p>
 <div class="btn-row">
-<p><a href="https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2" class="btn btn-primary btn-sm">Open in Colab</a></p>
+<p><a href="https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2" class="btn btn-primary">Open in Colab</a></p>
 </div>
-<p><span class="nb-source">Hosted on Google Colab; linked, not copied.</span></p>
-</section>
-</section>
-<section id="credits" class="level2">
-<h2 class="anchored" data-anchor-id="credits">Credits</h2>
-<p>Slides: Prof.&nbsp;Kaushik Mitra (stereo slides courtesy of Avinash Sharma, as noted on the slides). Notebook: linked Colab notebook.</p>
-<div class="week-nav">
-<p><a href="./week10.html" class="week-prev">← Week 10 · Object Detection</a> <a href="./week12.html" class="week-next">Week 12 · Image Pre-processing →</a></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Saving your work
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This notebook opens in read-only mode. Use <strong>File → Save a copy in Drive</strong> before you edit or run it.</p>
+</div>
 </div>
 
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1016,13 +1001,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
+<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1030,5 +1015,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
