@@ -1,6 +1,6 @@
 /.quarto/
-*_files/libs/
+**/*.quarto_ipynb
 .ipynb_checkpoints/
 __pycache__/
-
-**/*.quarto_ipynb
+*_files/libs/
+.DS_Store

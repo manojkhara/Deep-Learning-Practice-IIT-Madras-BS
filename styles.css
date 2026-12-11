@@ -1,19 +1,185 @@
-/* Embedded lecture slides */
+/* Deep Learning Practice course site — small additions on top of cosmo (light) / darkly (dark). */
+
+:root {
+  --dlp-nlp: #2f6fde;
+  --dlp-speech: #16936a;
+  --dlp-vision: #d0680b;
+}
+
+/* ---------- Home page: module groups and week cards ---------- */
+
+.module-intro {
+  margin-bottom: 0.75rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.week-cards {
+  --bs-gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.week-card {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-left: 4px solid var(--dlp-accent, var(--bs-primary));
+  border-radius: 0.5rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.week-card:hover,
+.week-card:focus {
+  color: var(--bs-body-color);
+  text-decoration: none;
+  box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.week-card .week-num {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--dlp-accent, var(--bs-primary));
+}
+
+.week-card .week-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.week-card .week-summary {
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.nlp { --dlp-accent: var(--dlp-nlp); }
+.speech { --dlp-accent: var(--dlp-speech); }
+.vision { --dlp-accent: var(--dlp-vision); }
+
+/* ---------- Module badge at the top of week pages ---------- */
+
+.module-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--dlp-accent, var(--bs-primary));
+}
+
+.week-meta {
+  margin-bottom: 1rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+/* ---------- Embedded slides ---------- */
+
 .slide-frame {
   width: 100%;
+  margin: 0.5rem 0 0.75rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #525659; /* matches the browser PDF viewer, avoids a white flash in dark mode */
+}
+
+.slide-frame iframe {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 10;
-  border: 1px solid rgba(128, 128, 128, 0.35);
-  border-radius: 6px;
+  min-height: 380px;
+  border: 0;
+}
+
+.slide-frame.portrait iframe {
+  aspect-ratio: auto;
+  height: 85vh;
+}
+
+.slide-note {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+.slides-missing {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--bs-border-color, #ced4da);
+  border-radius: 0.5rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0.5rem 0 1rem;
 }
 
-/* Row of resource buttons under each slide deck / notebook */
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1.25rem; }
-.btn-row .btn { font-size: 0.9rem; }
+.btn-row p {
+  display: contents; /* Pandoc wraps the links in a paragraph; let them sit in the flex row */
+}
 
-/* Week cards on the home page */
-.week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
-.week-card { border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px; padding: 1rem 1.1rem; }
-.week-card h3 { margin-top: 0; font-size: 1.1rem; }
-.week-card p { margin-bottom: 0.6rem; font-size: 0.95rem; }
-.week-card .week-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; }
+.btn-row .btn {
+  margin: 0;
+}
+
+/* ---------- Notebook entries on week pages ---------- */
+
+.notebook-entry {
+  padding: 0.9rem 1rem 0.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.5rem;
+}
+
+.notebook-entry .nb-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.nb-source {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+
+/* ---------- Previous / next week links ---------- */
+
+.week-nav {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.week-nav p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.week-nav .week-next {
+  margin-left: auto;
+}
+
+/* ---------- Tables ---------- */
+
+.plan-table table,
+.nb-table table {
+  font-size: 0.95rem;
+}
+
+.plan-table td:first-child,
+.nb-table td:first-child {
+  white-space: nowrap;
+}

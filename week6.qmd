@@ -1,43 +1,61 @@
 ---
-title: "Week 6 · Speaker Diarization"
-toc: true
+title: "Week 6 · Speaker Diarisation"
+description: "Who spoke when: Whisper transcripts, speaker embeddings and agglomerative clustering."
 ---
+
+::: {.week-meta .speech}
+[Speech]{.module-badge} Weeks 5–8 · Prof. S. Umesh, IIT Madras
+:::
 
 ## Overview
 
-Speech recognition tells us *what* was said. **Speaker diarization** answers *who spoke when*: it splits a recording into segments and groups the segments by speaker. This week combines a speech recogniser, a speaker-embedding model and clustering into one pipeline.
+Speaker diarisation answers the question "who spoke when?" for a recording with several people. The lecture notes contrast it with speech recognition ("what was said"), then build a diarisation pipeline from parts: an ASR model that gives time-stamped segments, a speaker-embedding model that turns each segment into a vector, and clustering that groups the segments by speaker.
 
 ## Topics covered
 
-- Speaker diarization and how it fits alongside automatic speech recognition (speech to text).
-- Speaker embeddings: turning a segment of speech into a fixed-length vector that captures the speaker's voice.
-- Measuring how close two embeddings are with Euclidean distance and cosine similarity.
-- Grouping segments by speaker with clustering, including agglomerative hierarchical clustering.
+- Speech-to-text versus speaker diarisation, "what was said" versus "who spoke when", with a meeting transcript as the example.
+- Whisper, OpenAI's ASR model trained on about 680,000 hours of audio, to get text with start and end times for each segment.
+- Speaker-identification models used as speaker-embedding (feature) extractors, and the speech toolkits that provide them: Kaldi, ESPnet and SpeechBrain (ECAPA-TDNN).
+- Measuring how close two speaker embeddings are with cosine distance or Euclidean distance.
+- Agglomerative clustering: start with one cluster per segment and keep merging the closest pair until the desired number of speakers is left.
 
-## Lecture notes
+## Slides
 
-These are the handwritten notes from the lecture.
+*Speech Part 2 (handwritten lecture notes)* · 7 pages
 
-<iframe class="slide-frame" src="slides/speech-part-2.pdf" title="Week 6 lecture notes"></iframe>
+```{=html}
+<div class="slide-frame portrait">
+  <iframe src="slides/speech-speaker-diarisation.pdf" title="Week 6 slides: Speech Part 2 (handwritten lecture notes)" loading="lazy"></iframe>
+</div>
+```
 
 ::: {.btn-row}
-[Open notes in a new tab](slides/speech-part-2.pdf){.btn .btn-outline-primary}
-[Download PDF](slides/speech-part-2.pdf){.btn .btn-outline-secondary download="speech-part-2.pdf"}
+[Open in new tab](slides/speech-speaker-diarisation.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
+[Download PDF](slides/speech-speaker-diarisation.pdf){.btn .btn-primary .btn-sm download="speech-speaker-diarisation.pdf"}
 :::
 
-## Notebook: Speaker Diarization
+[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
 
-In this notebook you will:
+## Notebook
 
-- Download a sample recording, convert it to 16 kHz mono WAV with `ffmpeg`, and listen to it.
-- Transcribe the recording with OpenAI's Whisper model to get timed segments.
-- Compute a speaker embedding for each segment with a SpeechBrain speaker-recognition model.
-- Cluster the embeddings with agglomerative hierarchical clustering, inspect the dendrogram, and label each segment with its speaker.
-- Produce a speaker-labelled transcript and a captioned video of the result.
+### Speaker diarisation
+
+**What you will do:** Download a two-speaker test recording, convert it to 16 kHz mono WAV with ffmpeg, transcribe it with Whisper (base) to get time-stamped segments, compute an ECAPA speaker embedding for each segment with SpeechBrain, look at a dendrogram, cluster the embeddings into two speakers, build a Start / End / Speaker / Text table, and overlay the speaker labels on the video with moviepy.
 
 ::: {.btn-row}
-[Read the notebook](notebooks/Week-6_lecture_colab.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb){.btn .btn-outline-secondary}
-[Requirements](files/week6-requirements.txt){.btn .btn-outline-secondary}
+[Read the notebook](notebooks/speech-speaker-diarisation.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/speech-speaker-diarisation-requirements.txt){.btn .btn-outline-secondary .btn-sm download="speech-speaker-diarisation-requirements.txt"}
+:::
+
+[Source: Speech module lecture notebook.]{.nb-source}
+
+## Credits
+
+Speech module: Prof. S. Umesh. Lecture notes and notebook from the Speech module.
+
+::: {.week-nav}
+[← Week 5 · Language Identification](week5.qmd){.week-prev}
+[Week 7 · Speech Recognition →](week7.qmd){.week-next}
 :::

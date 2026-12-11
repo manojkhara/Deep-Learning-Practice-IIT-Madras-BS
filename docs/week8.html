@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="From unit selection and HMMs to Tacotron 2, FastSpeech and neural vocoders; fine-tuning SpeechT5.">
 
-<title>Week 8 · Text-to-Speech Synthesis – Deep Learning Practice</title>
+<title>Week 8 · Text-to-Speech – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,6 +79,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -288,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -303,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -334,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -373,8 +375,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a></li>
-  <li><a href="#notebook-fine-tuning-speecht5-for-text-to-speech" id="toc-notebook-fine-tuning-speecht5-for-text-to-speech" class="nav-link" data-scroll-target="#notebook-fine-tuning-speecht5-for-text-to-speech">Notebook: Fine-tuning SpeechT5 for Text-to-Speech</a></li>
+  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
+  <li><a href="#notebook" id="toc-notebook" class="nav-link" data-scroll-target="#notebook">Notebook</a>
+  <ul class="collapse">
+  <li><a href="#text-to-speech" id="toc-text-to-speech" class="nav-link" data-scroll-target="#text-to-speech">Text-to-speech</a></li>
+  </ul></li>
+  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
   </ul>
 </nav>
     </div>
@@ -384,9 +390,14 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 8 · Text-to-Speech Synthesis</h1>
+<h1 class="title">Week 8 · Text-to-Speech</h1>
 </div>
 
+<div>
+  <div class="description">
+    From unit selection and HMMs to Tacotron 2, FastSpeech and neural vocoders; fine-tuning SpeechT5.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -401,77 +412,59 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="week-meta speech">
+<p><span class="module-badge">Speech</span> Weeks 5–8 · Prof.&nbsp;S. Umesh, IIT Madras</p>
+</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The last Speech week goes the other way: from text to speech. The lecture traces how text-to-speech (TTS) systems evolved, from stitching recorded units together to end-to-end neural models. The notebook then fine-tunes SpeechT5 to speak a new language.</p>
+<p>Text-to-speech (TTS) goes the other way from speech recognition: it turns written text into natural speech. The lecture traces how TTS developed, from mechanical and rule-based systems to statistical and fully neural models, and explains how the parts fit together: text processing, an acoustic model and a vocoder. The notebook fine-tunes SpeechT5 to speak Dutch.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
-<p><strong>What TTS is</strong></p>
 <ul>
-<li>What a TTS system does and where it is used, including accessibility for people with visual or literacy difficulties.</li>
-<li>A brief history, from mechanical models of the vocal tract to modern neural systems.</li>
-</ul>
-<p><strong>TTS frameworks</strong></p>
-<ul>
-<li><strong>Unit selection synthesis</strong>: choosing and joining units from a large speech database.</li>
-<li>The modules of a TTS system, such as grapheme-to-phoneme conversion.</li>
-<li><strong>HMM-based synthesis (HTS)</strong>: context-dependent phone models.</li>
-<li>Conventional neural TTS, and why TTS is a “decompression” problem: a few phones become thousands of audio samples.</li>
-<li><strong>WaveNet</strong>: generating the raw waveform one sample at a time with causal convolutions.</li>
-</ul>
-<p><strong>End-to-end TTS</strong></p>
-<ul>
-<li><strong>Tacotron 2</strong>: an attention-based encoder–decoder that predicts mel-spectrograms, with stop-token prediction.</li>
-<li><strong>FastSpeech</strong> and <strong>FastSpeech 2</strong>: non-autoregressive models with a length regulator and duration predictor.</li>
-<li>Neural vocoders (WaveNet, WaveGlow, HiFi-GAN and other GAN-based vocoders).</li>
-<li>Speaker and language embeddings for multi-speaker and multilingual TTS.</li>
-</ul>
-<p><strong>Evaluation and research directions</strong></p>
-<ul>
-<li>Objective measures such as mel-cepstral distortion, and subjective listening tests.</li>
-<li>Open problems: multilingual and code-mixed speech, and expressive prosody.</li>
+<li>What TTS is, where it is used, and a short history: mechanical models of the vocal tract, the Voder, Bell Labs’ computer-sung “Daisy Bell” (1961), the first general English TTS system (1968) and concatenative synthesis.</li>
+<li>The text front end: a lexicon, letter-to-sound rules or grapheme-to-phoneme (G2P) conversion to get from text to phonemes.</li>
+<li>Unit selection synthesis, which joins recorded units from a large speech database, and HMM-based synthesis (HTS) with context-dependent models.</li>
+<li>Conventional neural TTS, which maps linguistic features to acoustic features, and TTS as “decompression”: a handful of phones has to become thousands of audio samples.</li>
+<li>WaveNet: modelling the raw waveform one sample at a time with causal convolutions, with and without text conditioning.</li>
+<li>End-to-end models: Tacotron 2 (encoder, attention, decoder and a stop token) and the robustness problems of autoregressive models, then FastSpeech and FastSpeech 2 (feed-forward transformer, length regulator, duration predictor).</li>
+<li>Neural vocoders (WaveNet, WaveGlow and GAN-based models such as HiFi-GAN), models that skip the mel-spectrogram (FastSpeech 2s, VITS, JETS), and speaker, language and style embeddings.</li>
+<li>Evaluating TTS objectively (mel-cepstral distortion) and subjectively (MOS, DMOS, pairwise comparison), open research areas, and toolkits such as Festival, HTS, Merlin and ESPnet.</li>
 </ul>
 </section>
-<section id="lecture-slides" class="level2">
-<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
-<iframe class="slide-frame" src="slides/speech-part-3-tts.pdf" title="Week 8 lecture slides">
-</iframe>
+<section id="slides" class="level2">
+<h2 class="anchored" data-anchor-id="slides">Slides</h2>
+<p><em>Text-to-Speech (TTS) Synthesis</em> · Anusha Prakash (PhD scholar; guides: Prof.&nbsp;S. Umesh, Prof.&nbsp;Hema A. Murthy) · 108 pages</p>
+<div class="slide-frame">
+  <iframe src="slides/speech-text-to-speech.pdf" title="Week 8 slides: Text-to-Speech (TTS) Synthesis" loading="lazy"></iframe>
+</div>
 <div class="btn-row">
-<p><a href="slides/speech-part-3-tts.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/speech-part-3-tts.pdf" class="btn btn-outline-secondary" download="speech-part-3-tts.pdf">Download PDF</a></p>
+<p><a href="slides/speech-text-to-speech.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/speech-text-to-speech.pdf" class="btn btn-primary btn-sm" download="speech-text-to-speech.pdf">Download PDF</a></p>
 </div>
+<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
-<section id="notebook-fine-tuning-speecht5-for-text-to-speech" class="level2">
-<h2 class="anchored" data-anchor-id="notebook-fine-tuning-speecht5-for-text-to-speech">Notebook: Fine-tuning SpeechT5 for Text-to-Speech</h2>
-<p>Based on the <a href="https://huggingface.co/learn/audio-course/chapter6/fine-tuning">Hugging Face Audio Course</a>, this notebook uses about 10–15 hours of training data. You will:</p>
-<ul>
-<li>Load the Dutch (<code>nl</code>) subset of VoxPopuli and clean up characters that the tokenizer does not support.</li>
-<li>Balance the dataset across speakers and compute x-vector speaker embeddings with SpeechBrain.</li>
-<li>Prepare the data with the <code>SpeechT5Processor</code> and write a data collator.</li>
-<li>Fine-tune <code>SpeechT5ForTextToSpeech</code> with the <code>Seq2SeqTrainer</code>.</li>
-<li>Generate speech with the fine-tuned model and the HiFi-GAN vocoder, and listen to the result.</li>
-</ul>
+<section id="notebook" class="level2">
+<h2 class="anchored" data-anchor-id="notebook">Notebook</h2>
+<section id="text-to-speech" class="level3">
+<h3 class="anchored" data-anchor-id="text-to-speech">Text-to-speech</h3>
+<p><strong>What you will do:</strong> Take a quarter of the Dutch VoxPopuli training set; load the SpeechT5 processor; replace characters the tokenizer does not support; keep speakers with 100–400 examples; compute x-vector speaker embeddings with SpeechBrain; turn each example into token ids and a log-mel spectrogram; pad batches with a TTS data collator; fine-tune <code>microsoft/speecht5_tts</code> with <code>Seq2SeqTrainer</code>; and generate speech with the HiFi-GAN vocoder. Pushing the model to the Hub needs your own Hugging Face account.</p>
 <div class="btn-row">
-<p><a href="./notebooks/Week-8_lecture_colab.html" class="btn btn-primary">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb" class="btn btn-outline-primary">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb" class="btn btn-outline-secondary">View / download on GitHub</a> <a href="files/week8-requirements.txt" class="btn btn-outline-secondary">Requirements</a></p>
+<p><a href="./notebooks/speech-text-to-speech.html" class="btn btn-primary btn-sm">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb" class="btn btn-outline-primary btn-sm">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb" class="btn btn-outline-secondary btn-sm">View / download on GitHub</a> <a href="requirements/speech-text-to-speech-requirements.txt" class="btn btn-outline-secondary btn-sm" download="speech-text-to-speech-requirements.txt">Requirements file</a></p>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hugging Face account
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The notebook pushes the fine-tuned model to the Hugging Face Hub. Log in with your own access token, and replace <code>YOUR-ACCOUNT</code> with your username when you load the model for inference.</p>
-</div>
+<p><span class="nb-source">Source: Speech module lecture notebook, adapted from the Hugging Face Audio Course (Apache 2.0).</span></p>
+</section>
+</section>
+<section id="credits" class="level2">
+<h2 class="anchored" data-anchor-id="credits">Credits</h2>
+<p>Speech module: Prof.&nbsp;S. Umesh. Slides: Anusha Prakash, IIT Madras. Notebook adapted from the <a href="https://huggingface.co/learn/audio-course/chapter6/fine-tuning">Hugging Face Audio Course</a> (Apache 2.0).</p>
+<div class="week-nav">
+<p><a href="./week7.html" class="week-prev">← Week 7 · Speech Recognition</a> <a href="./week9.html" class="week-next">Week 9 · Object Recognition →</a></p>
 </div>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1024,13 +1017,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1038,4 +1031,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

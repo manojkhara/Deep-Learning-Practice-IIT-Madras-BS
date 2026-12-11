@@ -1,54 +1,62 @@
 ---
-title: "Week 2 · Tokenisation and HF Tokenizers"
-toc: true
+title: "Week 2 · Tokenizers"
+description: "How text becomes tokens: BPE, WordPiece and SentencePiece, and the Hugging Face tokenizers library."
 ---
+
+::: {.week-meta .nlp}
+[NLP]{.module-badge} Weeks 1–4 · Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras
+:::
 
 ## Overview
 
-Language models do not see words; they see token IDs. This week explains how text is split into tokens, compares the main sub-word algorithms, and shows how to build and train a tokenizer with 🤗 Tokenizers.
+Before a model can read text, the text has to be split into tokens from a fixed vocabulary. This week looks at why that choice matters, works through the main sub-word algorithms by hand, and then shows how the Hugging Face `tokenizers` library builds the whole pipeline. In the notebook you train your own tokenizer on BookCorpus.
 
 ## Topics covered
 
-**Why tokenisation matters**
+- Where the tokenizer sits in the training pipeline, why splitting on spaces is not enough, and the trade-offs in choosing a vocabulary size.
+- Character-, word- and sub-word-level tokenization, a wishlist for a good vocabulary, and quirks that tokenization causes in LLMs (for example, why they struggle to spell words).
+- Byte Pair Encoding step by step: pre-processing the text, counting symbol pairs, merging the most frequent pair, and building the final vocabulary; BPE for languages written without spaces.
+- WordPiece: merging the pair with the best score (the pair's frequency divided by the frequencies of its two parts) rather than the most frequent pair, and the `##` prefix for pieces inside a word.
+- SentencePiece with a unigram language model: BPE is greedy and deterministic, while a word has many possible segmentations, so the most likely one is found with Viterbi decoding (a forward pass, then backtracking) and the vocabulary is pruned to a target size.
+- The Hugging Face tokenizers library: normalizer, pre-tokenizer, model and post-processor; training a vocabulary; the `Encoding` object; and customising each component.
 
-- Where the tokenizer sits in the training pipeline, and how vocabulary size sets the size of the embedding table.
-- Problems with splitting on whitespace, for example in languages such as Japanese that do not separate words.
-- Trade-offs in choosing a vocabulary: a moderate size, handling unknown words, and staying language-agnostic.
+## Slides
 
-**Module 1 – Tokenisation algorithms**
+*Tokenisation, HF Tokenizers* · Mitesh M. Khapra · 60 pages
 
-- Character-level, word-level and sub-word tokenisation.
-- **Byte Pair Encoding (BPE)**: pre-processing steps, the merge algorithm, a worked example, and tokenising new text.
-- **WordPiece**: merging pairs by likelihood instead of raw frequency.
-- **SentencePiece (Unigram)**: scoring candidate segmentations and pruning the vocabulary.
-- Quirks that sub-word tokenisation causes in LLMs, such as difficulty spelling words.
-
-**Module 2 – HF Tokenizers**
-
-- The pipeline components: normaliser, pre-tokeniser, model (algorithm) and post-processor.
-- The core `Tokenizer` class, training with `train_from_iterator`, and the `Encoding` object.
-- Customising each component.
-
-## Lecture slides
-
-<iframe class="slide-frame" src="slides/dlp-lecture-2.pdf" title="Week 2 lecture slides"></iframe>
+```{=html}
+<div class="slide-frame">
+  <iframe src="slides/nlp-tokenizers.pdf" title="Week 2 slides: Tokenisation, HF Tokenizers" loading="lazy"></iframe>
+</div>
+```
 
 ::: {.btn-row}
-[Open slides in a new tab](slides/dlp-lecture-2.pdf){.btn .btn-outline-primary}
-[Download PDF](slides/dlp-lecture-2.pdf){.btn .btn-outline-secondary download="dlp-lecture-2.pdf"}
+[Open in new tab](slides/nlp-tokenizers.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
+[Download PDF](slides/nlp-tokenizers.pdf){.btn .btn-primary .btn-sm download="nlp-tokenizers.pdf"}
 :::
 
-## Notebook: Building and Training a Tokenizer
+[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
 
-In this notebook you will:
+## Notebook
 
-- Set up a tokenisation pipeline and train the tokenizer.
-- Encode input samples, singly or in a batch, and test the implementation.
-- Save and load the tokenizer, and decode token IDs back to text.
-- Wrap the tokenizer with the `PreTrainedTokenizer` class and save it.
+### Tokenizers
+
+**What you will do:** Load BookCorpus (about 74 million sentences); build a tokenizer with a lowercase normalizer, a whitespace pre-tokenizer and a BPE model; train it to a 32,000-token vocabulary; inspect the learned merges and vocabulary; encode single sentences and padded batches; save and reload the tokenizer; build a BERT-style tokenizer with special tokens and sentence pairs; decode token ids; and wrap the result as a Transformers `PreTrainedTokenizerFast`. The slider widgets in the notebook only work when you run it.
 
 ::: {.btn-row}
-[Read the notebook](notebooks/Tokenizer.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb){.btn .btn-outline-secondary}
+[Read the notebook](notebooks/nlp-tokenizers.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/nlp-requirements.txt){.btn .btn-outline-secondary .btn-sm download="nlp-requirements.txt"}
+:::
+
+[Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).]{.nb-source}
+
+## Credits
+
+Slides: Prof. Mitesh M. Khapra. Notebook: Arun Prakash A ([Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face), MIT licence).
+
+::: {.week-nav}
+[← Week 1 · Datasets](week1.qmd){.week-prev}
+[Week 3 · Pre-training GPT-2 →](week3.qmd){.week-next}
 :::

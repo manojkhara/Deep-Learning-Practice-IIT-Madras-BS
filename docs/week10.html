@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Finding and labelling objects: R-CNN, Fast and Faster R-CNN, YOLO, and mAP.">
 
 <title>Week 10 · Object Detection – Deep Learning Practice</title>
 <style>
@@ -78,6 +79,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -288,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -303,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -334,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -373,12 +375,13 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a></li>
+  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
   <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a>
   <ul class="collapse">
-  <li><a href="#r-cnn-tutorial" id="toc-r-cnn-tutorial" class="nav-link" data-scroll-target="#r-cnn-tutorial">R-CNN tutorial</a></li>
-  <li><a href="#yolo-tutorial" id="toc-yolo-tutorial" class="nav-link" data-scroll-target="#yolo-tutorial">YOLO tutorial</a></li>
+  <li><a href="#rcnn-tutorial" id="toc-rcnn-tutorial" class="nav-link" data-scroll-target="#rcnn-tutorial">RCNN Tutorial</a></li>
+  <li><a href="#yolo-tutorial" id="toc-yolo-tutorial" class="nav-link" data-scroll-target="#yolo-tutorial">YOLO Tutorial</a></li>
   </ul></li>
+  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
   </ul>
 </nav>
     </div>
@@ -391,6 +394,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title">Week 10 · Object Detection</h1>
 </div>
 
+<div>
+  <div class="description">
+    Finding and labelling objects: R-CNN, Fast and Faster R-CNN, YOLO, and mAP.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -405,63 +413,66 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="week-meta vision">
+<p><span class="module-badge">Vision</span> Weeks 9–12 · Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras</p>
+</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Object detection goes beyond recognition: the model must say <em>what</em> objects are in an image and <em>where</em> they are. This week covers two families of detectors: region-based CNNs and the single-shot YOLO models.</p>
+<p>Object detection goes beyond classification: the model has to say what is in the image and where, with a bounding box for each object. This week follows the main line of development, from region-based detectors (R-CNN, Fast R-CNN and Faster R-CNN) to single-shot detection with YOLO, and ends with how detectors are evaluated.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
 <ul>
-<li>Object detection as recognition plus localisation, and why sliding a classifier over every possible box is too slow.</li>
-<li><strong>Region-based CNNs</strong>: R-CNN with region proposals, then Fast R-CNN and Faster R-CNN.</li>
-<li><strong>YOLO (You Only Look Once)</strong>: dividing the image into a grid, predicting bounding boxes and confidence for each cell, class probabilities, thresholding and non-maximum suppression (NMS).</li>
-<li>The YOLO architecture and its loss function.</li>
-<li>Evaluating detectors with intersection over union (IoU), precision, recall and <strong>mean average precision (mAP)</strong>.</li>
-<li>How YOLO evolved through later versions, starting with anchor boxes in YOLOv2.</li>
+<li>Object detection as classification plus localisation, and why running a classifier over many image crops is too slow.</li>
+<li>Region proposals: finding class-agnostic “blobs” that are likely to contain objects.</li>
+<li>R-CNN (about 2,000 proposals per image, each warped and passed through a CNN), Fast R-CNN (one pass of the CNN over the whole image, with RoI pooling for each region) and Faster R-CNN (a Region Proposal Network that slides over the feature map).</li>
+<li>YOLO: an S×S grid in which each cell predicts B boxes (x, y, w, h, confidence) and class probabilities; thresholding and non-maximum suppression; the architecture (448×448 input, 24 convolutional layers, a 7×7×30 output) and its loss function.</li>
+<li>Evaluating detectors: intersection over union (IoU), precision and recall, the precision–recall curve, average precision and mAP.</li>
+<li>Later YOLO versions: anchor boxes and dimension clusters in YOLOv2, and AutoAnchor with Mosaic and MixUp augmentation in YOLOv5.</li>
 </ul>
 </section>
-<section id="lecture-slides" class="level2">
-<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
-<iframe class="slide-frame" src="slides/cv-object-detection.pdf" title="Object detection slides">
-</iframe>
-<div class="btn-row">
-<p><a href="slides/cv-object-detection.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/cv-object-detection.pdf" class="btn btn-outline-secondary" download="cv-object-detection.pdf">Download PDF</a></p>
+<section id="slides" class="level2">
+<h2 class="anchored" data-anchor-id="slides">Slides</h2>
+<p><em>DLP: CV module Object Detection</em> · Kaushik Mitra · 62 pages</p>
+<div class="slide-frame">
+  <iframe src="slides/cv-object-detection.pdf" title="Week 10 slides: DLP: CV module Object Detection" loading="lazy"></iframe>
 </div>
+<div class="btn-row">
+<p><a href="slides/cv-object-detection.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/cv-object-detection.pdf" class="btn btn-primary btn-sm" download="cv-object-detection.pdf">Download PDF</a></p>
+</div>
+<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
 <section id="notebooks" class="level2">
 <h2 class="anchored" data-anchor-id="notebooks">Notebooks</h2>
-<section id="r-cnn-tutorial" class="level3">
-<h3 class="anchored" data-anchor-id="r-cnn-tutorial">R-CNN tutorial</h3>
-<p>Detect objects with a region-based CNN.</p>
+<p>These notebooks are hosted outside this site and are linked rather than copied.</p>
+<section id="rcnn-tutorial" class="level3">
+<h3 class="anchored" data-anchor-id="rcnn-tutorial">RCNN Tutorial</h3>
+<p><strong>What you will do:</strong> Work through a tutorial on region-based object detection with R-CNN.</p>
 <div class="btn-row">
-<p><a href="https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH" class="btn btn-primary">Open in Colab</a></p>
+<p><a href="https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH" class="btn btn-primary btn-sm">Open in Colab</a></p>
 </div>
+<p><span class="nb-source">Hosted on Google Colab; linked, not copied.</span></p>
 </section>
 <section id="yolo-tutorial" class="level3">
-<h3 class="anchored" data-anchor-id="yolo-tutorial">YOLO tutorial</h3>
-<p>Detect objects with a YOLO model.</p>
+<h3 class="anchored" data-anchor-id="yolo-tutorial">YOLO Tutorial</h3>
+<p><strong>What you will do:</strong> Work through a tutorial on object detection with YOLO.</p>
 <div class="btn-row">
-<p><a href="https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W" class="btn btn-primary">Open in Colab</a></p>
+<p><a href="https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W" class="btn btn-primary btn-sm">Open in Colab</a></p>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Saving your work
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>These notebooks open in read-only mode. Use <strong>File → Save a copy in Drive</strong> before you edit or run them.</p>
-</div>
+<p><span class="nb-source">Hosted on Google Colab; linked, not copied.</span></p>
+</section>
+</section>
+<section id="credits" class="level2">
+<h2 class="anchored" data-anchor-id="credits">Credits</h2>
+<p>Slides: Prof.&nbsp;Kaushik Mitra (some slides reproduce material credited on the slides, such as Ross Girshick’s and Kaiming He’s tutorial slides). Notebooks: linked Colab notebooks.</p>
+<div class="week-nav">
+<p><a href="./week9.html" class="week-prev">← Week 9 · Object Recognition</a> <a href="./week11.html" class="week-next">Week 11 · Depth Estimation →</a></p>
 </div>
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1014,13 +1025,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1028,4 +1039,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

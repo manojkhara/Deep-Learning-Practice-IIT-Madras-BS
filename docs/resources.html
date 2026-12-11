@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Setting up an environment, requirements files, useful documentation, and credits for the course material.">
 
 <title>Resources – Deep Learning Practice</title>
 <style>
@@ -113,6 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -323,7 +325,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -338,7 +340,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -369,7 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -406,13 +408,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#setting-up-your-environment" id="toc-setting-up-your-environment" class="nav-link active" data-scroll-target="#setting-up-your-environment">Setting up your environment</a>
+  <li><a href="#environment-setup" id="toc-environment-setup" class="nav-link active" data-scroll-target="#environment-setup">Environment setup</a>
   <ul class="collapse">
-  <li><a href="#speech-notebooks-weeks-58" id="toc-speech-notebooks-weeks-58" class="nav-link" data-scroll-target="#speech-notebooks-weeks-58">Speech notebooks (Weeks 5–8)</a></li>
+  <li><a href="#google-colab" id="toc-google-colab" class="nav-link" data-scroll-target="#google-colab">Google Colab</a></li>
+  <li><a href="#kaggle" id="toc-kaggle" class="nav-link" data-scroll-target="#kaggle">Kaggle</a></li>
+  <li><a href="#your-own-machine" id="toc-your-own-machine" class="nav-link" data-scroll-target="#your-own-machine">Your own machine</a></li>
   </ul></li>
-  <li><a href="#optional-evaluating-language-models" id="toc-optional-evaluating-language-models" class="nav-link" data-scroll-target="#optional-evaluating-language-models">Optional: evaluating language models</a></li>
-  <li><a href="#hugging-face-documentation" id="toc-hugging-face-documentation" class="nav-link" data-scroll-target="#hugging-face-documentation">Hugging Face documentation</a></li>
-  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
+  <li><a href="#requirements-files" id="toc-requirements-files" class="nav-link" data-scroll-target="#requirements-files">Requirements files</a></li>
+  <li><a href="#optional-evaluate-a-model-on-mmlu" id="toc-optional-evaluate-a-model-on-mmlu" class="nav-link" data-scroll-target="#optional-evaluate-a-model-on-mmlu">Optional: evaluate a model on MMLU</a></li>
+  <li><a href="#useful-documentation" id="toc-useful-documentation" class="nav-link" data-scroll-target="#useful-documentation">Useful documentation</a></li>
+  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a>
+  <ul class="collapse">
+  <li><a href="#sources-and-licences" id="toc-sources-and-licences" class="nav-link" data-scroll-target="#sources-and-licences">Sources and licences</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -425,6 +433,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="title">Resources</h1>
 </div>
 
+<div>
+  <div class="description">
+    Setting up an environment, requirements files, useful documentation, and credits for the course material.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -439,62 +452,105 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="setting-up-your-environment" class="level2">
-<h2 class="anchored" data-anchor-id="setting-up-your-environment">Setting up your environment</h2>
-<p>The NLP notebooks were developed with PyTorch 2.4, 🤗 Transformers 4.44, Datasets 2.21 and Tokenizers 0.19. To run them locally:</p>
+<section id="environment-setup" class="level2">
+<h2 class="anchored" data-anchor-id="environment-setup">Environment setup</h2>
+<section id="google-colab" class="level3">
+<h3 class="anchored" data-anchor-id="google-colab">Google Colab</h3>
+<p>The quickest way to run a notebook from this site.</p>
 <ol type="1">
-<li>Create and activate a virtual environment.</li>
-<li>Download <a href="files/requirements.txt"><code>requirements.txt</code></a> and install everything in it:</li>
+<li>On a week page or the <a href="./notebooks.html">Notebooks</a> page, click <strong>Open in Colab</strong>. Colab opens a copy of the notebook straight from GitHub.</li>
+<li>Choose <strong>Runtime → Change runtime type</strong> and select a GPU. The Speech notebooks are saved with a GPU runtime.</li>
+<li>Run the install cell at the top of the notebook first. If you want to keep your changes, use <strong>File → Save a copy in Drive</strong>.</li>
+<li>Some notebooks need a Hugging Face login: Llama 3.2 (Week 4) is a gated model, and Week 8 pushes the fine-tuned model to the Hub. Add a Hugging Face access token as a Colab secret, or log in when the notebook asks.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv dlp-env</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> dlp-env/bin/activate        <span class="co"># on Windows: dlp-env\Scripts\activate</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you use Google Colab, most packages are already installed; add any missing one with <code>!pip install &lt;package-name&gt;</code> in a code cell.</p>
-<section id="speech-notebooks-weeks-58" class="level3">
-<h3 class="anchored" data-anchor-id="speech-notebooks-weeks-58">Speech notebooks (Weeks 5–8)</h3>
-<p>The Speech notebooks were written for Google Colab. Each week has its own list of package versions:</p>
+</section>
+<section id="kaggle" class="level3">
+<h3 class="anchored" data-anchor-id="kaggle">Kaggle</h3>
+<p>The Week 9 notebooks are on Kaggle. Open one, choose <strong>Copy &amp; Edit</strong> to get your own runnable copy, and turn on a GPU accelerator in the notebook settings if training is slow.</p>
+</section>
+<section id="your-own-machine" class="level3">
+<h3 class="anchored" data-anchor-id="your-own-machine">Your own machine</h3>
+<ol type="1">
+<li><p>Create a virtual environment and activate it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate        <span class="co"># Windows: .venv\Scripts\activate</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>For the NLP notebooks, install the pinned packages:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements/nlp-requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Start Jupyter and open a notebook from the <code>notebooks/</code> folder.</p></li>
+</ol>
+<p>The Speech requirements files are complete package lists from the Colab runtimes the notebooks were run on. They include Colab-only packages and CUDA-specific PyTorch builds, so they will not install as they are on another machine. Use them to see which versions were used, and install the packages named in each notebook’s first cell instead.</p>
+</section>
+</section>
+<section id="requirements-files" class="level2">
+<h2 class="anchored" data-anchor-id="requirements-files">Requirements files</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Used by</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
+<td style="text-align: left;">Weeks 1–4 (NLP)</td>
+<td style="text-align: left;">Pinned packages from the Modern NLP with Hugging Face course.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="requirements/speech-language-identification-requirements.txt">speech-language-identification-requirements.txt</a></td>
+<td style="text-align: left;">Week 5</td>
+<td style="text-align: left;">Colab runtime package list.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="requirements/speech-speaker-diarisation-requirements.txt">speech-speaker-diarisation-requirements.txt</a></td>
+<td style="text-align: left;">Week 6</td>
+<td style="text-align: left;">Colab runtime package list.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="requirements/speech-recognition-requirements.txt">speech-recognition-requirements.txt</a></td>
+<td style="text-align: left;">Week 7</td>
+<td style="text-align: left;">Colab runtime package list.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="requirements/speech-text-to-speech-requirements.txt">speech-text-to-speech-requirements.txt</a></td>
+<td style="text-align: left;">Week 8</td>
+<td style="text-align: left;">Colab runtime package list.</td>
+</tr>
+</tbody>
+</table>
+<p>The Vision notebooks run on Kaggle or Colab, which provide their own packages.</p>
+</section>
+<section id="optional-evaluate-a-model-on-mmlu" class="level2">
+<h2 class="anchored" data-anchor-id="optional-evaluate-a-model-on-mmlu">Optional: evaluate a model on MMLU</h2>
+<p><a href="scripts/eval_mmlu_cli.py"><code>scripts/eval_mmlu_cli.py</code></a> comes with the NLP notebooks. It scores a causal language model from the Hugging Face Hub on a sample of the MMLU benchmark, runs on a CPU, prints the scores and saves a bar chart:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/eval_mmlu_cli.py <span class="at">--model</span> gpt2 <span class="at">--num_samples</span> 25</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Scores from generative models are sensitive to small details such as the prompt format. To compare models on standard academic benchmarks, use <a href="https://github.com/EleutherAI/lm-evaluation-harness">LM Evaluation Harness</a>.</p>
+</section>
+<section id="useful-documentation" class="level2">
+<h2 class="anchored" data-anchor-id="useful-documentation">Useful documentation</h2>
+<p><strong>Deep learning and Hugging Face</strong></p>
 <ul>
-<li><a href="files/week5-requirements.txt">Week 5 requirements</a> · <a href="files/week6-requirements.txt">Week 6 requirements</a> · <a href="files/week7-requirements.txt">Week 7 requirements</a> · <a href="files/week8-requirements.txt">Week 8 requirements</a></li>
+<li><a href="https://pytorch.org/docs/stable/index.html">PyTorch documentation</a></li>
+<li>Hugging Face <a href="https://huggingface.co/docs/datasets">Datasets</a>, <a href="https://huggingface.co/docs/tokenizers">Tokenizers</a>, <a href="https://huggingface.co/docs/transformers">Transformers</a>, <a href="https://huggingface.co/docs/evaluate">Evaluate</a> and <a href="https://huggingface.co/docs/accelerate">Accelerate</a></li>
+<li>Efficient fine-tuning: <a href="https://huggingface.co/docs/peft">PEFT</a>, <a href="https://huggingface.co/docs/trl">TRL</a>, <a href="https://huggingface.co/docs/bitsandbytes">bitsandbytes</a></li>
+<li><a href="https://docs.wandb.ai/">Weights &amp; Biases documentation</a></li>
 </ul>
-<p>The Week 5, 7 and 8 files are full snapshots of the Colab environment. Use them to look up the version of a specific package rather than installing the whole list.</p>
-</section>
-</section>
-<section id="optional-evaluating-language-models" class="level2">
-<h2 class="anchored" data-anchor-id="optional-evaluating-language-models">Optional: evaluating language models</h2>
-<p>You can evaluate a language model on a benchmark using only a CPU. The script <a href="files/eval_mmlu_cli.py"><code>eval_mmlu_cli.py</code></a> scores a Hugging Face model (GPT-2 by default) on MMLU, prints the score and saves a plot of per-subject scores.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> eval_mmlu_cli.py <span class="at">--model</span> gpt2 <span class="at">--num_samples</span> 25</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="notebooks/images/gpt2_mmlu_scores.png" class="img-fluid figure-img" alt="Bar chart of GPT-2 accuracy across MMLU subjects"></p>
-<figcaption>GPT-2 scores on MMLU subjects</figcaption>
-</figure>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Comparing models fairly
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The scores of generative models are sensitive to small details such as the exact prompt format, so averages from different scripts are not comparable. Use <a href="https://github.com/EleutherAI/lm-evaluation-harness">LM Evaluation Harness</a> to compare models on standard academic benchmarks. Think about it: what is the problem with simply averaging the scores across subjects?</p>
-</div>
-</div>
+<p><strong>Speech</strong></p>
 <ul>
-<li><a href="https://github.com/hendrycks/test/blob/master/evaluate.py">Original MMLU evaluation script (for OpenAI models)</a></li>
+<li><a href="https://huggingface.co/learn/audio-course">Hugging Face Audio Course</a></li>
+<li><a href="https://speechbrain.github.io/">SpeechBrain</a></li>
+<li><a href="https://github.com/openai/whisper">OpenAI Whisper</a></li>
 </ul>
-</section>
-<section id="hugging-face-documentation" class="level2">
-<h2 class="anchored" data-anchor-id="hugging-face-documentation">Hugging Face documentation</h2>
+<p><strong>Running notebooks</strong></p>
 <ul>
-<li><a href="https://huggingface.co/docs/datasets">🤗 Datasets</a></li>
-<li><a href="https://huggingface.co/docs/tokenizers">🤗 Tokenizers</a></li>
-<li><a href="https://huggingface.co/docs/transformers">🤗 Transformers</a></li>
-<li><a href="https://huggingface.co/docs/peft">🤗 PEFT</a></li>
-<li><a href="https://huggingface.co/docs/evaluate">🤗 Evaluate</a></li>
-<li><a href="https://huggingface.co/docs/accelerate">🤗 Accelerate</a></li>
+<li><a href="https://colab.research.google.com/">Google Colab</a></li>
+<li><a href="https://www.kaggle.com/docs/notebooks">Kaggle notebooks</a></li>
+</ul>
+<p><strong>Course</strong></p>
+<ul>
+<li><a href="https://study.iitm.ac.in/ds/course_pages/BSDA5013.html">Deep Learning Practice (BSDA5013) course page</a>, IIT Madras BS degree programme</li>
+<li><a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">Modern NLP with Hugging Face</a>, the source of the NLP notebooks</li>
 </ul>
 </section>
 <section id="credits" class="level2">
@@ -504,11 +560,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Speech (Weeks 5–8)</strong>: Prof.&nbsp;S. Umesh, IIT Madras.</li>
 <li><strong>Vision (Weeks 9–12)</strong>: Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras.</li>
 </ul>
+<section id="sources-and-licences" class="level3">
+<h3 class="anchored" data-anchor-id="sources-and-licences">Sources and licences</h3>
+<ul>
+<li><strong>NLP slides (Weeks 1–4):</strong> Deep Learning Practice – NLP lectures by Mitesh M. Khapra (AI4Bharat, IIT Madras).</li>
+<li><strong>NLP notebooks (Weeks 1–4) and <code>scripts/eval_mmlu_cli.py</code>:</strong> from <a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">Modern NLP with Hugging Face</a> by Arun Prakash A, © 2024, released under the MIT licence (<a href="LICENSES/Modern-NLP-with-Hugging-Face-MIT.txt">licence text</a>). For this site the notebooks were lightly edited: Markdown headings in place of HTML headings, slide-show placeholder cells removed, and images stored in this repository.</li>
+<li><strong>Speech lecture notes (Weeks 5–6) and Speech notebooks (Weeks 5–8):</strong> Speech module course material. The Week 8 notebook is adapted from the <a href="https://huggingface.co/learn/audio-course/chapter6/fine-tuning">Hugging Face Audio Course</a>, which is released under the Apache 2.0 licence.</li>
+<li><strong>Text-to-speech slides (Week 8):</strong> Anusha Prakash, PhD scholar, IIT Madras (guides: Prof.&nbsp;S. Umesh and Prof.&nbsp;Hema A. Murthy).</li>
+<li><strong>Vision slides (Weeks 9–12):</strong> Kaushik Mitra, Electrical Engineering, IIT Madras. Some slides reproduce figures and slides from other courses and papers, for example Stanford CS231n and tutorial slides by Ross Girshick and Kaiming He. Each is credited on the slide itself.</li>
+<li><strong>Vision notebooks (Weeks 9–12):</strong> linked, not copied. The Week 9 Kaggle notebooks are by <a href="https://www.kaggle.com/advaitkisar">advaitkisar</a>; the Colab and Google Drive notebooks are linked as provided with the course.</li>
+<li><strong>Instruction-tuning notebook (Week 4):</strong> by Unsloth, linked from Google Colab.</li>
+<li><strong>Datasets</strong> used in the notebooks (IMDB, BookCorpus, WMT-14, GLUE MRPC, Rotten Tomatoes, Sangraha, VoxPopuli and others) belong to their creators. They are downloaded from the Hugging Face Hub when you run a notebook and are not stored on this site.</li>
+</ul>
+<p>This site’s layout follows the <a href="https://bsc-iitm.github.io/mlp-project/">IITM BS MLP Project</a> site and is built with <a href="https://quarto.org/">Quarto</a>.</p>
 
 
 </section>
+</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1061,13 +1131,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1075,4 +1145,5 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

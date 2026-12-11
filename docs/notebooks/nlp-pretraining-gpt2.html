@@ -6,9 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Pre-train GPT-2 with a causal language-modelling head on BookCorpus, then generate text.">
+<meta name="author" content="Arun Prakash A">
+<meta name="description" content="Pre-train a GPT-2 model from scratch on BookCorpus (about 1.08 billion tokens) with the Transformers Trainer, then generate text from saved checkpoints.">
 
-<title>Week 3 · Pre-training GPT-2 from Scratch – Deep Learning Practice</title>
+<title>Week 3 notebook · Pre-training GPT-2 – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -114,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -356,7 +358,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -371,7 +373,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../week7.html">
@@ -402,7 +404,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -449,7 +451,7 @@ window.Quarto = {
   <li><a href="#experiment-tracking-with-wandb" id="toc-experiment-tracking-with-wandb" class="nav-link" data-scroll-target="#experiment-tracking-with-wandb">Experiment Tracking with WandB</a></li>
   <li><a href="#text-generation" id="toc-text-generation" class="nav-link" data-scroll-target="#text-generation">Text Generation</a></li>
   </ul>
-</nav>
+<div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb"><i class="bi bi-play-circle"></i>Open in Colab</a></li><li><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb"><i class="bi bi-github"></i>View / download on GitHub</a></li><li><a href="../week3.html"><i class="bi bi-arrow-left"></i>Back to Week 3</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -457,18 +459,24 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 3 · Pre-training GPT-2 from Scratch</h1>
+<h1 class="title">Week 3 notebook · Pre-training GPT-2</h1>
 </div>
 
 <div>
   <div class="description">
-    Pre-train GPT-2 with a causal language-modelling head on BookCorpus, then generate text.
+    Pre-train a GPT-2 model from scratch on BookCorpus (about 1.08 billion tokens) with the Transformers Trainer, then generate text from saved checkpoints.
   </div>
 </div>
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Arun Prakash A </p>
+          </div>
+  </div>
     
   
     
@@ -540,7 +548,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="PreTraining_GPT_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="nlp-pretraining-gpt2_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -790,7 +798,7 @@ window.Quarto = {
 <section id="train-the-model" class="level2">
 <h2 class="anchored" data-anchor-id="train-the-model">Train the Model</h2>
 <p>Training a model requires the following sequence of operations as shown in the figure below</p>
-<p><img src="images/training_loop.png"></p>
+<p><img alt="Training loop: data as torch.tensor, a torch.nn.Module, and a torch.optim step that updates the parameters" src="images/nlp-training-loop.png"></p>
 <ol type="1">
 <li>Get a batch of samples.</li>
 <li>Make predictions.</li>
@@ -846,7 +854,7 @@ window.Quarto = {
 </div>
 <p>Just call <code>.train()</code> method, sit back, and watch for OOM error :-)</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> trainer.train()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><img src="images/sample_out.png"></p>
+<p><img alt="Training and validation loss logged while pre-training GPT-2" src="images/nlp-gpt2-training-log.png"></p>
 <p>We ran the model on three different GPUs: <br> 1. V100 with <strong>32 GB</strong> (no support for: tf32, bf16) 2. 2xL4 <strong>48 GB</strong> (supports bf16,tf32) 3. A node with A100 <strong>80 GB</strong> (supports bf16, tf32)</p>
 </section>
 <section id="efficient-training" class="level2">
@@ -854,7 +862,7 @@ window.Quarto = {
 <p>We know that increasing the batch size helps achieve faster convergence. However, for a given GPU, how can we increase the batch size without raising an OOM error?</p>
 <p>How can we increase computation speed?</p>
 <p>Setting following arguments help us achieve these objectives <br> <code>tf32</code>: whether or not to use the tf32 datatype (for matrix multiplication) to increase computation speed.<br> <code>bf16</code>: whether or not to use bf16 (high dynamic range) for mixed precision training.<br> <code>fp16</code>: whether or not to use fp16 (low dynamic range) for mixed precision training. <br> <code>gradient_accumulation_steps</code>: Use gradient accumulation for increased batch size</p>
-<p>We will not go into the details; you may refer to this <a href="(https://huggingface.co/docs/transformers/v4.29.1/en/perf_train_gpu_one)">page</a> on HF.</p>
+<p>We will not go into the details; you may refer to this <a href="https://huggingface.co/docs/transformers/v4.29.1/en/perf_train_gpu_one">page</a> on HF.</p>
 <p>However, we have used a combination of these arguments to demonstrate how they are helpful.</p>
 </section>
 <section id="experiment-tracking-with-wandb" class="level2">
@@ -951,7 +959,7 @@ window.Quarto = {
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>MIT</div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1504,13 +1512,13 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="../resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="../resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1518,4 +1526,5 @@ window.Quarto = {
 
 
 
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

@@ -1,40 +1,61 @@
 ---
-title: "Week 11 · Depth Estimation from a Single Image"
-toc: true
+title: "Week 11 · Depth Estimation"
+description: "Depth from a single image: multi-scale networks, U-Nets and unsupervised left–right consistency."
 ---
+
+::: {.week-meta .vision}
+[Vision]{.module-badge} Weeks 9–12 · Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras
+:::
 
 ## Overview
 
-This week moves from semantic to geometric vision: estimating how far away each point in a scene is. After reviewing depth from stereo, it covers deep networks that predict a depth map from a **single image**, with and without ground-truth depth.
+Depth estimation predicts how far each pixel is from the camera. After recalling how depth is recovered from a stereo pair, this week focuses on the harder problem of estimating depth from a single image, comparing supervised networks with an unsupervised method that learns from stereo pairs without ground-truth depth.
 
 ## Topics covered
 
-- Depth estimation and its applications.
-- **Depth from stereo**: recovering depth from the disparity between two views.
-- **Monocular depth estimation**, and the main families of methods.
-- A **multi-scale deep network** that predicts a coarse global depth map and then refines it.
-- A **U-Net based architecture** for depth maps, trained with MSE and depth-specific loss functions.
-- **Unsupervised monocular depth estimation** using left–right consistency between stereo pairs.
-- **Matching-cost CNNs (MC-CNN)** for stereo matching.
+- What depth estimation is (per-pixel depth relative to the camera) and where it is used: indoor robots, cars and drones.
+- Depth from stereo: match a point across the left and right views and triangulate where the two rays meet to locate it in 3D.
+- Why depth from a single image is hard (there is no parallax, only cues such as vanishing points and object sizes), and supervised versus unsupervised approaches.
+- A multi-scale deep network: a coarse network predicts the overall depth of the scene and a fine network refines it.
+- U-Net-based depth estimation: an encoder that downsamples, a decoder that upsamples, skip connections between them, and loss functions for depth (mean squared error and mean absolute error).
+- Unsupervised depth from left–right consistency: predict disparity from the left image, use it to reconstruct the other view of a stereo pair as the training signal, and use only one image at test time.
 
-## Lecture slides
+## Slides
 
-<iframe class="slide-frame" src="slides/cv-depth-estimation.pdf" title="Depth estimation slides"></iframe>
+*DLP: CV module Depth from Single Image* · Kaushik Mitra · 29 pages
 
-::: {.btn-row}
-[Open slides in a new tab](slides/cv-depth-estimation.pdf){.btn .btn-outline-primary}
-[Download PDF](slides/cv-depth-estimation.pdf){.btn .btn-outline-secondary download="cv-depth-estimation.pdf"}
-:::
-
-## Notebook: Depth map prediction
-
-Predict a depth map from a single image.
+```{=html}
+<div class="slide-frame">
+  <iframe src="slides/cv-depth-estimation.pdf" title="Week 11 slides: DLP: CV module Depth from Single Image" loading="lazy"></iframe>
+</div>
+```
 
 ::: {.btn-row}
-[Open in Colab](https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2){.btn .btn-primary}
+[Open in new tab](slides/cv-depth-estimation.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
+[Download PDF](slides/cv-depth-estimation.pdf){.btn .btn-primary .btn-sm download="cv-depth-estimation.pdf"}
 :::
 
-::: {.callout-tip}
-## Saving your work
-This notebook opens in read-only mode. Use **File → Save a copy in Drive** before you edit or run it.
+[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
+
+## Notebook
+
+These notebooks are hosted outside this site and are linked rather than copied.
+
+### Depth Map Prediction
+
+**What you will do:** Practise depth map prediction in Colab.
+
+::: {.btn-row}
+[Open in Colab](https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2){.btn .btn-primary .btn-sm}
+:::
+
+[Hosted on Google Colab; linked, not copied.]{.nb-source}
+
+## Credits
+
+Slides: Prof. Kaushik Mitra (stereo slides courtesy of Avinash Sharma, as noted on the slides). Notebook: linked Colab notebook.
+
+::: {.week-nav}
+[← Week 10 · Object Detection](week10.qmd){.week-prev}
+[Week 12 · Image Pre-processing →](week12.qmd){.week-next}
 :::

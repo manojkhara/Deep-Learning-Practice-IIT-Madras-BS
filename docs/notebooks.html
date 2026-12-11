@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Every notebook in the course, by module, with links to read it here, run it in Colab or get it from GitHub.">
 
 <title>Notebooks – Deep Learning Practice</title>
 <style>
@@ -78,6 +79,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -288,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -303,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -334,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -386,6 +388,11 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="title">Notebooks</h1>
 </div>
 
+<div>
+  <div class="description">
+    Every notebook in the course, by module, with links to read it here, run it in Colab or get it from GitHub.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -400,174 +407,213 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>All programming notebooks for the course, by module. NLP and Speech notebooks can be read on this site with their saved outputs, opened in Google Colab, or viewed and downloaded on GitHub. Vision notebooks are hosted on Kaggle, Colab and Google Drive.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Running the notebooks
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>In Colab, install any missing package with <code>!pip install &lt;package-name&gt;</code> in a code cell. To run them locally, see <a href="./resources.html">Resources</a>.</p>
-</div>
-</div>
+<p>All the course notebooks in one place. Notebooks stored in this repository are shown on this site with their saved outputs; they are not re-run. <strong>Colab</strong> opens a copy you can run, and <strong>GitHub</strong> lets you view or download the <code>.ipynb</code> file. Notebooks hosted on Kaggle, Colab or Google Drive are linked, not copied.</p>
 <section id="nlp-weeks-14" class="level2">
 <h2 class="anchored" data-anchor-id="nlp-weeks-14">NLP · Weeks 1–4</h2>
+<div class="nb-table">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: center;">Week</th>
-<th>Notebook</th>
-<th>What it covers</th>
-<th>Links</th>
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Notebook</th>
+<th style="text-align: left;">Read</th>
+<th style="text-align: left;">Run</th>
+<th style="text-align: left;">Get the file</th>
+<th style="text-align: left;">Requirements</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">1</td>
-<td>Working with Hugging Face Datasets</td>
-<td>Loading, inspecting and transforming datasets</td>
-<td><a href="./notebooks/Datasets.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Datasets.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="./week1.html">1</a></td>
+<td style="text-align: left;">Datasets</td>
+<td style="text-align: left;"><a href="./notebooks/nlp-datasets.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-datasets.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">2</td>
-<td>Building and Training a Tokenizer</td>
-<td>Training, encoding, decoding and saving a tokenizer</td>
-<td><a href="./notebooks/Tokenizer.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Tokenizer.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="./week2.html">2</a></td>
+<td style="text-align: left;">Tokenizers</td>
+<td style="text-align: left;"><a href="./notebooks/nlp-tokenizers.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-tokenizers.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">3</td>
-<td>Pre-training GPT-2 from Scratch</td>
-<td>CLM pre-training on BookCorpus and text generation</td>
-<td><a href="./notebooks/PreTraining_GPT.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="./week3.html">3</a></td>
+<td style="text-align: left;">Pre-training GPT-2</td>
+<td style="text-align: left;"><a href="./notebooks/nlp-pretraining-gpt2.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">4</td>
-<td>Continued Pre-training of Llama 3.2 1B</td>
-<td>PEFT (LoRA) with quantization</td>
-<td><a href="./notebooks/ContPreTrain-Peft-quantize.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="./week4.html">4</a></td>
+<td style="text-align: left;">Continual pre-training of Llama 3.2 1B</td>
+<td style="text-align: left;"><a href="./notebooks/nlp-continual-pretraining-llama.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">4</td>
-<td>Task-specific Fine-tuning</td>
-<td>Sentiment classification on IMDB</td>
-<td><a href="./notebooks/Task-Specific-FineTuning.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="./week4.html">4</a></td>
+<td style="text-align: left;">Task-specific fine-tuning</td>
+<td style="text-align: left;"><a href="./notebooks/nlp-task-finetuning.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">4</td>
-<td>Task-specific Fine-tuning with LoRA</td>
-<td>Classification head vs.&nbsp;LoRA adapters</td>
-<td><a href="./notebooks/Task-Specific-FineTuning-LoRA.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="./week4.html">4</a></td>
+<td style="text-align: left;">Task-specific fine-tuning with LoRA</td>
+<td style="text-align: left;"><a href="./notebooks/nlp-task-finetuning-lora.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/nlp-requirements.txt">nlp-requirements.txt</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">4</td>
-<td>Instruction tuning (Unsloth)</td>
-<td>Supervised instruction tuning</td>
-<td><a href="https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing">Colab</a></td>
+<td style="text-align: left;"><a href="./week4.html">4</a></td>
+<td style="text-align: left;">Instruction tuning with Unsloth</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing">Open in Colab</a></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
 </tr>
 </tbody>
 </table>
+</div>
+<p>Optional: <a href="scripts/eval_mmlu_cli.py"><code>scripts/eval_mmlu_cli.py</code></a>, from the same NLP course, scores a language model on the MMLU benchmark from the command line. See <a href="./resources.html#optional-evaluate-a-model-on-mmlu">Resources</a>.</p>
 </section>
 <section id="speech-weeks-58" class="level2">
 <h2 class="anchored" data-anchor-id="speech-weeks-58">Speech · Weeks 5–8</h2>
+<div class="nb-table">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: center;">Week</th>
-<th>Notebook</th>
-<th>What it covers</th>
-<th>Links</th>
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Notebook</th>
+<th style="text-align: left;">Read</th>
+<th style="text-align: left;">Run</th>
+<th style="text-align: left;">Get the file</th>
+<th style="text-align: left;">Requirements</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">5</td>
-<td>Spoken Language Identification</td>
-<td>wav2vec 2.0 features + classifier on VoxPopuli</td>
-<td><a href="./notebooks/Week-5_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-5_lecture_colab.ipynb">GitHub</a> · <a href="files/week5-requirements.txt">Requirements</a></td>
+<td style="text-align: left;"><a href="./week5.html">5</a></td>
+<td style="text-align: left;">Language identification</td>
+<td style="text-align: left;"><a href="./notebooks/speech-language-identification.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-language-identification.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-language-identification.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/speech-language-identification-requirements.txt">speech-language-identification-requirements.txt</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">6</td>
-<td>Speaker Diarization</td>
-<td>Whisper, SpeechBrain embeddings, agglomerative clustering</td>
-<td><a href="./notebooks/Week-6_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-6_lecture_colab.ipynb">GitHub</a> · <a href="files/week6-requirements.txt">Requirements</a></td>
+<td style="text-align: left;"><a href="./week6.html">6</a></td>
+<td style="text-align: left;">Speaker diarisation</td>
+<td style="text-align: left;"><a href="./notebooks/speech-speaker-diarisation.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-speaker-diarisation.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/speech-speaker-diarisation-requirements.txt">speech-speaker-diarisation-requirements.txt</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">7</td>
-<td>Fine-tuning wav2vec 2.0 for ASR</td>
-<td>CTC fine-tuning and WER</td>
-<td><a href="./notebooks/Week-7_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb">GitHub</a> · <a href="files/week7-requirements.txt">Requirements</a></td>
+<td style="text-align: left;"><a href="./week7.html">7</a></td>
+<td style="text-align: left;">Speech recognition</td>
+<td style="text-align: left;"><a href="./notebooks/speech-recognition.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/speech-recognition-requirements.txt">speech-recognition-requirements.txt</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">8</td>
-<td>Fine-tuning SpeechT5 for TTS</td>
-<td>Speaker embeddings, Seq2Seq training, HiFi-GAN vocoder</td>
-<td><a href="./notebooks/Week-8_lecture_colab.html">Read</a> · <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb">Colab</a> · <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-8_lecture_colab.ipynb">GitHub</a> · <a href="files/week8-requirements.txt">Requirements</a></td>
+<td style="text-align: left;"><a href="./week8.html">8</a></td>
+<td style="text-align: left;">Text-to-speech</td>
+<td style="text-align: left;"><a href="./notebooks/speech-text-to-speech.html">Read</a></td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb">Open in Colab</a></td>
+<td style="text-align: left;"><a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-text-to-speech.ipynb">GitHub</a></td>
+<td style="text-align: left;"><a href="requirements/speech-text-to-speech-requirements.txt">speech-text-to-speech-requirements.txt</a></td>
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="vision-weeks-912" class="level2">
 <h2 class="anchored" data-anchor-id="vision-weeks-912">Vision · Weeks 9–12</h2>
+<p>The Vision notebooks are hosted on Kaggle, Google Colab and Google Drive. They are linked here, not copied.</p>
+<div class="nb-table">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: center;">Week</th>
-<th>Notebook</th>
-<th>Where it lives</th>
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Notebook</th>
+<th style="text-align: left;">Hosted on</th>
+<th style="text-align: left;">Link</th>
+<th style="text-align: left;">Author</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">9</td>
-<td>Image Classification Tutorial</td>
-<td><a href="https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial">Kaggle</a></td>
+<td style="text-align: left;"><a href="./week9.html">9</a></td>
+<td style="text-align: left;">Image Classification Tutorial</td>
+<td style="text-align: left;">Kaggle</td>
+<td style="text-align: left;"><a href="https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial">Open</a></td>
+<td style="text-align: left;">advaitkisar</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">9</td>
-<td>Image Classification using Pre-trained Models</td>
-<td><a href="https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models">Kaggle</a></td>
+<td style="text-align: left;"><a href="./week9.html">9</a></td>
+<td style="text-align: left;">Image Classification using Pretrained Models</td>
+<td style="text-align: left;">Kaggle</td>
+<td style="text-align: left;"><a href="https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models">Open</a></td>
+<td style="text-align: left;">advaitkisar</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">10</td>
-<td>R-CNN Tutorial</td>
-<td><a href="https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH">Colab</a></td>
+<td style="text-align: left;"><a href="./week10.html">10</a></td>
+<td style="text-align: left;">RCNN Tutorial</td>
+<td style="text-align: left;">Google Colab</td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH">Open</a></td>
+<td style="text-align: left;">Not stated</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">10</td>
-<td>YOLO Tutorial</td>
-<td><a href="https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W">Colab</a></td>
+<td style="text-align: left;"><a href="./week10.html">10</a></td>
+<td style="text-align: left;">YOLO Tutorial</td>
+<td style="text-align: left;">Google Colab</td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W">Open</a></td>
+<td style="text-align: left;">Not stated</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">11</td>
-<td>Depth Map Prediction</td>
-<td><a href="https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2">Colab</a></td>
+<td style="text-align: left;"><a href="./week11.html">11</a></td>
+<td style="text-align: left;">Depth Map Prediction</td>
+<td style="text-align: left;">Google Colab</td>
+<td style="text-align: left;"><a href="https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2">Open</a></td>
+<td style="text-align: left;">Not stated</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">12</td>
-<td>Denoising</td>
-<td><a href="https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link">Google Drive</a></td>
+<td style="text-align: left;"><a href="./week12.html">12</a></td>
+<td style="text-align: left;">Denoising</td>
+<td style="text-align: left;">Google Drive</td>
+<td style="text-align: left;"><a href="https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link">Open</a></td>
+<td style="text-align: left;">Not stated</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">12</td>
-<td>Super-resolution</td>
-<td><a href="https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link">Google Drive</a></td>
+<td style="text-align: left;"><a href="./week12.html">12</a></td>
+<td style="text-align: left;">Deblurring</td>
+<td style="text-align: left;">Google Drive</td>
+<td style="text-align: left;"><a href="https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link">Open</a></td>
+<td style="text-align: left;">Not stated</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">12</td>
-<td>Deblurring</td>
-<td><a href="https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link">Google Drive</a></td>
+<td style="text-align: left;"><a href="./week12.html">12</a></td>
+<td style="text-align: left;">Super-resolution</td>
+<td style="text-align: left;">Google Drive</td>
+<td style="text-align: left;"><a href="https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link">Open</a></td>
+<td style="text-align: left;">Not stated</td>
 </tr>
 </tbody>
 </table>
+</div>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1120,13 +1166,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1134,4 +1180,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

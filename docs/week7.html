@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Fine-tuning wav2vec 2.0 with a CTC head for speech-to-text, measured by word error rate.">
 
-<title>Week 7 · Automatic Speech Recognition – Deep Learning Practice</title>
+<title>Week 7 · Speech Recognition – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,6 +79,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -288,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -303,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -334,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -373,8 +375,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a></li>
-  <li><a href="#notebook-fine-tuning-wav2vec-2.0-for-speech-recognition" id="toc-notebook-fine-tuning-wav2vec-2.0-for-speech-recognition" class="nav-link" data-scroll-target="#notebook-fine-tuning-wav2vec-2.0-for-speech-recognition">Notebook: Fine-tuning wav2vec 2.0 for Speech Recognition</a></li>
+  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a></li>
+  <li><a href="#notebook" id="toc-notebook" class="nav-link" data-scroll-target="#notebook">Notebook</a>
+  <ul class="collapse">
+  <li><a href="#speech-recognition" id="toc-speech-recognition" class="nav-link" data-scroll-target="#speech-recognition">Speech recognition</a></li>
+  </ul></li>
+  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
   </ul>
 </nav>
     </div>
@@ -384,9 +390,14 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 7 · Automatic Speech Recognition</h1>
+<h1 class="title">Week 7 · Speech Recognition</h1>
 </div>
 
+<div>
+  <div class="description">
+    Fine-tuning wav2vec 2.0 with a CTC head for speech-to-text, measured by word error rate.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -401,54 +412,47 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="week-meta speech">
+<p><span class="module-badge">Speech</span> Weeks 5–8 · Prof.&nbsp;S. Umesh, IIT Madras</p>
+</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This week turns speech into text. You fine-tune a self-supervised speech model, wav2vec 2.0, for <strong>automatic speech recognition (ASR)</strong> with the Connectionist Temporal Classification (CTC) loss, and evaluate it with word error rate.</p>
+<p>This week is about automatic speech recognition (ASR): turning speech into text. Slides for this week have not been added yet, so this page describes the notebook, which fine-tunes a pre-trained wav2vec 2.0 model with a CTC output layer on a speech-transcription dataset and measures word error rate (WER).</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
-<ul>
-<li>Character-level vocabularies for ASR, with special tokens for unknown characters, padding and word boundaries.</li>
-<li>The wav2vec 2.0 processor: a feature extractor for raw 16 kHz audio and a CTC tokenizer for text.</li>
-<li>CTC: training a model to output a character for every audio frame without needing frame-level alignments.</li>
-<li>Padding audio and labels in a custom data collator.</li>
-<li>Word error rate (WER) as the evaluation metric.</li>
-</ul>
+<div class="slides-missing">
+<p>Slides for this week have not been added yet, so there is no topic list from the lecture. The notebook below covers the hands-on part of the week.</p>
+</div>
 </section>
-<section id="lecture-slides" class="level2">
-<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
+<section id="slides" class="level2">
+<h2 class="anchored" data-anchor-id="slides">Slides</h2>
+<div class="slides-missing">
 <p>Slides for this week have not been added yet.</p>
+</div>
 </section>
-<section id="notebook-fine-tuning-wav2vec-2.0-for-speech-recognition" class="level2">
-<h2 class="anchored" data-anchor-id="notebook-fine-tuning-wav2vec-2.0-for-speech-recognition">Notebook: Fine-tuning wav2vec 2.0 for Speech Recognition</h2>
-<p>In this notebook you will:</p>
-<ul>
-<li>Load the <a href="https://huggingface.co/datasets/SPRINGLab/asr-task-data">SPRINGLab ASR task dataset</a> and build a character vocabulary from its transcripts.</li>
-<li>Create a <code>Wav2Vec2CTCTokenizer</code>, a <code>Wav2Vec2FeatureExtractor</code> and a combined <code>Wav2Vec2Processor</code>.</li>
-<li>Prepare the audio, write a data collator that pads inputs and labels, and define a WER metric.</li>
-<li>Fine-tune <code>facebook/wav2vec2-base</code> with the 🤗 <code>Trainer</code> and transcribe test audio.</li>
-</ul>
+<section id="notebook" class="level2">
+<h2 class="anchored" data-anchor-id="notebook">Notebook</h2>
+<section id="speech-recognition" class="level3">
+<h3 class="anchored" data-anchor-id="speech-recognition">Speech recognition</h3>
+<p><strong>What you will do:</strong> Load the <code>SPRINGLab/asr-task-data</code> dataset; build a character vocabulary and a <code>Wav2Vec2CTCTokenizer</code>; combine it with a feature extractor into a <code>Wav2Vec2Processor</code>; prepare the inputs and labels; pad batches with a CTC data collator; use word error rate as the metric; and fine-tune <code>facebook/wav2vec2-base</code>, with its feature encoder frozen, using the Transformers <code>Trainer</code>.</p>
 <div class="btn-row">
-<p><a href="./notebooks/Week-7_lecture_colab.html" class="btn btn-primary">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb" class="btn btn-outline-primary">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb" class="btn btn-outline-secondary">View / download on GitHub</a> <a href="files/week7-requirements.txt" class="btn btn-outline-secondary">Requirements</a></p>
+<p><a href="./notebooks/speech-recognition.html" class="btn btn-primary btn-sm">Read the notebook</a> <a href="https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb" class="btn btn-outline-primary btn-sm">Open in Colab</a> <a href="https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb" class="btn btn-outline-secondary btn-sm">View / download on GitHub</a> <a href="requirements/speech-recognition-requirements.txt" class="btn btn-outline-secondary btn-sm" download="speech-recognition-requirements.txt">Requirements file</a></p>
 </div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Compute
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Fine-tuning wav2vec 2.0 needs a GPU. Use a Colab GPU runtime, and lower the batch size if you run out of memory.</p>
-</div>
+<p><span class="nb-source">Source: Speech module lecture notebook.</span></p>
+</section>
+</section>
+<section id="credits" class="level2">
+<h2 class="anchored" data-anchor-id="credits">Credits</h2>
+<p>Speech module: Prof.&nbsp;S. Umesh. Notebook from the Speech module.</p>
+<div class="week-nav">
+<p><a href="./week6.html" class="week-prev">← Week 6 · Speaker Diarisation</a> <a href="./week8.html" class="week-next">Week 8 · Text-to-Speech →</a></p>
 </div>
 
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1001,13 +1005,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1015,4 +1019,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

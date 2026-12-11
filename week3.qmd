@@ -1,72 +1,66 @@
 ---
-title: "Week 3 · Language Modelling and Pre-training GPT-2"
-toc: true
+title: "Week 3 · Pre-training GPT-2"
+description: "Language modelling, the GPT architecture, and pre-training GPT-2 with Hugging Face Transformers."
 ---
+
+::: {.week-meta .nlp}
+[NLP]{.module-badge} Weeks 1–4 · Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras
+:::
 
 ## Overview
 
-With a dataset and a tokenizer in hand, this week adds the model. It introduces language modelling as a self-supervised task, walks through the GPT architecture, and pre-trains GPT-2 from scratch using 🤗 Transformers.
+This week explains why pre-training on raw text works and how a GPT-style model is built. The lecture moves from the growth of transformer models to the language-modelling objective and the GPT decoder stack, then shows how the Hugging Face `transformers` library sets up training on top of PyTorch. The notebook puts it all together by pre-training GPT-2 from scratch on BookCorpus.
 
 ## Topics covered
 
-**Why pre-train?**
+- How transformer language models grew in size and training data (for example GPT-3 with 175B parameters), and the family tree of encoder-only, decoder-only and encoder–decoder models.
+- Why labelled data is the bottleneck for task-specific training, and the idea of first learning language from raw text (pre-training) and adapting to tasks later (fine-tuning).
+- Language modelling: the probability of a sequence written with the chain rule, and causal language modelling, where each token is predicted only from the tokens before it, enforced with masked attention.
+- The GPT model: a stack of 12 decoder blocks (masked multi-head attention, a feed-forward network, residual connections and layer norm) trained on BookCorpus, and counting its parameters block by block.
+- Training with Hugging Face Transformers on a PyTorch backend: the dataset, tokenizer, data loader (shuffling and collating batches), model configuration and the training loop.
 
-- The growth in pre-training data (BookCorpus to multi-terabyte web corpora) and in model size.
-- The "evolution tree" of Transformer models: encoder-only (BERT), decoder-only (GPT) and encoder–decoder (T5, BART).
-- Labelled data is costly, but unlabelled text is plentiful.
+## Slides
 
-**Module 3.1 – Language modelling**
+*Language Modelling, GPT, Pretraining using HF Transformers* · Mitesh M. Khapra · 51 pages
 
-- Can a model learn language just from raw text? Early evidence from sentiment.
-- Language modelling defined as a probability distribution over sequences.
-- **Causal language modelling (CLM)**: predicting each token from the tokens before it, using the chain rule.
-- Masked attention in the decoder so the model only sees earlier tokens.
-
-**Module 3.2 – Generative Pre-trained Transformer (GPT)**
-
-- Stacking modified decoder layers into a GPT model.
-- Training data: BookCorpus (about 7,000 books, roughly 1 billion words).
-- The 12-layer architecture, step by step, and counting its parameters.
-
-**Module 3.3 – HF Transformers**
-
-- Running Hugging Face on a PyTorch backend: datasets, samplers and data loaders.
-- Putting the pieces together: dataset → tokenizer → model → training loop.
-
-## Lecture slides
-
-<iframe class="slide-frame" src="slides/dlp-lecture-3.pdf" title="Week 3 lecture slides"></iframe>
+```{=html}
+<div class="slide-frame">
+  <iframe src="slides/nlp-pretraining-gpt.pdf" title="Week 3 slides: Language Modelling, GPT, Pretraining using HF Transformers" loading="lazy"></iframe>
+</div>
+```
 
 ::: {.btn-row}
-[Open slides in a new tab](slides/dlp-lecture-3.pdf){.btn .btn-outline-primary}
-[Download PDF](slides/dlp-lecture-3.pdf){.btn .btn-outline-secondary download="dlp-lecture-3.pdf"}
+[Open in new tab](slides/nlp-pretraining-gpt.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
+[Download PDF](slides/nlp-pretraining-gpt.pdf){.btn .btn-primary .btn-sm download="nlp-pretraining-gpt.pdf"}
 :::
 
-## Notebook: Pre-training GPT-2 from Scratch
+[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
 
-In this notebook you will set up the full training pipeline:
+## Notebook
 
-| Component | Choice |
-|-----------|--------|
-| Dataset | BookCorpus |
-| Number of tokens | 1.08 billion |
-| Tokenizer | GPT-2 tokenizer |
-| Model | GPT-2 with a causal LM head |
-| Optimizer | AdamW |
-| Parallelism | DDP (L4 GPUs) |
+### Pre-training GPT-2
 
-The model was trained on a single A100 80 GB GPU, on a single node with multiple L4 GPUs, and on a single V100 32 GB GPU. The notebook ends with text generation from the trained model.
+**What you will do:** Explore BookCorpus (74 million sentences, about 1 billion words); tokenize it with the GPT-2 byte-level BPE tokenizer and pack the tokens into 1,024-token blocks (about 1.08 billion tokens in all); look inside the causal-LM data collator; build GPT-2 from a configuration with random weights; train it with `TrainingArguments` and `Trainer`, including settings for faster, memory-efficient training (the notebook records runs on V100, L4 and A100 GPUs); track the run in Weights & Biases; and generate text from saved checkpoints with top-p sampling.
 
 ::: {.btn-row}
-[Read the notebook](notebooks/PreTraining_GPT.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/PreTraining_GPT.ipynb){.btn .btn-outline-secondary}
+[Read the notebook](notebooks/nlp-pretraining-gpt2.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-pretraining-gpt2.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/nlp-requirements.txt){.btn .btn-outline-secondary .btn-sm download="nlp-requirements.txt"}
 :::
 
-::: {.callout-important}
-## Compute
-Pre-training on a billion tokens needs a large GPU and many hours. To skip training, download the trained checkpoints and go straight to text generation.
+[Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).]{.nb-source}
 
-- [Model checkpoints (Google Drive)](https://drive.google.com/drive/folders/1DQwmmq9hLtIwfXVMKlYtNu_k9ZS7Nekx?usp=drive_link)
-- [Training report on Weights & Biases](https://wandb.ai/a-arun283-iit-madras/DLP-GPT2-Node-1/reports/DLP-PreTraining-GPT-2--Vmlldzo5NTgxMTUx)
+## Extra links
+
+- [Model checkpoints from the notebook author's run (Google Drive folder)](https://drive.google.com/drive/folders/1DQwmmq9hLtIwfXVMKlYtNu_k9ZS7Nekx?usp=drive_link)
+- [Training report (Weights & Biases)](https://wandb.ai/a-arun283-iit-madras/DLP-GPT2-Node-1/reports/DLP-PreTraining-GPT-2--Vmlldzo5NTgxMTUx)
+
+## Credits
+
+Slides: Prof. Mitesh M. Khapra. Notebook, checkpoints and training report: Arun Prakash A ([Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face), MIT licence).
+
+::: {.week-nav}
+[← Week 2 · Tokenizers](week2.qmd){.week-prev}
+[Week 4 · Adapting to Downstream Tasks →](week4.qmd){.week-next}
 :::

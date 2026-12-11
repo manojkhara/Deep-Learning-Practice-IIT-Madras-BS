@@ -1,143 +1,157 @@
 ---
 title: "Deep Learning Practice"
-subtitle: "NLP · Speech · Vision — Weeks 1–12"
-toc: true
+subtitle: "IIT Madras BS degree programme · slides and notebooks, week by week"
 ---
 
 ## Course overview
 
-This site collects the lecture slides and programming notebooks for **Deep Learning Practice** in the IIT Madras BS degree. The course has three modules of four weeks each:
+Deep Learning Practice ([BSDA5013](https://study.iitm.ac.in/ds/course_pages/BSDA5013.html)) is a degree-level elective in the IIT Madras BS programme. It is about the practical side of deep learning: working with real datasets and current libraries, and training models within the limits of the data and hardware you have.
 
-- **NLP (Weeks 1–4)**: build a complete language-modelling workflow with the Hugging Face ecosystem, from datasets and tokenizers to pre-training GPT-2 and fine-tuning Llama 3.2 1B.
-- **Speech (Weeks 5–8)**: identify the spoken language, find who spoke when, transcribe speech to text, and synthesise speech from text.
-- **Vision (Weeks 9–12)**: CNNs for recognising and detecting objects, estimating depth from a single image, and restoring degraded images.
+The course runs for 12 weeks in three modules:
 
-::: {.callout-tip}
-## How to use this site
-Open the page for the week from the **NLP**, **Speech** or **Vision** menu. Go through the lecture slides first, then work through the notebooks. Notebooks open in Google Colab or Kaggle; many can also be read directly on this site.
-:::
+- **NLP** (Weeks 1–4): Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras
+- **Speech** (Weeks 5–8): Prof. S. Umesh, IIT Madras
+- **Vision** (Weeks 9–12): Prof. Kaushik Mitra, Department of Electrical Engineering, IIT Madras
 
-## NLP · Weeks 1–4
+Each week has the lecture slides, which you can read on the page or download, and a hands-on notebook that you can read here, open in Google Colab, or download from GitHub. Use the menus at the top to jump to a week, or the cards below.
 
-::: {.week-grid}
+## Weeks
 
-::: {.week-card}
-[Week 1]{.week-label}
+### NLP · Weeks 1–4
 
-### [Datasets](week1.qmd)
-Recap of neural network architectures, the course roadmap, and loading and transforming data with 🤗 Datasets.
-:::
+[Modern NLP with the Hugging Face ecosystem: datasets, tokenizers, pre-training a GPT model, and adapting large language models to downstream tasks.]{.module-intro}
 
-::: {.week-card}
-[Week 2]{.week-label}
+```{=html}
+<div class="grid week-cards nlp">
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week1.html">
+      <div class="week-num">Week 1</div>
+      <div class="week-title">Datasets</div>
+      <p class="week-summary">Recap of neural network models, the course roadmap, and loading data with Hugging Face datasets.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week2.html">
+      <div class="week-num">Week 2</div>
+      <div class="week-title">Tokenizers</div>
+      <p class="week-summary">How text becomes tokens: BPE, WordPiece and SentencePiece, and the Hugging Face tokenizers library.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week3.html">
+      <div class="week-num">Week 3</div>
+      <div class="week-title">Pre-training GPT-2</div>
+      <p class="week-summary">Language modelling, the GPT architecture, and pre-training GPT-2 with Hugging Face Transformers.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week4.html">
+      <div class="week-num">Week 4</div>
+      <div class="week-title">Adapting to Downstream Tasks</div>
+      <p class="week-summary">Fine-tuning, prompting, instruction tuning and preference tuning; LoRA and quantization in practice.</p>
+    </a>
+  </div>
+</div>
+```
 
-### [Tokenizers](week2.qmd)
-BPE, WordPiece and SentencePiece, and training your own tokenizer with 🤗 Tokenizers.
-:::
+### Speech · Weeks 5–8
 
-::: {.week-card}
-[Week 3]{.week-label}
+[Speech tasks built on pre-trained models: spoken-language identification, speaker diarisation, speech recognition and text-to-speech.]{.module-intro}
 
-### [Pre-training GPT-2](week3.qmd)
-Language modelling, the GPT architecture, and pre-training GPT-2 on BookCorpus with 🤗 Transformers.
-:::
+```{=html}
+<div class="grid week-cards speech">
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week5.html">
+      <div class="week-num">Week 5</div>
+      <div class="week-title">Language Identification</div>
+      <p class="week-summary">Speech basics and spoken-language identification with wav2vec 2.0 features and a 1-D CNN.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week6.html">
+      <div class="week-num">Week 6</div>
+      <div class="week-title">Speaker Diarisation</div>
+      <p class="week-summary">Who spoke when: Whisper transcripts, speaker embeddings and agglomerative clustering.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week7.html">
+      <div class="week-num">Week 7</div>
+      <div class="week-title">Speech Recognition</div>
+      <p class="week-summary">Fine-tuning wav2vec 2.0 with a CTC head for speech-to-text, measured by word error rate.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week8.html">
+      <div class="week-num">Week 8</div>
+      <div class="week-title">Text-to-Speech</div>
+      <p class="week-summary">From unit selection and HMMs to Tacotron 2, FastSpeech and neural vocoders; fine-tuning SpeechT5.</p>
+    </a>
+  </div>
+</div>
+```
 
-::: {.week-card}
-[Week 4]{.week-label}
+### Vision · Weeks 9–12
 
-### [Fine-tuning Llama 3.2 1B](week4.qmd)
-Fine-tuning, PEFT and quantization, LoRA, prompting, instruction tuning and preference tuning.
-:::
+[Deep learning for computer vision: CNNs and image classification, object detection, depth from a single image, and image pre-processing.]{.module-intro}
 
-:::
-
-## Speech · Weeks 5–8
-
-::: {.week-grid}
-
-::: {.week-card}
-[Week 5]{.week-label}
-
-### [Language Identification](week5.qmd)
-Speech as a signal, and identifying the spoken language with wav2vec 2.0 features.
-:::
-
-::: {.week-card}
-[Week 6]{.week-label}
-
-### [Speaker Diarization](week6.qmd)
-Who spoke when: Whisper segments, speaker embeddings and clustering.
-:::
-
-::: {.week-card}
-[Week 7]{.week-label}
-
-### [Speech Recognition](week7.qmd)
-Fine-tuning wav2vec 2.0 with CTC loss and measuring word error rate.
-:::
-
-::: {.week-card}
-[Week 8]{.week-label}
-
-### [Text-to-Speech](week8.qmd)
-From unit selection to Tacotron 2 and FastSpeech, and fine-tuning SpeechT5.
-:::
-
-:::
-
-## Vision · Weeks 9–12
-
-::: {.week-grid}
-
-::: {.week-card}
-[Week 9]{.week-label}
-
-### [Object Recognition](week9.qmd)
-Computer vision tasks, CNN basics, and LeNet to ResNet for image classification.
-:::
-
-::: {.week-card}
-[Week 10]{.week-label}
-
-### [Object Detection](week10.qmd)
-R-CNN, Fast and Faster R-CNN, YOLO, and evaluating detectors with mAP.
-:::
-
-::: {.week-card}
-[Week 11]{.week-label}
-
-### [Depth Estimation](week11.qmd)
-Depth from stereo and from a single image, supervised and unsupervised.
-:::
-
-::: {.week-card}
-[Week 12]{.week-label}
-
-### [Image Restoration](week12.qmd)
-Denoising with MPRNet, super-resolution with SRGAN, and deblurring with LaKDNet.
-:::
-
-:::
+```{=html}
+<div class="grid week-cards vision">
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week9.html">
+      <div class="week-num">Week 9</div>
+      <div class="week-title">Object Recognition</div>
+      <p class="week-summary">Computer vision tasks, CNN building blocks, and classic CNN architectures for image classification.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week10.html">
+      <div class="week-num">Week 10</div>
+      <div class="week-title">Object Detection</div>
+      <p class="week-summary">Finding and labelling objects: R-CNN, Fast and Faster R-CNN, YOLO, and mAP.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week11.html">
+      <div class="week-num">Week 11</div>
+      <div class="week-title">Depth Estimation</div>
+      <p class="week-summary">Depth from a single image: multi-scale networks, U-Nets and unsupervised left–right consistency.</p>
+    </a>
+  </div>
+  <div class="g-col-12 g-col-md-6">
+    <a class="week-card" href="week12.html">
+      <div class="week-num">Week 12</div>
+      <div class="week-title">Image Pre-processing</div>
+      <p class="week-summary">Restoring images with deep learning: denoising (MPRNet), super-resolution (SRGAN) and deblurring (LaKDNet).</p>
+    </a>
+  </div>
+</div>
+```
 
 ## Weekly plan
 
+::: {.plan-table}
 | Week | Module | Topic | Slides | Notebooks |
-|:----:|--------|-------|--------|-----------|
-| 1 | NLP | Recap of NN models, Roadmap, Datasets | [Lecture 1](slides/dlp-lecture-1.pdf) | [Datasets](week1.qmd#notebook-working-with-hugging-face-datasets) |
-| 2 | NLP | Tokenisation, HF Tokenizers | [Lecture 2](slides/dlp-lecture-2.pdf) | [Tokenizer](week2.qmd#notebook-building-and-training-a-tokenizer) |
-| 3 | NLP | Language Modelling, GPT, Pre-training | [Lecture 3](slides/dlp-lecture-3.pdf) | [Pre-training GPT-2](week3.qmd#notebook-pre-training-gpt-2-from-scratch) |
-| 4 | NLP | Fine-tuning, Prompting, Instruction and Preference Tuning | [Lecture 4](slides/dlp-lecture-4.pdf) | [3 notebooks + Unsloth](week4.qmd#notebooks) |
-| 5 | Speech | Speech basics, Spoken Language Identification | [Notes](slides/speech-part-1.pdf) | [Language ID](week5.qmd#notebook-spoken-language-identification) |
-| 6 | Speech | Speaker Diarization | [Notes](slides/speech-part-2.pdf) | [Diarization](week6.qmd#notebook-speaker-diarization) |
-| 7 | Speech | Automatic Speech Recognition | — | [wav2vec 2.0 ASR](week7.qmd#notebook-fine-tuning-wav2vec-2.0-for-speech-recognition) |
-| 8 | Speech | Text-to-Speech Synthesis | [TTS slides](slides/speech-part-3-tts.pdf) | [SpeechT5 TTS](week8.qmd#notebook-fine-tuning-speecht5-for-text-to-speech) |
-| 9 | Vision | Intro to CV, Object Recognition | [Intro](slides/cv-intro.pdf) · [Recognition](slides/cv-object-recognition.pdf) | [2 Kaggle notebooks](week9.qmd#notebooks) |
-| 10 | Vision | Object Detection | [Detection](slides/cv-object-detection.pdf) | [R-CNN · YOLO](week10.qmd#notebooks) |
-| 11 | Vision | Depth Estimation from a Single Image | [Depth](slides/cv-depth-estimation.pdf) | [Depth map](week11.qmd#notebook-depth-map-prediction) |
-| 12 | Vision | Denoising, Super-resolution, Deblurring | [Restoration](slides/cv-image-preprocessing.pdf) | [3 notebooks](week12.qmd#notebooks) |
+|:-----|:-------|:------|:-------|:----------|
+| 1 | NLP | [Datasets](week1.qmd) | [PDF](slides/nlp-datasets.pdf) | [Datasets](notebooks/nlp-datasets.ipynb) |
+| 2 | NLP | [Tokenizers](week2.qmd) | [PDF](slides/nlp-tokenizers.pdf) | [Tokenizers](notebooks/nlp-tokenizers.ipynb) |
+| 3 | NLP | [Pre-training GPT-2](week3.qmd) | [PDF](slides/nlp-pretraining-gpt.pdf) | [Pre-training GPT-2](notebooks/nlp-pretraining-gpt2.ipynb) |
+| 4 | NLP | [Adapting to Downstream Tasks](week4.qmd) | [PDF](slides/nlp-adapting-downstream-tasks.pdf) | [Continual pre-training](notebooks/nlp-continual-pretraining-llama.ipynb), [Task fine-tuning](notebooks/nlp-task-finetuning.ipynb), [Fine-tuning with LoRA](notebooks/nlp-task-finetuning-lora.ipynb), [Instruction tuning with Unsloth](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing) (Google Colab) |
+| 5 | Speech | [Language Identification](week5.qmd) | [PDF](slides/speech-language-identification.pdf) | [Language identification](notebooks/speech-language-identification.ipynb) |
+| 6 | Speech | [Speaker Diarisation](week6.qmd) | [PDF](slides/speech-speaker-diarisation.pdf) | [Speaker diarisation](notebooks/speech-speaker-diarisation.ipynb) |
+| 7 | Speech | [Speech Recognition](week7.qmd) | Not added yet | [Speech recognition](notebooks/speech-recognition.ipynb) |
+| 8 | Speech | [Text-to-Speech](week8.qmd) | [PDF](slides/speech-text-to-speech.pdf) | [Text-to-speech](notebooks/speech-text-to-speech.ipynb) |
+| 9 | Vision | [Object Recognition](week9.qmd) | [Intro](slides/cv-intro.pdf), [Recognition](slides/cv-object-recognition.pdf) | [Image Classification Tutorial](https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial) (Kaggle), [Image Classification using Pretrained Models](https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models) (Kaggle) |
+| 10 | Vision | [Object Detection](week10.qmd) | [PDF](slides/cv-object-detection.pdf) | [RCNN Tutorial](https://colab.research.google.com/drive/1l_XnSYjAZOFE8f5fDI2BhrteH-MikUeH) (Google Colab), [YOLO Tutorial](https://colab.research.google.com/drive/1CDRH7n6rHYyTqas1w9hZe0LKWBK_6R-W) (Google Colab) |
+| 11 | Vision | [Depth Estimation](week11.qmd) | [PDF](slides/cv-depth-estimation.pdf) | [Depth Map Prediction](https://colab.research.google.com/drive/1jlm3BX_Tgd5h_KpaCQOWACiCFCDHARx2) (Google Colab) |
+| 12 | Vision | [Image Pre-processing](week12.qmd) | [PDF](slides/cv-image-preprocessing.pdf) | [Denoising](https://drive.google.com/file/d/12KVwgV40RvLniAm2XiRFi8TJwb7_-95m/view?usp=drive_link) (Google Drive), [Deblurring](https://drive.google.com/file/d/1jhJ-MTl2sp0uEDHEoXk2lZcbDcJePj9s/view?usp=drive_link) (Google Drive), [Super-resolution](https://drive.google.com/file/d/1eixeOQ2m3aOd4R0RUvYXqLXcSj_bvY3j/view?usp=drive_link) (Google Drive) |
+:::
 
 ## Prerequisites
 
-- Python and PyTorch basics.
-- The neural network architectures from the Deep Learning course (MLP, CNN, RNN, Transformer); Weeks 1 and 9 recap them.
-- A GPU for training. Google Colab and Kaggle work for the notebooks; see [Resources](resources.qmd) for setting up a local environment.
+- **Deep Learning (BSCS3004).** This is the listed prerequisite on the [IIT Madras course page](https://study.iitm.ac.in/ds/course_pages/BSDA5013.html). The NLP lectures assume you know MLPs, CNNs, RNNs and the Transformer from that course; Week 1 recaps them and asks you to revisit the Transformer in detail.
+- **Python and PyTorch.** All the notebooks are written in Python with PyTorch, or libraries built on it such as Hugging Face Transformers.
+- **A GPU for training.** The Speech notebooks are set up for Google Colab GPU runtimes, the Vision notebooks run on Kaggle or Colab, and the NLP notebooks note the GPU memory each step needs (they were run on V100, L4 and A100 GPUs).
+- **Accounts.** A Google account for Colab and Google Drive, a Kaggle account for the Vision notebooks, a Hugging Face account (Llama 3.2 in Week 4 is a gated model, and Week 8 pushes a model to the Hub), and optionally Weights & Biases for experiment tracking in Weeks 3–4.
+
+See [Resources](resources.qmd) for setting up an environment and downloading the requirements files.

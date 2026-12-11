@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Computer vision tasks, CNN building blocks, and classic CNN architectures for image classification.">
 
-<title>Week 9 · Computer Vision Basics and Object Recognition – Deep Learning Practice</title>
+<title>Week 9 · Object Recognition – Deep Learning Practice</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,6 +79,7 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -288,7 +290,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week4.html">
- <span class="dropdown-text">Week 4 · Fine-tuning Llama 3.2 1B</span></a>
+ <span class="dropdown-text">Week 4 · Adapting to Downstream Tasks</span></a>
   </li>  
     </ul>
   </li>
@@ -303,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week6.html">
- <span class="dropdown-text">Week 6 · Speaker Diarization</span></a>
+ <span class="dropdown-text">Week 6 · Speaker Diarisation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./week7.html">
@@ -334,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./week12.html">
- <span class="dropdown-text">Week 12 · Image Restoration</span></a>
+ <span class="dropdown-text">Week 12 · Image Pre-processing</span></a>
   </li>  
     </ul>
   </li>
@@ -373,16 +375,17 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#topics-covered" id="toc-topics-covered" class="nav-link" data-scroll-target="#topics-covered">Topics covered</a></li>
-  <li><a href="#lecture-slides" id="toc-lecture-slides" class="nav-link" data-scroll-target="#lecture-slides">Lecture slides</a>
+  <li><a href="#slides" id="toc-slides" class="nav-link" data-scroll-target="#slides">Slides</a>
   <ul class="collapse">
-  <li><a href="#introduction-to-computer-vision" id="toc-introduction-to-computer-vision" class="nav-link" data-scroll-target="#introduction-to-computer-vision">Introduction to computer vision</a></li>
-  <li><a href="#object-recognition" id="toc-object-recognition" class="nav-link" data-scroll-target="#object-recognition">Object recognition</a></li>
+  <li><a href="#introduction-to-the-vision-module" id="toc-introduction-to-the-vision-module" class="nav-link" data-scroll-target="#introduction-to-the-vision-module">Introduction to the Vision module</a></li>
+  <li><a href="#object-recognition" id="toc-object-recognition" class="nav-link" data-scroll-target="#object-recognition">Object Recognition</a></li>
   </ul></li>
   <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a>
   <ul class="collapse">
-  <li><a href="#image-classification-tutorial" id="toc-image-classification-tutorial" class="nav-link" data-scroll-target="#image-classification-tutorial">Image classification tutorial</a></li>
-  <li><a href="#image-classification-using-pre-trained-models" id="toc-image-classification-using-pre-trained-models" class="nav-link" data-scroll-target="#image-classification-using-pre-trained-models">Image classification using pre-trained models</a></li>
+  <li><a href="#image-classification-tutorial" id="toc-image-classification-tutorial" class="nav-link" data-scroll-target="#image-classification-tutorial">Image Classification Tutorial</a></li>
+  <li><a href="#image-classification-using-pretrained-models" id="toc-image-classification-using-pretrained-models" class="nav-link" data-scroll-target="#image-classification-using-pretrained-models">Image Classification using Pretrained Models</a></li>
   </ul></li>
+  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
   </ul>
 </nav>
     </div>
@@ -392,9 +395,14 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Week 9 · Computer Vision Basics and Object Recognition</h1>
+<h1 class="title">Week 9 · Object Recognition</h1>
 </div>
 
+<div>
+  <div class="description">
+    Computer vision tasks, CNN building blocks, and classic CNN architectures for image classification.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -409,79 +417,79 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="week-meta vision">
+<p><span class="module-badge">Vision</span> Weeks 9–12 · Prof.&nbsp;Kaushik Mitra, Department of Electrical Engineering, IIT Madras</p>
+</div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The Vision module begins with a tour of what computers can extract from images and a refresher on convolutional neural networks. It then turns to the core task of <strong>object recognition</strong> (image classification) and the CNN architectures that made it work.</p>
+<p>The Vision module begins with an overview of what computer vision can extract from images and a refresher on the building blocks of convolutional neural networks. The second lecture turns to object recognition (image classification): why it is hard, and how CNN architectures from LeNet to ResNet tackled it.</p>
 </section>
 <section id="topics-covered" class="level2">
 <h2 class="anchored" data-anchor-id="topics-covered">Topics covered</h2>
-<p><strong>Introduction to computer vision</strong></p>
 <ul>
-<li>Semantic vision tasks: object recognition, detection and localisation, segmentation, tracking, pose estimation, activity recognition and image captioning.</li>
-<li>Geometric vision tasks: depth from stereo, depth from a single image, structure from motion and photometric stereo.</li>
-<li>Why vision is hard for current systems.</li>
-<li>From the perceptron and multi-layer perceptrons to <strong>convolutional neural networks</strong>: local connectivity, parameter sharing, multiple channels, convolution hyperparameters, pooling, activation functions and fully connected layers.</li>
-</ul>
-<p><strong>Object recognition</strong></p>
-<ul>
-<li>Image classification and the “semantic gap” between pixels and meaning.</li>
-<li>Challenges: viewpoint, illumination, deformation, occlusion, background clutter and variation within a class.</li>
-<li>Case studies of CNN architectures: <strong>LeNet</strong>, <strong>AlexNet</strong>, <strong>VGG</strong>, <strong>GoogLeNet</strong> (including 1×1 convolutions and the Inception module) and <strong>ResNet</strong>.</li>
+<li>Semantic versus metric (geometric) information in images, with examples of semantic tasks (recognition, detection, segmentation, tracking, pose estimation, activity recognition, captioning) and geometric ones (depth from stereo or from a single image, structure from motion, photometric stereo).</li>
+<li>Where current systems still fail, and the four topics this module focuses on: object recognition, object detection, depth from a single image and image pre-processing.</li>
+<li>From the perceptron and its XOR limitation to multi-layer perceptrons.</li>
+<li>Why CNNs suit images better than MLPs (local connectivity and parameter sharing), and their layers: convolution with padding and stride, multiple input and output channels, pooling, activation functions (sigmoid versus ReLU) and fully connected layers with softmax.</li>
+<li>Image classification as a core vision problem: the semantic gap, and challenges such as viewpoint, illumination, deformation, occlusion, background clutter and intra-class variation.</li>
+<li>Case studies of CNN architectures: LeNet-5, AlexNet, VGG, GoogLeNet (Inception modules and 1×1 convolutions) and ResNet, and how network depth grew over the ImageNet challenge years.</li>
 </ul>
 </section>
-<section id="lecture-slides" class="level2">
-<h2 class="anchored" data-anchor-id="lecture-slides">Lecture slides</h2>
-<section id="introduction-to-computer-vision" class="level3">
-<h3 class="anchored" data-anchor-id="introduction-to-computer-vision">Introduction to computer vision</h3>
-<iframe class="slide-frame" src="slides/cv-intro.pdf" title="Introduction to computer vision slides">
-</iframe>
+<section id="slides" class="level2">
+<h2 class="anchored" data-anchor-id="slides">Slides</h2>
+<section id="introduction-to-the-vision-module" class="level3">
+<h3 class="anchored" data-anchor-id="introduction-to-the-vision-module">Introduction to the Vision module</h3>
+<p><em>Deep Learning Practice: Computer Vision Module (introduction)</em> · Kaushik Mitra · 63 pages</p>
+<div class="slide-frame">
+  <iframe src="slides/cv-intro.pdf" title="Week 9 slides: Deep Learning Practice: Computer Vision Module (introduction)" loading="lazy"></iframe>
+</div>
 <div class="btn-row">
-<p><a href="slides/cv-intro.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/cv-intro.pdf" class="btn btn-outline-secondary" download="cv-intro.pdf">Download PDF</a></p>
+<p><a href="slides/cv-intro.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/cv-intro.pdf" class="btn btn-primary btn-sm" download="cv-intro.pdf">Download PDF</a></p>
 </div>
 </section>
 <section id="object-recognition" class="level3">
-<h3 class="anchored" data-anchor-id="object-recognition">Object recognition</h3>
-<iframe class="slide-frame" src="slides/cv-object-recognition.pdf" title="Object recognition slides">
-</iframe>
-<div class="btn-row">
-<p><a href="slides/cv-object-recognition.pdf" class="btn btn-outline-primary">Open slides in a new tab</a> <a href="slides/cv-object-recognition.pdf" class="btn btn-outline-secondary" download="cv-object-recognition.pdf">Download PDF</a></p>
+<h3 class="anchored" data-anchor-id="object-recognition">Object Recognition</h3>
+<p><em>DLP: CV Module Object Recognition</em> · Kaushik Mitra · 62 pages</p>
+<div class="slide-frame">
+  <iframe src="slides/cv-object-recognition.pdf" title="Week 9 slides: DLP: CV Module Object Recognition" loading="lazy"></iframe>
 </div>
+<div class="btn-row">
+<p><a href="slides/cv-object-recognition.pdf" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">Open in new tab</a> <a href="slides/cv-object-recognition.pdf" class="btn btn-primary btn-sm" download="cv-object-recognition.pdf">Download PDF</a></p>
+</div>
+<p><span class="slide-note">If the slides don’t show here (some phone browsers can’t display a PDF inside a page), use <strong>Open in new tab</strong>.</span></p>
 </section>
 </section>
 <section id="notebooks" class="level2">
 <h2 class="anchored" data-anchor-id="notebooks">Notebooks</h2>
+<p>These notebooks are hosted outside this site and are linked rather than copied.</p>
 <section id="image-classification-tutorial" class="level3">
-<h3 class="anchored" data-anchor-id="image-classification-tutorial">Image classification tutorial</h3>
-<p>Build and train a CNN image classifier from scratch.</p>
+<h3 class="anchored" data-anchor-id="image-classification-tutorial">Image Classification Tutorial</h3>
+<p><strong>What you will do:</strong> Work through an image-classification tutorial on Kaggle.</p>
 <div class="btn-row">
-<p><a href="https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial" class="btn btn-primary">Open on Kaggle</a></p>
+<p><a href="https://www.kaggle.com/code/advaitkisar/dlp-image-classification-tutorial" class="btn btn-primary btn-sm">Open on Kaggle</a></p>
 </div>
+<p><span class="nb-source">Hosted on Kaggle; linked, not copied. Author: advaitkisar.</span></p>
 </section>
-<section id="image-classification-using-pre-trained-models" class="level3">
-<h3 class="anchored" data-anchor-id="image-classification-using-pre-trained-models">Image classification using pre-trained models</h3>
-<p>Classify images with CNN architectures that have already been trained on large datasets.</p>
+<section id="image-classification-using-pretrained-models" class="level3">
+<h3 class="anchored" data-anchor-id="image-classification-using-pretrained-models">Image Classification using Pretrained Models</h3>
+<p><strong>What you will do:</strong> Classify images with pretrained models, using a mini version of ImageNet-1k.</p>
 <div class="btn-row">
-<p><a href="https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models" class="btn btn-primary">Open on Kaggle</a></p>
+<p><a href="https://www.kaggle.com/code/advaitkisar/dlp-pretrained-models" class="btn btn-primary btn-sm">Open on Kaggle</a></p>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Running Kaggle notebooks
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Click <strong>Copy &amp; Edit</strong> on Kaggle to get your own editable copy, and turn on a GPU accelerator in the notebook settings.</p>
-</div>
+<p><span class="nb-source">Hosted on Kaggle; linked, not copied. Author: advaitkisar.</span></p>
+</section>
+</section>
+<section id="credits" class="level2">
+<h2 class="anchored" data-anchor-id="credits">Credits</h2>
+<p>Slides: Prof.&nbsp;Kaushik Mitra (some slides reproduce material credited on the slides, such as Stanford CS231n). Notebooks: Kaggle notebooks by advaitkisar.</p>
+<div class="week-nav">
+<p><a href="./week8.html" class="week-prev">← Week 8 · Text-to-Speech</a> <a href="./week10.html" class="week-next">Week 10 · Object Detection →</a></p>
 </div>
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1034,13 +1042,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Slides: Prof.&nbsp;Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof.&nbsp;Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A (<a href="https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face">MIT licence</a>). See <a href="./resources.html#credits">Resources</a>.</p>
+<p>NLP: Prof.&nbsp;Mitesh M. Khapra · Speech: Prof.&nbsp;S. Umesh · Vision: Prof.&nbsp;Kaushik Mitra (IIT Madras) · <a href="./resources.html#credits">Credits</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
 </div>
   </div>
 </footer>
@@ -1048,4 +1056,5 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

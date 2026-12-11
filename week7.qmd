@@ -1,41 +1,48 @@
 ---
-title: "Week 7 · Automatic Speech Recognition"
-toc: true
+title: "Week 7 · Speech Recognition"
+description: "Fine-tuning wav2vec 2.0 with a CTC head for speech-to-text, measured by word error rate."
 ---
+
+::: {.week-meta .speech}
+[Speech]{.module-badge} Weeks 5–8 · Prof. S. Umesh, IIT Madras
+:::
 
 ## Overview
 
-This week turns speech into text. You fine-tune a self-supervised speech model, wav2vec 2.0, for **automatic speech recognition (ASR)** with the Connectionist Temporal Classification (CTC) loss, and evaluate it with word error rate.
+This week is about automatic speech recognition (ASR): turning speech into text. Slides for this week have not been added yet, so this page describes the notebook, which fine-tunes a pre-trained wav2vec 2.0 model with a CTC output layer on a speech-transcription dataset and measures word error rate (WER).
 
 ## Topics covered
 
-- Character-level vocabularies for ASR, with special tokens for unknown characters, padding and word boundaries.
-- The wav2vec 2.0 processor: a feature extractor for raw 16 kHz audio and a CTC tokenizer for text.
-- CTC: training a model to output a character for every audio frame without needing frame-level alignments.
-- Padding audio and labels in a custom data collator.
-- Word error rate (WER) as the evaluation metric.
-
-## Lecture slides
-
-Slides for this week have not been added yet.
-
-## Notebook: Fine-tuning wav2vec 2.0 for Speech Recognition
-
-In this notebook you will:
-
-- Load the [SPRINGLab ASR task dataset](https://huggingface.co/datasets/SPRINGLab/asr-task-data) and build a character vocabulary from its transcripts.
-- Create a `Wav2Vec2CTCTokenizer`, a `Wav2Vec2FeatureExtractor` and a combined `Wav2Vec2Processor`.
-- Prepare the audio, write a data collator that pads inputs and labels, and define a WER metric.
-- Fine-tune `facebook/wav2vec2-base` with the 🤗 `Trainer` and transcribe test audio.
-
-::: {.btn-row}
-[Read the notebook](notebooks/Week-7_lecture_colab.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Week-7_lecture_colab.ipynb){.btn .btn-outline-secondary}
-[Requirements](files/week7-requirements.txt){.btn .btn-outline-secondary}
+::: {.slides-missing}
+Slides for this week have not been added yet, so there is no topic list from the lecture. The notebook below covers the hands-on part of the week.
 :::
 
-::: {.callout-important}
-## Compute
-Fine-tuning wav2vec 2.0 needs a GPU. Use a Colab GPU runtime, and lower the batch size if you run out of memory.
+## Slides
+
+::: {.slides-missing}
+Slides for this week have not been added yet.
+:::
+
+## Notebook
+
+### Speech recognition
+
+**What you will do:** Load the `SPRINGLab/asr-task-data` dataset; build a character vocabulary and a `Wav2Vec2CTCTokenizer`; combine it with a feature extractor into a `Wav2Vec2Processor`; prepare the inputs and labels; pad batches with a CTC data collator; use word error rate as the metric; and fine-tune `facebook/wav2vec2-base`, with its feature encoder frozen, using the Transformers `Trainer`.
+
+::: {.btn-row}
+[Read the notebook](notebooks/speech-recognition.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/speech-recognition.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/speech-recognition-requirements.txt){.btn .btn-outline-secondary .btn-sm download="speech-recognition-requirements.txt"}
+:::
+
+[Source: Speech module lecture notebook.]{.nb-source}
+
+## Credits
+
+Speech module: Prof. S. Umesh. Notebook from the Speech module.
+
+::: {.week-nav}
+[← Week 6 · Speaker Diarisation](week6.qmd){.week-prev}
+[Week 8 · Text-to-Speech →](week8.qmd){.week-next}
 :::

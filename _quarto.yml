@@ -5,17 +5,20 @@ project:
     - "*.qmd"
     - "notebooks/*.ipynb"
   resources:
-    - slides/*.pdf
-    - files/*
-    - .nojekyll
+    - ".nojekyll"
+    - "slides/*.pdf"
+    - "notebooks/images/*"
+    - "requirements/*.txt"
+    - "scripts/*.py"
+    - "LICENSES/*.txt"
 
 website:
   title: "Deep Learning Practice"
   description: "Weekly slides and notebooks for Deep Learning Practice (IIT Madras BS): NLP, Speech and Vision."
   site-url: "https://manojkhara.github.io/Deep-Learning-Practice-IIT-Madras-BS/"
   repo-url: "https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS"
-  page-navigation: true
   search: true
+  back-to-top-navigation: true
   navbar:
     left:
       - text: "NLP"
@@ -26,13 +29,13 @@ website:
             href: week2.qmd
           - text: "Week 3 · Pre-training GPT-2"
             href: week3.qmd
-          - text: "Week 4 · Fine-tuning Llama 3.2 1B"
+          - text: "Week 4 · Adapting to Downstream Tasks"
             href: week4.qmd
       - text: "Speech"
         menu:
           - text: "Week 5 · Language Identification"
             href: week5.qmd
-          - text: "Week 6 · Speaker Diarization"
+          - text: "Week 6 · Speaker Diarisation"
             href: week6.qmd
           - text: "Week 7 · Speech Recognition"
             href: week7.qmd
@@ -46,7 +49,7 @@ website:
             href: week10.qmd
           - text: "Week 11 · Depth Estimation"
             href: week11.qmd
-          - text: "Week 12 · Image Restoration"
+          - text: "Week 12 · Image Pre-processing"
             href: week12.qmd
       - text: "Notebooks"
         href: notebooks.qmd
@@ -55,10 +58,10 @@ website:
     right:
       - icon: github
         href: "https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS"
-        aria-label: GitHub repository
+        aria-label: "GitHub repository"
   page-footer:
-    left: "Slides: Prof. Mitesh M. Khapra (NLP), Anusha Prakash (TTS), Prof. Kaushik Mitra (Vision), IIT Madras. NLP notebooks: Arun Prakash A ([MIT licence](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face)). See [Resources](/resources.qmd#credits)."
-    right: "Built with [Quarto](https://quarto.org)"
+    left: "NLP: Prof. Mitesh M. Khapra · Speech: Prof. S. Umesh · Vision: Prof. Kaushik Mitra (IIT Madras) · [Credits](/resources.qmd#credits)"
+    right: "Built with [Quarto](https://quarto.org/)"
 
 format:
   html:
@@ -67,11 +70,13 @@ format:
       dark: darkly
     css: styles.css
     toc: true
+    toc-location: right
     toc-title: "On this page"
     code-copy: true
     code-overflow: wrap
     highlight-style: github
     link-external-newwindow: true
+    smooth-scroll: true
 
 execute:
   enabled: false

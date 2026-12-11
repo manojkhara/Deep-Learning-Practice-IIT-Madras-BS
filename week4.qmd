@@ -1,83 +1,100 @@
 ---
 title: "Week 4 · Adapting to Downstream Tasks"
-toc: true
+description: "Fine-tuning, prompting, instruction tuning and preference tuning; LoRA and quantization in practice."
 ---
+
+::: {.week-meta .nlp}
+[NLP]{.module-badge} Weeks 1–4 · Prof. Mitesh M. Khapra, AI4Bharat, IIT Madras
+:::
 
 ## Overview
 
-A pre-trained model predicts the next token, but we usually want it to classify, summarise or follow instructions. This week covers the ways to adapt a pre-trained model, from full fine-tuning to prompting, and applies them to Llama 3.2 1B.
+Once a model is pre-trained, how do we make it useful for a specific task? This week compares the main options: fine-tuning all or part of the model, prompting without any training, instruction tuning and preference tuning. It also covers what to do when a model is too large to fine-tune on one GPU. The notebooks apply LoRA adapters and 8-bit quantization to Llama 3.2 1B, for continued pre-training on Tamil text and for sentiment classification.
 
 ## Topics covered
 
-**Fine-tuning**
+- Fine-tuning a pre-trained GPT model for text classification by adding a classification head on top of its final representation.
+- How the memory needed for full fine-tuning grows with model size (from GPT-2 small at 124M parameters to models with billions of parameters) and why a single GPU quickly runs out.
+- Emergent abilities: zero-shot use by adding a task instruction to the input, few-shot learning that improves with scale (GPT-2 1.5B to GPT-3 175B), and different ways of prompting.
+- Instruction tuning, so that models follow instructions, and preference tuning with RLHF (as in InstructGPT), so that outputs match what users want.
+- A map of the approaches: supervised fine-tuning (task-specific or instruction tuning), preference tuning (RLHF, DPO, IPO, KTO), memory-efficient fine-tuning (PEFT methods such as LoRA, QLoRA and AdaLoRA, plus quantization) and prompting (zero-shot, few-shot, chain of thought, prompt chaining).
+- The extra libraries used for this: peft, trl (`SFTTrainer`), bitsandbytes and Unsloth.
 
-- Fine-tuning a separate copy of the model for each downstream task.
-- Text classification: adding a classification head, and freezing the pre-trained weights versus updating all of them.
-- The memory cost of fine-tuning large models, and why it pushes us towards parameter-efficient methods.
-- **PEFT and quantization**: training a small number of extra parameters (for example, LoRA) on a model stored at lower precision.
+## Slides
 
-**Prompting and emerging abilities**
+*Adapting to Downstream Tasks: Fine-tuning, Prompting, Instruction Tuning and Preference tuning* · Mitesh M. Khapra · 25 pages
 
-- Zero-shot and few-shot learning: adapting a model without explicit supervision.
-- How the ability to learn from a few examples grows with model size (GPT-2 1.5B to GPT-3 175B).
-- Prompting as a way to steer the model to a specific task.
-
-**Instruction and preference tuning**
-
-- **Instruction tuning**: supervised fine-tuning on many tasks phrased as instructions, to improve zero-shot behaviour.
-- **Preference tuning via RLHF**: aligning the model with what people actually want.
-- A map of fine-tuning approaches: task-specific vs. task-agnostic, full fine-tuning vs. PEFT.
-
-## Lecture slides
-
-<iframe class="slide-frame" src="slides/dlp-lecture-4.pdf" title="Week 4 lecture slides"></iframe>
+```{=html}
+<div class="slide-frame">
+  <iframe src="slides/nlp-adapting-downstream-tasks.pdf" title="Week 4 slides: Adapting to Downstream Tasks: Fine-tuning, Prompting, Instruction Tuning and Preference tuning" loading="lazy"></iframe>
+</div>
+```
 
 ::: {.btn-row}
-[Open slides in a new tab](slides/dlp-lecture-4.pdf){.btn .btn-outline-primary}
-[Download PDF](slides/dlp-lecture-4.pdf){.btn .btn-outline-secondary download="dlp-lecture-4.pdf"}
+[Open in new tab](slides/nlp-adapting-downstream-tasks.pdf){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener"}
+[Download PDF](slides/nlp-adapting-downstream-tasks.pdf){.btn .btn-primary .btn-sm download="nlp-adapting-downstream-tasks.pdf"}
 :::
+
+[If the slides don't show here (some phone browsers can't display a PDF inside a page), use **Open in new tab**.]{.slide-note}
 
 ## Notebooks
 
-### Continued pre-training of Llama 3.2 1B (PEFT + quantization)
+Llama 3.2 is a gated model: request access on its [Hugging Face page](https://huggingface.co/meta-llama/Llama-3.2-1B) before running these notebooks.
 
-Continue pre-training Llama 3.2 1B on new text, using LoRA adapters on a quantized model to fit in limited GPU memory.
+### Continual pre-training of Llama 3.2 1B
 
-::: {.btn-row}
-[Read the notebook](notebooks/ContPreTrain-Peft-quantize.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/ContPreTrain-Peft-quantize.ipynb){.btn .btn-outline-secondary}
-:::
-
-### Task-specific fine-tuning (classification)
-
-Adapt Llama 3.2 1B for sentiment classification on IMDB: compare a randomly initialised classification head with one that has been fine-tuned.
+**What you will do:** Continue pre-training Llama 3.2 1B on the Tamil part of AI4Bharat's Sangraha corpus: measure the tokenizer's fertility on Tamil, pack sequences, estimate the memory needed, attach LoRA adapters (about 0.13% of the parameters become trainable), train, compare generations before and after, and repeat with the model loaded in 8-bit precision.
 
 ::: {.btn-row}
-[Read the notebook](notebooks/Task-Specific-FineTuning.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning.ipynb){.btn .btn-outline-secondary}
+[Read the notebook](notebooks/nlp-continual-pretraining-llama.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-continual-pretraining-llama.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/nlp-requirements.txt){.btn .btn-outline-secondary .btn-sm download="nlp-requirements.txt"}
 :::
+
+[Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).]{.nb-source}
+
+### Task-specific fine-tuning
+
+**What you will do:** Adapt Llama 3.2 1B for IMDB sentiment classification: check how a randomly initialised classification head performs, then train only that head and test the fine-tuned model.
+
+::: {.btn-row}
+[Read the notebook](notebooks/nlp-task-finetuning.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/nlp-requirements.txt){.btn .btn-outline-secondary .btn-sm download="nlp-requirements.txt"}
+:::
+
+[Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).]{.nb-source}
 
 ### Task-specific fine-tuning with LoRA
 
-Fine-tune the classification head first, then add LoRA adapters and compare the results.
+**What you will do:** Repeat the IMDB task with LoRA adapters and compare the two approaches: the notebook reports about 86% training accuracy when only the head is trained, and about 96% with LoRA.
 
 ::: {.btn-row}
-[Read the notebook](notebooks/Task-Specific-FineTuning-LoRA.ipynb){.btn .btn-primary}
-[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb){.btn .btn-outline-primary}
-[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/Task-Specific-FineTuning-LoRA.ipynb){.btn .btn-outline-secondary}
+[Read the notebook](notebooks/nlp-task-finetuning-lora.ipynb){.btn .btn-primary .btn-sm}
+[Open in Colab](https://colab.research.google.com/github/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb){.btn .btn-outline-primary .btn-sm}
+[View / download on GitHub](https://github.com/manojkhara/Deep-Learning-Practice-IIT-Madras-BS/blob/main/notebooks/nlp-task-finetuning-lora.ipynb){.btn .btn-outline-secondary .btn-sm}
+[Requirements file](requirements/nlp-requirements.txt){.btn .btn-outline-secondary .btn-sm download="nlp-requirements.txt"}
 :::
 
-### Instruction tuning
+[Source: Arun Prakash A, Modern NLP with Hugging Face (MIT licence).]{.nb-source}
 
-Instruction tuning uses an external notebook from Unsloth.
+### Instruction tuning with Unsloth
+
+**What you will do:** Instruction-tune a language model with Unsloth, using the notebook listed under Week 4 of the Modern NLP with Hugging Face course.
 
 ::: {.btn-row}
-[Open the Unsloth notebook in Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing){.btn .btn-outline-primary}
+[Open in Colab](https://colab.research.google.com/drive/1Ys44kVvmeZtnICzWz0xgpRnrIOjZAuxp?usp=sharing){.btn .btn-primary .btn-sm}
 :::
 
-::: {.callout-note}
-## Access to Llama 3.2
-Llama 3.2 models on the Hugging Face Hub are gated. Accept the licence on the model page and log in with a Hugging Face access token before running these notebooks. Never paste your token into a notebook that you share.
+[Hosted on Google Colab; linked, not copied. Author: Unsloth.]{.nb-source}
+
+## Credits
+
+Slides: Prof. Mitesh M. Khapra. Notebooks: Arun Prakash A ([Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face), MIT licence); instruction-tuning notebook by Unsloth.
+
+::: {.week-nav}
+[← Week 3 · Pre-training GPT-2](week3.qmd){.week-prev}
+[Week 5 · Language Identification →](week5.qmd){.week-next}
 :::
