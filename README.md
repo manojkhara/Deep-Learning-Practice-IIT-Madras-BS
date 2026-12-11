@@ -25,4 +25,6 @@ Notebooks are not re-executed when the site is built; the outputs saved in each 
 
 ## Credits
 
-NLP slides: Prof. Mitesh M. Khapra (AI4Bharat, IIT Madras). NLP notebooks: Arun Prakash A, [Modern NLP with Hugging Face](https://github.com/Arunprakash-A/Modern-NLP-with-Hugging-Face) (MIT licence). TTS slides: Anusha Prakash (IIT Madras). Vision slides: Prof. Kaushik Mitra (EE, IIT Madras).
+- NLP (Weeks 1–4): Prof. Mitesh M. Khapra, IIT Madras.
+- Speech (Weeks 5–8): Prof. S. Umesh, IIT Madras.
+- Vision (Weeks 9–12): Prof. Kaushik Mitra, IIT Madras.
